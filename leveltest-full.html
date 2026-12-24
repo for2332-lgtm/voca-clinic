@@ -288,7 +288,7 @@ const WRITE = [
       "★ may not(아닐지도), cannot(일 리 없다), must not(하면 안 된다), don't have to(할 필요 없다) 구별."]},
  {ko:"그는 자신의 도시락을 쌀 필요가 없다.", tag:"must not vs don't have to",
   cond:["pack / his / lunch 활용"],
-  bank:[{t:"pack"},{t:"lunch"},{t:"don't",v:["don't","doesn't"]},{t:"He"},{t:"have to"},{t:"his"}],
+  bank:[{t:"pack",v:["pack","packs","packed","packing"]},{t:"lunch",v:["lunch","lunches"]},{t:"don't",v:["don't","doesn't","didn't"]},{t:"He",v:["He","She","They"]},{t:"have to",v:["have to","has to","had to"]},{t:"his",v:["his","her","their","my"]}],
   accept:["He doesn't have to pack his lunch."], answer:"He doesn't have to pack his lunch.",
   ex:["'~할 필요 없다'는 don't have to + 동사원형. 주어 He(3인칭 단수)이므로 don't를 doesn't로 바꾼다.",
       "don't를 꾸욱 눌러 doesn't로 변형. → He doesn't have to pack his lunch. (7단어)",
@@ -301,7 +301,7 @@ const WRITE = [
       "★ 같은 뜻: have difficulty[trouble] + -ing. 뒤에 -ing: be busy -ing, spend 시간 -ing, How about -ing?"]},
  {ko:"올해 그 다리를 완성하는 것은 가능하다.", tag:"주어 자리의 to부정사 / 동명사",
   cond:["complete를 알맞은 형태로 변형할 것"],
-  bank:[{t:"possible"},{t:"this year"},{t:"complete",v:["complete","completes","completed","completing","to complete"]},{t:"the bridge"},{t:"is"}],
+  bank:[{t:"possible",v:["possible","possibly"]},{t:"this year",v:["this year","these years"]},{t:"complete",v:["complete","completes","completed","completing","to complete"]},{t:"the bridge",v:["the bridge","a bridge","bridges"]},{t:"is",v:["is","are","was"]}],
   accept:["To complete the bridge this year is possible.","Completing the bridge this year is possible.","To complete the bridge is possible this year.","Completing the bridge is possible this year."],
   answer:"To complete the bridge this year is possible. (= Completing the bridge this year is possible.)",
   ex:["주어 자리에는 동사원형이 올 수 없다. to부정사(To complete) 또는 동명사(Completing)로 바꿔 주어로 쓴다.",
@@ -324,7 +324,7 @@ function render(){
   const q=document.getElementById('quiz'); q.innerHTML="";
   let h='<div class="sec-title">어법 Grammar</div><div class="sec-desc">13문항 · 알맞은 번호를 고르세요 (9번은 2개 선택)</div>';
   GRAMMAR.forEach((it,i)=>{h+=mcqCard(it,i);});
-  h+='<div class="sec-title">서술형 Writing</div><div class="sec-desc"><b>①</b> 단어를 탭하면 아래 칸에 놓여요. &nbsp;<b>②</b> 모양(형태)을 바꿔야 하면 <b>아래 칸에 놓인 단어를 2초 꾹</b> 누르세요.</div>';
+  h+='<div class="sec-title">서술형 Writing</div><div class="sec-desc"><b>①</b> 단어를 탭하면 아래 칸에 놓여요. &nbsp;<b>②</b> <b>아래 칸에 놓인 단어를 2초 꾹</b> 누르면 형태(모양)를 고를 수 있어요 — 문맥에 맞게 고르세요.</div>';
   WRITE.forEach((it,i)=>{h+=writeCard(it,i);});
   q.innerHTML=h;
   GRAMMAR.forEach((it,i)=>{(answers["g"+i]||[]).forEach(k=>{const el=document.querySelector(`#g${i} .opt[data-k="${k}"]`); if(el)el.classList.add('sel');});});
@@ -355,7 +355,7 @@ function writeCard(it,i){
   const toks=it.bank.map((b,k)=>`<span class="tok${b.v?' hasv':''}" data-k="${k}" onclick="placeTok('${id}',${k})">${esc(b.t)}</span>`).join("");
   body+=`<div class="bank" id="${id}bank">${toks}</div>
     <div class="answerline" id="${id}line"></div>
-    <div class="holdhint">💡 모양을 바꿔야 하는 문제는 <b>아래 칸에 놓인 단어</b>를 2초 꾹 누르면 바뀌어요.</div>
+    <div class="holdhint">💡 <b>아래 칸에 놓인 단어</b>를 2초 꾹 누르면 형태를 고를 수 있어요. 문맥에 맞는 형태로 고르세요.</div>
     <div class="mini"><button onclick="clearArr('${id}')">↺ 지우기</button></div>
     <div class="ansbox" id="${id}ans"><span class="lbl">모범답안</span>${esc(it.answer)}</div>`;
   return `<div class="card" id="${id}"><div class="qhead"><div class="qnum">${n}</div><div class="qask">&lt;보기&gt;의 단어를 배열하시오</div></div>
