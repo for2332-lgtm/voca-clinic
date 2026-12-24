@@ -79,12 +79,13 @@
   .ko{font-weight:700;color:var(--deepest);margin:2px 0 8px}
   .cond{font-size:13px;color:#6b5f85;background:var(--soft);border-radius:8px;padding:6px 10px;margin:6px 0}
   .hint{font-size:12px;color:var(--gold);margin:4px 2px 0}
+  .holdhint{font-size:12.5px;color:var(--gold);margin:8px 2px 0;background:#FBF3E7;border-radius:8px;padding:6px 10px}
   .bank{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
   .tok{padding:7px 13px;border:1.5px solid var(--mid);border-radius:20px;background:#fff;cursor:pointer;
     font-family:'Pretendard','Noto Sans KR',sans-serif;font-weight:500;font-size:15.5px;user-select:none;transition:.1s}
   .tok.used{opacity:.28;pointer-events:none}
   .answerline{min-height:50px;border:1.5px dashed var(--mid);border-radius:12px;padding:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--soft)}
-  .answerline:empty::before{content:"단어를 탭해서 배치 · 변형이 필요하면 2초 꾸욱 누르기";color:#9a8fb5;font-size:12.5px}
+  .answerline:empty::before{content:"↓ 위 단어를 탭하면 여기에 놓여요";color:#9a8fb5;font-size:12.5px}
   .placed{position:relative;padding:6px 12px;border:1.5px solid var(--deep);border-radius:18px;background:#fff;
     font-family:'Pretendard','Noto Sans KR',sans-serif;font-weight:600;font-size:15.5px;cursor:pointer;user-select:none;touch-action:none}
   .placed.changed{background:#FBF3E7}
@@ -163,13 +164,13 @@
   <h1>Grammar · Writing</h1>
   <div class="sub">CHAPTER 2 · 문법 &amp; 서술형</div>
   <div class="meta">어법 13문항 + 서술형 4문항 · 자동 채점</div>
-  <div class="namebox"><input id="who" type="text" placeholder="이름 (선택)" autocomplete="off"></div>
 </header>
 
 <div class="wrap">
   <div id="quiz"></div>
   <div class="result" id="result">
     <h2>채점 결과</h2>
+    <div class="line" id="stuName"></div>
     <div class="score"><span id="sc">0</span><small> / <span id="scMax">0</span></small></div>
     <div class="line" id="vocaLine"></div>
     <div class="line" id="scLine"></div>
@@ -311,19 +312,19 @@ const WRITE = [
 // ---------- STATE ----------
 const KEY="oasis_lt_elem_v2";
 let answers={}; // g#: [idx]  /  w#: [{k,f}]
-try{const s=JSON.parse(localStorage.getItem(KEY)||"{}"); if(s&&s.a){answers=s.a; if(s.who)setTimeout(()=>{document.getElementById('who').value=s.who;},0);}}catch(e){}
+try{const s=JSON.parse(localStorage.getItem(KEY)||"{}"); if(s&&s.a){answers=s.a; }}catch(e){}
 let graded=false;
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 const CIRC=["①","②","③","④","⑤","⑥"];
 function norm(s){return (s||"").toLowerCase().replace(/[’']/g,"").replace(/[.,!?;:"]/g,"").replace(/\s+/g," ").trim();}
-function save(){try{localStorage.setItem(KEY,JSON.stringify({a:answers,who:document.getElementById('who').value}));}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({a:answers}));}catch(e){}}
 
 // ---------- RENDER ----------
 function render(){
   const q=document.getElementById('quiz'); q.innerHTML="";
   let h='<div class="sec-title">어법 Grammar</div><div class="sec-desc">13문항 · 알맞은 번호를 고르세요 (9번은 2개 선택)</div>';
   GRAMMAR.forEach((it,i)=>{h+=mcqCard(it,i);});
-  h+='<div class="sec-title">서술형 Writing</div><div class="sec-desc">4문항 · 단어를 탭해서 배치하세요. 형태를 바꿔야 하면 배치한 단어를 <b>2초 꾸욱</b> 누르면 변형 메뉴가 떠요.</div>';
+  h+='<div class="sec-title">서술형 Writing</div><div class="sec-desc"><b>①</b> 단어를 탭하면 아래 칸에 놓여요. &nbsp;<b>②</b> 모양(형태)을 바꿔야 하면 <b>아래 칸에 놓인 단어를 2초 꾹</b> 누르세요.</div>';
   WRITE.forEach((it,i)=>{h+=writeCard(it,i);});
   q.innerHTML=h;
   GRAMMAR.forEach((it,i)=>{(answers["g"+i]||[]).forEach(k=>{const el=document.querySelector(`#g${i} .opt[data-k="${k}"]`); if(el)el.classList.add('sel');});});
@@ -354,6 +355,7 @@ function writeCard(it,i){
   const toks=it.bank.map((b,k)=>`<span class="tok${b.v?' hasv':''}" data-k="${k}" onclick="placeTok('${id}',${k})">${esc(b.t)}</span>`).join("");
   body+=`<div class="bank" id="${id}bank">${toks}</div>
     <div class="answerline" id="${id}line"></div>
+    <div class="holdhint">💡 모양을 바꿔야 하는 문제는 <b>아래 칸에 놓인 단어</b>를 2초 꾹 누르면 바뀌어요.</div>
     <div class="mini"><button onclick="clearArr('${id}')">↺ 지우기</button></div>
     <div class="ansbox" id="${id}ans"><span class="lbl">모범답안</span>${esc(it.answer)}</div>`;
   return `<div class="card" id="${id}"><div class="qhead"><div class="qnum">${n}</div><div class="qask">&lt;보기&gt;의 단어를 배열하시오</div></div>
@@ -391,7 +393,7 @@ document.addEventListener('touchend',()=>{setTimeout(()=>PINCH=false,160);},{pas
 document.addEventListener('touchcancel',()=>{setTimeout(()=>PINCH=false,160);},{passive:true});
 function bindPlaced(id,el){
   const pos=+el.dataset.pos; let timer=null,longFired=false,sx=0,sy=0,moved=false;
-  const start=(x,y)=>{longFired=false;moved=false;sx=x;sy=y; timer=setTimeout(()=>{longFired=true; if(!PINCH&&!moved)openTMenu(id,pos,el);},600);};
+  const start=(x,y)=>{longFired=false;moved=false;sx=x;sy=y; timer=setTimeout(()=>{longFired=true; if(!PINCH&&!moved)openTMenu(id,pos,el);},500);};
   const move=(x,y)=>{if(Math.abs(x-sx)>12||Math.abs(y-sy)>12){moved=true;clearTimeout(timer);}};
   const end=()=>{clearTimeout(timer); if(longFired||PINCH||moved)return; if(graded)return; // tap = remove
     let cur=answers[id]||[]; cur.splice(pos,1); answers[id]=cur; renderArrange(id,WRITE[+id.slice(1)]); save(); updProg();};
@@ -453,6 +455,7 @@ function gradeAll(){
   const max=GRAMMAR.length+WRITE.length;
   document.getElementById('sc').textContent=correct; document.getElementById('scMax').textContent=max;
   document.getElementById('scLine').textContent=`어법 ${gOK}/${GRAMMAR.length} · 서술형 ${wOK}/${WRITE.length}`;
+  {try{const nm=document.getElementById('vf').contentWindow.student;if(nm)document.getElementById('stuName').textContent='이름: '+nm;}catch(e){}}
   {const v=vocaCap||readVoca();document.getElementById('vocaLine').textContent=v?`보카(Chapter 1) ${v.ok} / ${v.total} 정답`:'보카 점수는 Chapter 1 화면에서 확인하세요';}
   const pct=Math.round(correct/max*100);
   document.getElementById('scBreak').textContent=`정답률 ${pct}%  ·  ${pct>=85?"최상위권":pct>=70?"상위권":pct>=50?"중위권":"기초 보완 필요"}`;
@@ -466,7 +469,7 @@ function starify(p){return esc(p).replace(/★/g,'<span class="star">★</span>'
 function resetAll(){ if(!confirm("모든 답을 지우고 다시 풀까요?"))return; answers={}; graded=false; try{localStorage.removeItem(KEY);}catch(e){}
   const gb=document.getElementById('gradeBtn'); gb.textContent="채점하기"; gb.disabled=false;
   document.getElementById('result').style.display="none"; render(); scrollTo({top:0,behavior:'smooth'});}
-document.getElementById('who').addEventListener('input',save);
+
 
 // ===== 챕터 전환 (보카 완료 감지) =====
 const vf=document.getElementById('vf');
