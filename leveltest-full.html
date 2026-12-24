@@ -272,12 +272,13 @@ const GRAMMAR = [
   ans:[3], tag:"to부정사 vs 동명사",
   ex:["finish는 동명사(-ing)만 목적어로. to do→doing.",
       "★ 동명사만: enjoy, finish, mind, give up, avoid, keep, practice",
-      "★ to부정사만: want, hope, decide, plan, promise, need, expect, would like",
-      "★ 둘 다: like, love, hate, start, begin"]},
+      "★ to부정사만: want, hope, decide, plan, promise, expect, would like",
+      "★ 둘 다: like, love, hate, start, begin",
+      "※ need는 보통 to부정사(I need to go)지만, need -ing 형태도 쓰여 '~될 필요가 있다'를 뜻한다(The room needs cleaning. = 방은 청소될 필요가 있다)."]},
  {ask:"다음 중 어법상 틀린 것을 2개 고르시오.",
   opts:["You look happy today.","This soup tastes well.","The flower smells sweet.","He runs very fast.","Her voice sounds softly."],
   ans:[1,4], tag:"형용사 vs 부사", multi:true,
-  ex:["감각동사(look, sound, smell, taste, feel) 뒤에는 형용사. '~하게'로 해석돼도 부사를 쓰면 안 된다.",
+  ex:["감각동사(look, sound, smell, taste, feel)가 2형식(주어+동사+보어)으로 쓰일 때, 보어 자리에는 부사가 아닌 형용사가 온다. '~하게'로 해석돼도 부사를 쓰면 안 된다.",
       "② tastes well→tastes good, ⑤ sounds softly→sounds soft.",
       "① look happy ③ smells sweet 옳음. ④ runs를 꾸미므로 부사 fast 옳음(fast는 형용사·부사 동형).",
       "★ 감각동사 뒤 명사는 like: You look like your mom."]},
@@ -285,7 +286,7 @@ const GRAMMAR = [
   opts:["I have lived in Gunpo since 2020.","She has visited Jeju three times.","He has lost his umbrella yesterday.","Have you ever seen a koala?","We have known each other for five years."],
   ans:[2], tag:"현재완료 vs 과거",
   ex:["yesterday처럼 분명한 과거 시점이 있으면 현재완료(have p.p.) 불가. has lost→lost.",
-      "★ 현재완료와 못 쓰는 말: yesterday, last~, ~ago, when, in 2020",
+      "★ 현재완료와 못 쓰는 말: yesterday, last~, ~ago, in 2020, 그리고 '언제?'처럼 명확한 과거 시점을 묻는 When ~?(When did you go?)",
       "★ 현재완료와 잘 쓰는 말: since, for, ever, never, already, yet, just",
       "① since 2020은 가능 ② 경험 ④ ever 경험 ⑤ for+기간 모두 옳음."]},
  {ask:"다음 빈칸에 들어갈 말로 알맞은 것은?", stem:'This gallery <span class="blk"></span> by a famous architect in 2010.',
@@ -332,7 +333,7 @@ const WRITE = [
  {ko:"올해 그 다리를 완성하는 것은 가능하다.", tag:"주어 자리의 to부정사 / 동명사",
   cond:["complete를 알맞은 형태로 변형할 것"],
   bank:[{t:"possible",v:["possible","possibly"]},{t:"this year",v:["this year","these years"]},{t:"complete",v:["complete","completes","completed","completing","to complete"]},{t:"the bridge",v:["the bridge","a bridge","bridges"]},{t:"is",v:["is","are","was"]}],
-  accept:["To complete the bridge this year is possible.","Completing the bridge this year is possible.","To complete the bridge is possible this year.","Completing the bridge is possible this year."],
+  accept:["To complete the bridge this year is possible.","Completing the bridge this year is possible.","To complete the bridge is possible this year.","Completing the bridge is possible this year.","This year to complete the bridge is possible.","This year completing the bridge is possible."],
   answer:"To complete the bridge this year is possible. (= Completing the bridge this year is possible.)",
   ex:["주어 자리에는 동사원형이 올 수 없다. to부정사(To complete) 또는 동명사(Completing)로 바꿔 주어로 쓴다.",
       "complete를 꾸욱 눌러 to complete 또는 completing으로 변형. → To complete[Completing] the bridge this year is possible.",
@@ -498,9 +499,9 @@ function gradeAll(){
   {const v=vocaCap||readVoca();
    const nm=(v&&v.name)||'';
    if(nm)document.getElementById('stuName').textContent='이름: '+nm;
-   document.getElementById('vocaLine').textContent=v?`보카(Chapter 1) ${v.ok} / ${v.total} 정답`:'보카 점수는 Chapter 1 화면에서 확인하세요';}
+   document.getElementById('vocaLine').textContent=v?`보카(Chapter 1) ${v.ok} / ${v.total} (${Math.round(v.ok/v.total*100)}%)`:'보카 점수는 Chapter 1 화면에서 확인하세요';}
   const pct=Math.round(correct/max*100);
-  document.getElementById('scBreak').textContent=`정답률 ${pct}%  ·  ${pct>=85?"최상위권":pct>=70?"상위권":pct>=50?"중위권":"기초 보완 필요"}`;
+  document.getElementById('scBreak').textContent=`문법·서술형 정답률 ${pct}%  ·  ${pct>=85?"최상위권":pct>=70?"상위권":pct>=50?"중위권":"기초 보완 필요"}`;
   document.getElementById('result').style.display="block";
   const gb=document.getElementById('gradeBtn'); gb.textContent="채점 완료"; gb.disabled=true;
   document.querySelector('.bar .prog').innerHTML=`<b>${correct}/${max}</b> 정답 · 아래 해설을 확인하세요`;
