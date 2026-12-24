@@ -126,6 +126,7 @@
   .score{font-size:40px;font-weight:700;color:var(--deep);font-family:'Cormorant Garamond',serif}
   .score small{font-size:18px;color:#9a8fb5}
   .result .line{color:#6b5f85;font-size:14px;margin-top:8px}
+  .result .sclabel{color:var(--gold);font-size:12px;font-weight:700;letter-spacing:1.5px;margin-top:10px}
   .hide{display:none!important}
   /* 채점 비밀번호 모달 */
   .pwmask{position:fixed;inset:0;z-index:90;background:rgba(43,35,64,.48);display:none;align-items:center;justify-content:center;padding:20px}
@@ -187,6 +188,7 @@
   <div class="result" id="result">
     <h2>채점 결과</h2>
     <div class="line" id="stuName"></div>
+    <div class="sclabel">문법 · 서술형 점수</div>
     <div class="score"><span id="sc">0</span><small> / <span id="scMax">0</span></small></div>
     <div class="line" id="vocaLine"></div>
     <div class="line" id="scLine"></div>
