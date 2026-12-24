@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>오아시스 레벨테스트 초5~중1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root{
+    --deepest:#4D2D7A; --deep:#804CAD; --mid:#C698E0; --soft:#F5EAFA;
+    --gold:#C4955A; --line:#DCCDED; --ok:#2E8B57; --no:#C0392B;
+    --ink:#2B2340; --paper:#FBF8FE;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:'Pretendard','Noto Sans KR',sans-serif;background:var(--paper);color:var(--ink);
+    line-height:1.7;word-break:keep-all;-webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:0 16px 120px}
+  header.top{
+    text-align:center;padding:34px 16px 24px;background:
+      radial-gradient(120% 90% at 50% 0%, #fff 0%, var(--soft) 70%, var(--paper) 100%);
+    border-bottom:1px solid var(--line);
+  }
+  header.top .brand{font-family:'Cormorant Garamond',serif;letter-spacing:3px;color:var(--gold);font-weight:600;font-size:15px}
+  header.top h1{font-family:'Cormorant Garamond',serif;color:var(--deepest);margin:4px 0 2px;font-size:30px;font-weight:700}
+  header.top .sub{color:var(--deep);font-size:14px;font-weight:500}
+  header.top .meta{margin-top:12px;color:#6b5f85;font-size:13px}
+  .namebox{margin:14px auto 0;max-width:320px;display:flex;gap:8px;justify-content:center}
+  .namebox input{flex:1;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-size:15px;font-family:inherit;background:#fff}
+  .sec-title{
+    font-family:'Cormorant Garamond',serif;color:var(--deepest);font-size:22px;font-weight:700;
+    margin:30px 4px 6px;padding-top:10px;display:flex;align-items:center;gap:10px;
+  }
+  .sec-title::before{content:"";width:22px;height:2px;background:var(--gold)}
+  .sec-desc{color:#6b5f85;font-size:13px;margin:0 4px 10px}
+  .card{
+    background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 18px 16px;margin:14px 0;
+    box-shadow:0 2px 10px rgba(77,45,122,.05);
+  }
+  .qhead{display:flex;gap:10px;align-items:flex-start;margin-bottom:10px}
+  .qnum{flex:none;width:28px;height:28px;border-radius:50%;background:var(--deep);color:#fff;font-weight:700;
+    display:flex;align-items:center;justify-content:center;font-size:14px}
+  .qask{font-weight:700;color:var(--deepest);font-size:15.5px;padding-top:2px}
+  .stem{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:8px 0 12px;font-size:15.5px}
+  .stem .en{font-family:'Pretendard','Noto Sans KR',sans-serif;font-weight:600;font-size:16px;line-height:1.85}
+  .stem .blk{display:inline-block;min-width:135px;border-bottom:2px solid var(--mid);margin:0 3px;vertical-align:baseline}
+  .ul{text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--mid)}
+  .opts{display:flex;flex-direction:column;gap:8px}
+  .opt{
+    display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1.5px solid var(--line);
+    border-radius:11px;cursor:pointer;background:#fff;transition:.12s;font-size:15px;
+  }
+  .opt .mk{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid var(--mid);color:var(--deep);
+    font-size:15px;display:flex;align-items:center;justify-content:center;font-weight:700}
+  .opt .ot{font-family:'Pretendard','Noto Sans KR',sans-serif;font-size:16.5px;font-weight:500}
+  .opt .ot.circ{font-size:21px;letter-spacing:2px}
+  .opt .pa{display:inline-block;text-align:left}
+  .opt .psep{color:var(--mid);margin:0 14px}
+  .opt.sel{border-color:var(--deep);background:var(--soft)}
+  .opt.sel .mk{background:var(--deep);color:#fff;border-color:var(--deep)}
+  .graded .opt{cursor:default}
+  .opt.correct{border-color:var(--ok);background:#EBF7F0}
+  .opt.correct .mk{background:var(--ok);color:#fff;border-color:var(--ok)}
+  .opt.wrong{border-color:var(--no);background:#FDEEEC}
+  .opt.wrong .mk{background:var(--no);color:#fff;border-color:var(--no)}
+  .expl{display:none;margin-top:12px;border-top:1px dashed var(--line);padding-top:12px;font-size:13.5px;color:#4a4060;background:#fff}
+  .graded .expl{display:block}
+  .expl .verdict{font-weight:700;margin-bottom:6px;font-size:14px}
+  .expl .v-ok{color:var(--ok)} .expl .v-no{color:var(--no)}
+  .expl .tag{display:inline-block;background:var(--deepest);color:#fff;border-radius:6px;padding:1px 8px;font-size:12px;margin-bottom:6px}
+  .expl p{margin:5px 0}
+  .expl .star{color:var(--gold);font-weight:700}
+  /* 서술형 */
+  .ko{font-weight:700;color:var(--deepest);margin:2px 0 8px}
+  .cond{font-size:13px;color:#6b5f85;background:var(--soft);border-radius:8px;padding:6px 10px;margin:6px 0}
+  .hint{font-size:12px;color:var(--gold);margin:4px 2px 0}
+  .bank{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+  .tok{padding:7px 13px;border:1.5px solid var(--mid);border-radius:20px;background:#fff;cursor:pointer;
+    font-family:'Pretendard','Noto Sans KR',sans-serif;font-weight:500;font-size:15.5px;user-select:none;transition:.1s}
+  .tok.used{opacity:.28;pointer-events:none}
+  .answerline{min-height:50px;border:1.5px dashed var(--mid);border-radius:12px;padding:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--soft)}
+  .answerline:empty::before{content:"단어를 탭해서 배치 · 변형이 필요하면 2초 꾸욱 누르기";color:#9a8fb5;font-size:12.5px}
+  .placed{position:relative;padding:6px 12px;border:1.5px solid var(--deep);border-radius:18px;background:#fff;
+    font-family:'Pretendard','Noto Sans KR',sans-serif;font-weight:600;font-size:15.5px;cursor:pointer;user-select:none;touch-action:none}
+  .placed.changed{background:#FBF3E7}
+  .mini{display:flex;gap:8px;margin-top:10px}
+  .mini button{font-family:inherit;font-size:13px;border:1px solid var(--line);background:#fff;color:var(--deep);
+    border-radius:9px;padding:6px 12px;cursor:pointer}
+  .ansbox{margin-top:12px;font-family:'Pretendard','Noto Sans KR',sans-serif;font-weight:600;font-size:15px;color:var(--deepest);
+    background:#EBF7F0;border:1px solid #bfe3cf;border-radius:10px;padding:8px 12px;display:none}
+  .graded .ansbox{display:block}
+  .ansbox .lbl{font-family:'Noto Sans KR';font-size:12px;color:var(--ok);font-weight:700;display:block;margin-bottom:2px}
+  /* transform popup */
+  .tmenu{position:fixed;z-index:60;background:#fff;border:1.5px solid var(--gold);border-radius:12px;
+    box-shadow:0 8px 24px rgba(77,45,122,.22);padding:8px;display:none;max-width:260px}
+  .tmenu.show{display:block}
+  .tmenu .tt{font-size:11px;color:var(--gold);font-weight:700;margin:0 4px 6px}
+  .tmenu .vwrap{display:flex;flex-wrap:wrap;gap:6px}
+  .tmenu .v{padding:6px 12px;border:1.5px solid var(--line);border-radius:16px;background:#fff;cursor:pointer;
+    font-family:'Pretendard','Noto Sans KR',sans-serif;font-weight:600;font-size:15px}
+  .tmenu .v.cur{border-color:var(--deep);background:var(--soft);font-weight:700}
+  .tmenu .rm{margin-top:8px;width:100%;border:1px solid #f0cfcb;background:#FDEEEC;color:var(--no);border-radius:9px;
+    padding:6px;font-family:'Noto Sans KR';font-size:12.5px;cursor:pointer}
+  .tovl{position:fixed;inset:0;z-index:59;display:none}
+  .tovl.show{display:block}
+  .toast{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);background:var(--deepest);color:#fff;
+    padding:10px 18px;border-radius:22px;font-size:13px;z-index:80;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90%;text-align:center}
+  .toast.show{opacity:.96}
+  /* bar */
+  .bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);
+    padding:12px 16px calc(12px + env(safe-area-inset-bottom));z-index:30;box-shadow:0 -3px 14px rgba(77,45,122,.08)}
+  .bar .inner{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:12px}
+  .bar .prog{flex:1;font-size:13px;color:#6b5f85}
+  .bar .prog b{color:var(--deep)}
+  .btn{font-family:inherit;font-weight:700;border:none;border-radius:12px;padding:12px 22px;font-size:15px;cursor:pointer}
+  .btn.primary{background:var(--deep);color:#fff}
+  .btn.ghost{background:#fff;color:var(--deep);border:1.5px solid var(--line)}
+  .result{display:none;text-align:center;background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px 18px;margin:18px 0}
+  .result h2{font-family:'Cormorant Garamond',serif;color:var(--deepest);font-size:26px;margin:0 0 6px}
+  .score{font-size:40px;font-weight:700;color:var(--deep);font-family:'Cormorant Garamond',serif}
+  .score small{font-size:18px;color:#9a8fb5}
+  .result .line{color:#6b5f85;font-size:14px;margin-top:8px}
+  .hide{display:none!important}
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){--paper:#171221;--ink:#ece7f5;--soft:#241a36;--line:#3a2d52;--mid:#9b78c0}
+    :root:not([data-theme="light"]) body{background:var(--paper)}
+    :root:not([data-theme="light"]) .card,:root:not([data-theme="light"]) .opt,
+    :root:not([data-theme="light"]) .bar,:root:not([data-theme="light"]) .tmenu,
+    :root:not([data-theme="light"]) .placed,:root:not([data-theme="light"]) .tok,:root:not([data-theme="light"]) .result{background:#201834;color:var(--ink)}
+    :root:not([data-theme="light"]) .namebox input{background:#201834;color:var(--ink)}
+  }
+
+  /* ===== 통합(챕터) ===== */
+  #chapbar{position:sticky;top:0;z-index:45;background:#fff;border-bottom:1px solid var(--line);
+    display:flex;gap:10px;align-items:center;justify-content:center;padding:11px 10px;font-size:13.5px;font-weight:700}
+  #chapbar .st{color:#c9bfe0} #chapbar .cur{color:var(--deep)} #chapbar .sep{color:var(--mid)}
+  body.ch1 #chapbar .c1{color:var(--deep)} body.ch1 #chapbar .c2{color:#c9bfe0}
+  body:not(.ch1) #chapbar .c1{color:#c9bfe0} body:not(.ch1) #chapbar .c2{color:var(--deep)}
+  #ch1{position:fixed;inset:46px 0 0 0}
+  #vf{width:100%;height:100%;border:0;display:block;background:#fff}
+  #ch1done{position:fixed;left:0;right:0;bottom:0;display:none;justify-content:center;padding:14px 16px calc(14px + env(safe-area-inset-bottom));
+    background:linear-gradient(0deg,#fff 60%,transparent);z-index:50}
+  #ch1done.show{display:flex}
+  #toCh2{box-shadow:0 6px 22px rgba(77,45,122,.35);font-size:16px;padding:14px 26px}
+  body:not(.ch1) #ch1,body:not(.ch1) #ch1done{display:none!important}
+  body.ch1 header.top,body.ch1 .wrap,body.ch1 .bar,body.ch1 .toast,body.ch1 .tmenu,body.ch1 .tovl{display:none!important}
+</style>
+</head>
+<body class="ch1">
+<div id="chapbar"><span class="st c1">① VOCA</span><span class="sep">›</span><span class="st c2">② GRAMMAR · WRITING</span></div>
+<section id="ch1">
+  <iframe id="vf" src="leveltest-novice.html" title="Chapter 1 Voca"></iframe>
+</section>
+<div id="ch1done"><button id="toCh2" class="btn primary">✅ 보카 끝! 챕터 2 (문법·서술형) 시작 ▶</button></div>
+
+<header class="top">
+  <div class="brand">OASIS ENGLISH</div>
+  <h1>Grammar · Writing</h1>
+  <div class="sub">CHAPTER 2 · 문법 &amp; 서술형</div>
+  <div class="meta">어법 13문항 + 서술형 4문항 · 자동 채점</div>
+  <div class="namebox"><input id="who" type="text" placeholder="이름 (선택)" autocomplete="off"></div>
+</header>
+
+<div class="wrap">
+  <div id="quiz"></div>
+  <div class="result" id="result">
+    <h2>채점 결과</h2>
+    <div class="score"><span id="sc">0</span><small> / <span id="scMax">0</span></small></div>
+    <div class="line" id="vocaLine"></div>
+    <div class="line" id="scLine"></div>
+    <div class="line" id="scBreak"></div>
+    <div style="margin-top:16px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+      <button class="btn ghost" onclick="scrollTo({top:0,behavior:'smooth'})">↑ 처음으로</button>
+      <button class="btn ghost" onclick="resetAll()">다시 풀기</button>
+    </div>
+  </div>
+</div>
+
+<div class="bar"><div class="inner">
+  <div class="prog">진행 <b><span id="done">0</span>/<span id="total">0</span></b> · 다 풀면 선생님께 제출하세요</div>
+  <button class="btn primary" id="gradeBtn" onclick="askGrade()">제출 / 채점</button>
+</div></div>
+
+<div class="tovl" id="tovl" onclick="closeTMenu()"></div>
+<div class="tmenu" id="tmenu"><div class="tt">필요시 알맞은 형태로 변형하세요</div><div class="vwrap" id="tvwrap"></div><button class="rm" id="trm">이 단어 빼기</button></div>
+<div class="toast" id="toast"></div>
+
+<script>
+// ---------- DATA : 어법 ----------
+const GRAMMAR = [
+ {ask:"다음 빈칸에 들어갈 말로 알맞은 것은?", stem:'My brother and I ______ in the same class.',
+  opts:["am","is","are","be","was"], ans:[2], tag:"be동사 수일치",
+  ex:["주어가 \"My brother and I\"(두 사람)이라 복수 주어이므로 are.",
+      "★ be동사: I→am / He,She,It·단수→is / You,We,They·복수·A and B→are",
+      "★ 과거형: am,is→was / are→were",
+      "① am은 주어가 I일 때만. ② is는 3인칭 단수. ④ be는 주어 뒤 동사 자리에 쓸 수 없음. ⑤ was는 단수 과거."]},
+ {ask:"다음 중 어법상 틀린 문장은?",
+  opts:["She has two cats.","He watch TV every night.","They play soccer after school.","My dad drives to work.","Tom goes to bed early."],
+  ans:[1], tag:"3인칭 단수 현재",
+  ex:["주어 He(3인칭 단수)·현재이므로 watch→watches.",
+      "★ 3인칭 단수 동사: 대부분 +s / -s·sh·ch·x·o는 +es(watches,goes) / 자음+y는 y→i+es(studies) / have→has",
+      "①She has ③They play ④My dad drives ⑤Tom goes 모두 옳음."]},
+ {ask:"다음 빈칸에 들어갈 말로 알맞은 것은?", stem:'Yesterday, we ______ to the zoo with our parents.',
+  opts:["go","goes","went","going","will go"], ans:[2], tag:"현재 vs 과거",
+  ex:["Yesterday(어제)는 과거이므로 과거형. go의 과거형은 went.",
+      "★ 과거 표시어: yesterday, last~, ~ago, in 2020, then",
+      "★ 불규칙 과거: go-went, eat-ate, see-saw, buy-bought, come-came, make-made, take-took",
+      "① go 현재형 ② goes 3인칭단수현재 ④ going 단독 불가 ⑤ will go 미래라 yesterday와 불일치."]},
+ {ask:"다음 중 어법상 바른 문장은?",
+  opts:["Do she like pizza?","Does he likes pizza?","Does your mom like pizza?","Do Minsu like pizza?","Is they like pizza?"],
+  ans:[2], tag:"Do vs Does 의문문",
+  ex:["일반동사 의문문은 Do/Does + 주어 + 동사원형. your mom은 3인칭 단수라 Does + like.",
+      "★ 3인칭 단수→Does / 나머지→Do / 과거→Did. Does·Did 뒤는 무조건 동사원형.",
+      "① Do→Does ② likes→like ④ Do→Does ⑤ Is→Do (Do they like pizza?)."]},
+ {ask:"다음 빈칸에 들어갈 말이 바르게 짝지어진 것은?",
+  stem:'• There ______ many books on the desk.<br>• There ______ a cat under the table.',
+  opts:["is – is","is – are","are – is","are – are","be – is"], ans:[2], tag:"There is vs are",
+  ex:["There + be동사 + 주어: be동사는 뒤 명사에 수를 맞춘다. many books→are / a cat→is.",
+      "★ 셀 수 없는 명사(water, money 등)는 단수 취급→is. 과거: There was+단수 / There were+복수",
+      "⑤ 동사 자리에 원형 be는 쓸 수 없음."]},
+ {ask:"다음 중 어법상 틀린 것을 모두 고른 것은?",
+  stem:'ⓐ She can speaks three languages.<br>ⓑ You must wear a seat belt.<br>ⓒ He will goes to Busan tomorrow.<br>ⓓ We should help each other.',
+  opts:["ⓐ","ⓐ, ⓒ","ⓑ, ⓒ","ⓑ, ⓓ","ⓒ, ⓓ"], ans:[1], tag:"조동사 + 동사원형",
+  ex:["조동사(can, will, must, should, may) 뒤에는 무조건 동사원형. 3인칭 단수라도 -s를 붙이지 않는다.",
+      "ⓐ can speaks→can speak, ⓒ will goes→will go. ⓑ must wear, ⓓ should help는 옳음.",
+      "★ 부정문: 조동사 + not + 동사원형(cannot swim, will not go)."]},
+ {ask:"다음 빈칸에 들어갈 말이 바르게 짝지어진 것은?",
+  stem:'• This box is ______ than that one.<br>• Mt. Everest is the ______ mountain in the world.',
+  opts:["heavy – high","heavier – higher","heavier – highest","heaviest – higher","more heavier – highest"], ans:[2], tag:"비교급 vs 최상급",
+  ex:["than 앞에는 비교급(heavier), the ~ in...에는 최상급(highest).",
+      "★ 비교급·최상급: 대부분 +er/+est, e로 끝→+r/+st, 단모음+단자음→자음 추가(bigger), 자음+y→y를 i로(happier), 긴 단어→more/most",
+      "★ 불규칙: good-better-best, bad-worse-worst, many/much-more-most",
+      "⑤ more heavier는 비교급을 중복해 쓴 오류이다(heavier가 올바름)."]},
+ {ask:"다음 중 어법상 틀린 문장은?",
+  opts:["I want to be a doctor.","She enjoys reading books.","We decided to go camping.","He finished to do his homework.","They hope to see you again."],
+  ans:[3], tag:"to부정사 vs 동명사",
+  ex:["finish는 동명사(-ing)만 목적어로. to do→doing.",
+      "★ 동명사만: enjoy, finish, mind, give up, avoid, keep, practice",
+      "★ to부정사만: want, hope, decide, plan, promise, need, expect, would like",
+      "★ 둘 다: like, love, hate, start, begin"]},
+ {ask:"다음 중 어법상 틀린 것을 2개 고르시오.",
+  opts:["You look happy today.","This soup tastes well.","The flower smells sweet.","He runs very fast.","Her voice sounds softly."],
+  ans:[1,4], tag:"형용사 vs 부사", multi:true,
+  ex:["감각동사(look, sound, smell, taste, feel) 뒤에는 형용사. '~하게'로 해석돼도 부사를 쓰면 안 된다.",
+      "② tastes well→tastes good, ⑤ sounds softly→sounds soft.",
+      "① look happy ③ smells sweet 옳음. ④ runs를 꾸미므로 부사 fast 옳음(fast는 형용사·부사 동형).",
+      "★ 감각동사 뒤 명사는 like: You look like your mom."]},
+ {ask:"다음 중 어법상 틀린 문장은?",
+  opts:["I have lived in Gunpo since 2020.","She has visited Jeju three times.","He has lost his umbrella yesterday.","Have you ever seen a koala?","We have known each other for five years."],
+  ans:[2], tag:"현재완료 vs 과거",
+  ex:["yesterday처럼 분명한 과거 시점이 있으면 현재완료(have p.p.) 불가. has lost→lost.",
+      "★ 현재완료와 못 쓰는 말: yesterday, last~, ~ago, when, in 2020",
+      "★ 현재완료와 잘 쓰는 말: since, for, ever, never, already, yet, just",
+      "① since 2020은 가능 ② 경험 ④ ever 경험 ⑤ for+기간 모두 옳음."]},
+ {ask:"다음 빈칸에 들어갈 말로 알맞은 것은?", stem:'This gallery <span class="blk"></span> by a famous architect in 2010.',
+  opts:["designs","is designing","was designing","was designed","were designed"], ans:[3], tag:"능동 vs 수동",
+  ex:["미술관은 설계'되는' 대상이므로 수동태(be+p.p.). in 2010 과거·단수 주어라 was designed.",
+      "★ 수동태: be동사 + 과거분사(p.p.) + by + 행위자. 빈칸 뒤 'by+사람'이 보이면 수동 의심.",
+      "①②③ 능동이라 어색. ⑤ were는 복수 주어용."]},
+ {ask:"다음 빈칸에 who가 들어갈 수 없는 것은?",
+  opts:["I know the girl ______ is playing the piano.","This is the boy ______ sings very well.","The man ______ answered the phone was kind.","Soccer is a sport ______ is popular in Korea.","Look at the man ______ is running without shoes."],
+  ans:[3], tag:"관계대명사 who vs which",
+  ex:["관계대명사는 선행사를 보고 고른다. ④ 선행사 a sport는 사물이므로 who 불가(which·that).",
+      "★ 사람→who / 사물·동물→which / 모두→that / 소유격→whose",
+      "①②③⑤의 선행사 the girl, the boy, the man은 사람이라 who 가능."]},
+ {ask:"다음 글의 밑줄 친 부분 중, 어법상 틀린 것은?",
+  stem:'My name is Jiho, and I <span class="ul">①am</span> twelve years old. Every Saturday, my sister and I <span class="ul">②go</span> to the park near our house. Last Saturday, the weather <span class="ul">③was</span> very nice, so we <span class="ul">④ride</span> our bikes for two hours. It was <span class="ul">⑤the best</span> day of the week.',
+  opts:["am","go","was","ride","the best"], ans:[3], tag:"현재 vs 과거(글)",
+  ex:["Last Saturday(지난 토요일)의 일이므로 과거형. ride→rode (ride-rode-ridden).",
+      "① 주어 I→am 옳음 ② Every Saturday 습관(현재) go 옳음 ③ Last Saturday 과거·단수 was 옳음 ⑤ 최상급 the best 옳음.",
+      "★ 한 글에 습관(현재)과 지난 일(과거)이 섞이면 시간 표현으로 시제를 판단."]},
+];
+
+// ---------- DATA : 서술형 (전부 탭배치, 변형은 꾸욱 눌러서) ----------
+// bank: [{t:"표시형", v:["변형후보",...]?}]   정답은 accept[] 중 하나와 일치하면 정답
+const WRITE = [
+ {ko:"그 소문은 사실이 아닐지도 모른다.", tag:"조동사 부정문 어순",
+  bank:[{t:"may"},{t:"be"},{t:"the rumor"},{t:"true"},{t:"not"}],
+  accept:["The rumor may not be true."], answer:"The rumor may not be true.",
+  ex:["조동사 문장은 주어+조동사+동사원형, 부정은 조동사 바로 뒤에 not.",
+      "the rumor / may / not / be / true → The rumor may not be true.",
+      "★ may not(아닐지도), cannot(일 리 없다), must not(하면 안 된다), don't have to(할 필요 없다) 구별."]},
+ {ko:"그는 자신의 도시락을 쌀 필요가 없다.", tag:"must not vs don't have to",
+  cond:["pack / his / lunch 활용"],
+  bank:[{t:"pack"},{t:"lunch"},{t:"don't",v:["don't","doesn't"]},{t:"He"},{t:"have to"},{t:"his"}],
+  accept:["He doesn't have to pack his lunch."], answer:"He doesn't have to pack his lunch.",
+  ex:["'~할 필요 없다'는 don't have to + 동사원형. 주어 He(3인칭 단수)이므로 don't를 doesn't로 바꾼다.",
+      "don't를 꾸욱 눌러 doesn't로 변형. → He doesn't have to pack his lunch. (7단어)",
+      "★ must not은 '하면 안 된다(금지)'로 뜻이 다름. He doesn't need to pack his lunch.도 같은 뜻."]},
+ {ko:"우리는 그 집을 청소하는 데 어려움을 겪었다.", tag:"have a hard time + -ing",
+  bank:[{t:"had"},{t:"hard"},{t:"house"},{t:"time"},{t:"we"},{t:"a"},{t:"the"},{t:"cleaning"}],
+  accept:["We had a hard time cleaning the house."], answer:"We had a hard time cleaning the house.",
+  ex:["'~하는 데 어려움을 겪다'는 have a hard time + 동명사(-ing).",
+      "We / had / a hard time / cleaning the house.",
+      "★ 같은 뜻: have difficulty[trouble] + -ing. 뒤에 -ing: be busy -ing, spend 시간 -ing, How about -ing?"]},
+ {ko:"올해 그 다리를 완성하는 것은 가능하다.", tag:"주어 자리의 to부정사 / 동명사",
+  cond:["complete를 알맞은 형태로 변형할 것"],
+  bank:[{t:"possible"},{t:"this year"},{t:"complete",v:["complete","completes","completed","completing","to complete"]},{t:"the bridge"},{t:"is"}],
+  accept:["To complete the bridge this year is possible.","Completing the bridge this year is possible.","To complete the bridge is possible this year.","Completing the bridge is possible this year."],
+  answer:"To complete the bridge this year is possible. (= Completing the bridge this year is possible.)",
+  ex:["주어 자리에는 동사원형이 올 수 없다. to부정사(To complete) 또는 동명사(Completing)로 바꿔 주어로 쓴다.",
+      "complete를 꾸욱 눌러 to complete 또는 completing으로 변형. → To complete[Completing] the bridge this year is possible.",
+      "★ 긴 주어는 가주어 It으로 바꿔 It is possible to complete ~ 로도 쓸 수 있다."]},
+];
+
+// ---------- STATE ----------
+const KEY="oasis_lt_elem_v2";
+let answers={}; // g#: [idx]  /  w#: [{k,f}]
+try{const s=JSON.parse(localStorage.getItem(KEY)||"{}"); if(s&&s.a){answers=s.a; if(s.who)setTimeout(()=>{document.getElementById('who').value=s.who;},0);}}catch(e){}
+let graded=false;
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const CIRC=["①","②","③","④","⑤","⑥"];
+function norm(s){return (s||"").toLowerCase().replace(/[’']/g,"").replace(/[.,!?;:"]/g,"").replace(/\s+/g," ").trim();}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({a:answers,who:document.getElementById('who').value}));}catch(e){}}
+
+// ---------- RENDER ----------
+function render(){
+  const q=document.getElementById('quiz'); q.innerHTML="";
+  let h='<div class="sec-title">어법 Grammar</div><div class="sec-desc">13문항 · 알맞은 번호를 고르세요 (9번은 2개 선택)</div>';
+  GRAMMAR.forEach((it,i)=>{h+=mcqCard(it,i);});
+  h+='<div class="sec-title">서술형 Writing</div><div class="sec-desc">4문항 · 단어를 탭해서 배치하세요. 형태를 바꿔야 하면 배치한 단어를 <b>2초 꾸욱</b> 누르면 변형 메뉴가 떠요.</div>';
+  WRITE.forEach((it,i)=>{h+=writeCard(it,i);});
+  q.innerHTML=h;
+  GRAMMAR.forEach((it,i)=>{(answers["g"+i]||[]).forEach(k=>{const el=document.querySelector(`#g${i} .opt[data-k="${k}"]`); if(el)el.classList.add('sel');});});
+  WRITE.forEach((it,i)=>{ if(Array.isArray(answers["w"+i])) renderArrange("w"+i,it); else answers["w"+i]=[]; });
+  document.getElementById('total').textContent=GRAMMAR.length+WRITE.length;
+  updProg();
+}
+function mcqCard(it,i){
+  const id="g"+i;
+  const paired=it.opts.filter(t=>t.includes(' – '));
+  const maxLeft=paired.length?Math.max(...paired.map(t=>t.split(' – ')[0].length)):0;
+  const paW=(maxLeft*0.62+0.4).toFixed(2)+'em';
+  let o=it.opts.map((t,k)=>{
+    let inner;
+    if(t.includes(' – ')) inner=`<span class="ot"><span class="pa" style="min-width:${paW}">${t.split(' – ')[0]}</span><span class="psep">–</span>${t.split(' – ')[1]}</span>`;
+    else if(/[\u24D0-\u24E9]/.test(t)) inner=`<span class="ot circ">${t}</span>`;
+    else inner=`<span class="ot">${t}</span>`;
+    return `<div class="opt" data-k="${k}" onclick="pick('${id}',${k},${it.multi?1:0})"><span class="mk">${k+1}</span>${inner}</div>`;
+  }).join("");
+  return `<div class="card" id="${id}"><div class="qhead"><div class="qnum">${i+1}</div><div class="qask">${it.ask}</div></div>
+    ${it.stem?`<div class="stem"><span class="en">${it.stem}</span></div>`:""}
+    <div class="opts">${o}</div><div class="expl" id="${id}x"></div></div>`;
+}
+function writeCard(it,i){
+  const id="w"+i; const n=GRAMMAR.length+i+1;
+  let body=`<div class="ko">${esc(it.ko)}</div>`;
+  if(it.cond)body+=`<div class="cond">조건 · ${it.cond.map(esc).join(" / ")}</div>`;
+  const toks=it.bank.map((b,k)=>`<span class="tok${b.v?' hasv':''}" data-k="${k}" onclick="placeTok('${id}',${k})">${esc(b.t)}</span>`).join("");
+  body+=`<div class="bank" id="${id}bank">${toks}</div>
+    <div class="answerline" id="${id}line"></div>
+    <div class="mini"><button onclick="clearArr('${id}')">↺ 지우기</button></div>
+    <div class="ansbox" id="${id}ans"><span class="lbl">모범답안</span>${esc(it.answer)}</div>`;
+  return `<div class="card" id="${id}"><div class="qhead"><div class="qnum">${n}</div><div class="qask">&lt;보기&gt;의 단어를 배열하시오</div></div>
+    ${body}<div class="expl" id="${id}x"></div></div>`;
+}
+// ---------- MCQ ----------
+function pick(id,k,multi){
+  if(graded)return; let cur=answers[id]||[];
+  const el=document.querySelector(`#${id} .opt[data-k="${k}"]`);
+  if(multi){
+    if(cur.includes(k)){cur=cur.filter(x=>x!==k); el.classList.remove('sel');}
+    else{ if(cur.length>=2){ toast("최대 2개까지 선택할 수 있어요 (바꾸려면 먼저 하나 해제)"); return; } cur.push(k); el.classList.add('sel'); }
+  }else{ document.querySelectorAll(`#${id} .opt`).forEach(o=>o.classList.remove('sel')); cur=[k]; el.classList.add('sel'); }
+  answers[id]=cur; save(); updProg();
+}
+// ---------- 서술형 배치 ----------
+function placeTok(id,k){
+  if(graded)return; const it=WRITE[+id.slice(1)]; let cur=answers[id]||[];
+  if(cur.some(p=>p.k===k))return;
+  cur.push({k, f: it.bank[k].t}); answers[id]=cur; renderArrange(id,it); save(); updProg();
+}
+function renderArrange(id,it){
+  const cur=answers[id]||[]; const line=document.getElementById(id+"line");
+  line.innerHTML=cur.map((p,pos)=>{
+    const b=it.bank[p.k]; const hv=b.v?' hasv':''; const ch=(b.v&&p.f!==b.t)?' changed':'';
+    return `<span class="placed${hv}${ch}" data-pos="${pos}">${esc(p.f)}</span>`;
+  }).join("");
+  // bind each placed: tap=remove, long-press=transform
+  line.querySelectorAll('.placed').forEach(el=>bindPlaced(id,el));
+  document.querySelectorAll(`#${id}bank .tok`).forEach(t=>{t.classList.toggle('used',cur.some(p=>p.k===+t.dataset.k));});
+}
+let PINCH=false;
+document.addEventListener('touchstart',e=>{if(e.touches&&e.touches.length>1)PINCH=true;},{passive:true});
+document.addEventListener('touchend',()=>{setTimeout(()=>PINCH=false,160);},{passive:true});
+document.addEventListener('touchcancel',()=>{setTimeout(()=>PINCH=false,160);},{passive:true});
+function bindPlaced(id,el){
+  const pos=+el.dataset.pos; let timer=null,longFired=false,sx=0,sy=0,moved=false;
+  const start=(x,y)=>{longFired=false;moved=false;sx=x;sy=y; timer=setTimeout(()=>{longFired=true; if(!PINCH&&!moved)openTMenu(id,pos,el);},600);};
+  const move=(x,y)=>{if(Math.abs(x-sx)>12||Math.abs(y-sy)>12){moved=true;clearTimeout(timer);}};
+  const end=()=>{clearTimeout(timer); if(longFired||PINCH||moved)return; if(graded)return; // tap = remove
+    let cur=answers[id]||[]; cur.splice(pos,1); answers[id]=cur; renderArrange(id,WRITE[+id.slice(1)]); save(); updProg();};
+  el.addEventListener('pointerdown',e=>{if(graded)return; start(e.clientX,e.clientY);});
+  el.addEventListener('pointermove',e=>move(e.clientX,e.clientY));
+  el.addEventListener('pointerup',end);
+  el.addEventListener('pointerleave',()=>clearTimeout(timer));
+}
+// transform popup
+let TCTX=null;
+function openTMenu(id,pos,el){
+  const it=WRITE[+id.slice(1)]; const p=answers[id][pos]; const b=it.bank[p.k];
+  const vlist=b.v||[b.t];
+  TCTX={id,pos};
+  const wrap=document.getElementById('tvwrap');
+  wrap.innerHTML=vlist.map(v=>`<span class="v${norm(v)===norm(p.f)?' cur':''}" onclick="applyT('${esc(v).replace(/'/g,"\\'")}')">${esc(v)}</span>`).join("");
+  const m=document.getElementById('tmenu'), ov=document.getElementById('tovl');
+  ov.classList.add('show'); m.classList.add('show');
+  const r=el.getBoundingClientRect(); let top=r.bottom+8, left=Math.min(r.left, window.innerWidth-250);
+  if(top+120>window.innerHeight)top=r.top-130;
+  m.style.top=Math.max(8,top)+'px'; m.style.left=Math.max(8,left)+'px';
+  document.getElementById('trm').onclick=()=>{let cur=answers[id]||[];cur.splice(pos,1);answers[id]=cur;renderArrange(id,it);save();updProg();closeTMenu();};
+}
+function applyT(v){ if(!TCTX)return; const {id,pos}=TCTX; answers[id][pos].f=v; renderArrange(id,WRITE[+id.slice(1)]); save(); closeTMenu(); }
+function closeTMenu(){document.getElementById('tmenu').classList.remove('show');document.getElementById('tovl').classList.remove('show');TCTX=null;}
+function clearArr(id){if(graded)return; answers[id]=[]; renderArrange(id,WRITE[+id.slice(1)]); save(); updProg();}
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),1500);}
+function updProg(){
+  let d=0;
+  GRAMMAR.forEach((it,i)=>{const n=(answers["g"+i]||[]).length; if(n>=(it.multi?2:1))d++;});
+  WRITE.forEach((it,i)=>{if((answers["w"+i]||[]).length>=it.bank.length)d++;});
+  document.getElementById('done').textContent=d;
+}
+// ---------- GRADE ----------
+function arrStr(id){return (answers[id]||[]).map(p=>p.f).join(" ");}
+const GRADE_PW="2332";
+function askGrade(){
+  if(graded)return;
+  const pw=prompt("채점 비밀번호를 입력하세요 (선생님용)");
+  if(pw===null)return;
+  if((pw||"").trim()!==GRADE_PW){alert("비밀번호가 올바르지 않습니다.");return;}
+  gradeAll();
+}
+function gradeAll(){
+  graded=true; let correct=0,gOK=0,wOK=0;
+  GRAMMAR.forEach((it,i)=>{
+    const id="g"+i, card=document.getElementById(id); card.classList.add('graded');
+    const sel=(answers[id]||[]).slice().sort((a,b)=>a-b), key=it.ans.slice().sort((a,b)=>a-b);
+    const ok=sel.length===key.length&&sel.every((v,x)=>v===key[x]); if(ok){correct++;gOK++;}
+    it.opts.forEach((t,k)=>{const el=card.querySelector(`.opt[data-k="${k}"]`);
+      if(key.includes(k))el.classList.add('correct'); else if(sel.includes(k))el.classList.add('wrong');});
+    document.getElementById(id+"x").innerHTML=verdict(ok)+`<span class="tag">${it.tag}</span>`+it.ex.map(p=>`<p>${starify(p)}</p>`).join("");
+  });
+  WRITE.forEach((it,i)=>{
+    const id="w"+i, card=document.getElementById(id); card.classList.add('graded');
+    const mine=arrStr(id); const ok=it.accept.some(a=>norm(a)===norm(mine)); if(ok){correct++;wOK++;}
+    document.getElementById(id+"x").innerHTML=verdict(ok)+(mine.trim()?`<p style="color:#6b5f85">내 답: ${esc(mine)}</p>`:"")+`<span class="tag">${it.tag}</span>`+it.ex.map(p=>`<p>${starify(p)}</p>`).join("");
+  });
+  const max=GRAMMAR.length+WRITE.length;
+  document.getElementById('sc').textContent=correct; document.getElementById('scMax').textContent=max;
+  document.getElementById('scLine').textContent=`어법 ${gOK}/${GRAMMAR.length} · 서술형 ${wOK}/${WRITE.length}`;
+  {const v=readVoca();document.getElementById('vocaLine').textContent=v?`보카(Chapter 1) ${v.ok} / ${v.total} 정답`:'보카 점수는 Chapter 1 화면에서 확인하세요';}
+  const pct=Math.round(correct/max*100);
+  document.getElementById('scBreak').textContent=`정답률 ${pct}%  ·  ${pct>=85?"최상위권":pct>=70?"상위권":pct>=50?"중위권":"기초 보완 필요"}`;
+  document.getElementById('result').style.display="block";
+  const gb=document.getElementById('gradeBtn'); gb.textContent="채점 완료"; gb.disabled=true;
+  document.querySelector('.bar .prog').innerHTML=`<b>${correct}/${max}</b> 정답 · 아래 해설을 확인하세요`;
+  save(); document.getElementById('result').scrollIntoView({behavior:'smooth',block:'center'});
+}
+function verdict(ok){return `<div class="verdict ${ok?'v-ok':'v-no'}">${ok?'○ 정답':'✕ 오답'}</div>`;}
+function starify(p){return esc(p).replace(/★/g,'<span class="star">★</span>');}
+function resetAll(){ if(!confirm("모든 답을 지우고 다시 풀까요?"))return; answers={}; graded=false; try{localStorage.removeItem(KEY);}catch(e){}
+  const gb=document.getElementById('gradeBtn'); gb.textContent="채점하기"; gb.disabled=false;
+  document.getElementById('result').style.display="none"; render(); scrollTo({top:0,behavior:'smooth'});}
+document.getElementById('who').addEventListener('input',save);
+
+// ===== 챕터 전환 (보카 완료 감지) =====
+const vf=document.getElementById('vf');
+let vocaSeen=false;
+setInterval(()=>{try{const d=vf.contentDocument;if(!d)return;const sd=d.getElementById('s-done'),sr=d.getElementById('s-report');if((sd&&sd.classList.contains('active'))||(sr&&sr.classList.contains('active'))){if(!vocaSeen){vocaSeen=true;document.getElementById('ch1done').classList.add('show');}}}catch(e){}},800);
+document.getElementById('toCh2').addEventListener('click',()=>{document.body.classList.remove('ch1');document.getElementById('ch1done').classList.remove('show');scrollTo({top:0});});
+function readVoca(){try{const w=vf.contentWindow;if(w&&Array.isArray(w.answers)&&w.answers.length){return{ok:w.answers.filter(a=>a.ok).length,total:w.answers.length};}}catch(e){}return null;}
+render();
+</script>
+</body>
+</html>
