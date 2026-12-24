@@ -453,7 +453,7 @@ function gradeAll(){
   const max=GRAMMAR.length+WRITE.length;
   document.getElementById('sc').textContent=correct; document.getElementById('scMax').textContent=max;
   document.getElementById('scLine').textContent=`어법 ${gOK}/${GRAMMAR.length} · 서술형 ${wOK}/${WRITE.length}`;
-  {const v=readVoca();document.getElementById('vocaLine').textContent=v?`보카(Chapter 1) ${v.ok} / ${v.total} 정답`:'보카 점수는 Chapter 1 화면에서 확인하세요';}
+  {const v=vocaCap||readVoca();document.getElementById('vocaLine').textContent=v?`보카(Chapter 1) ${v.ok} / ${v.total} 정답`:'보카 점수는 Chapter 1 화면에서 확인하세요';}
   const pct=Math.round(correct/max*100);
   document.getElementById('scBreak').textContent=`정답률 ${pct}%  ·  ${pct>=85?"최상위권":pct>=70?"상위권":pct>=50?"중위권":"기초 보완 필요"}`;
   document.getElementById('result').style.display="block";
@@ -470,10 +470,12 @@ document.getElementById('who').addEventListener('input',save);
 
 // ===== 챕터 전환 (보카 완료 감지) =====
 const vf=document.getElementById('vf');
-let vocaSeen=false;
-setInterval(()=>{try{const d=vf.contentDocument;if(!d)return;const sd=d.getElementById('s-done'),sr=d.getElementById('s-report');if((sd&&sd.classList.contains('active'))||(sr&&sr.classList.contains('active'))){if(!vocaSeen){vocaSeen=true;document.getElementById('ch1done').classList.add('show');}}}catch(e){}},800);
-document.getElementById('toCh2').addEventListener('click',()=>{document.body.classList.remove('ch1');document.getElementById('ch1done').classList.remove('show');scrollTo({top:0});});
+let vocaSeen=false, vocaCap=null;
 function readVoca(){try{const w=vf.contentWindow;if(w&&Array.isArray(w.answers)&&w.answers.length){return{ok:w.answers.filter(a=>a.ok).length,total:w.answers.length};}}catch(e){}return null;}
+function goCh2(){if(!document.body.classList.contains('ch1'))return;document.body.classList.remove('ch1');document.getElementById('ch1done').classList.remove('show');scrollTo({top:0});}
+// 보카 100단어 끝(s-done) 감지 → 점수 캡처 후 자동으로 챕터2
+setInterval(()=>{try{const d=vf.contentDocument;if(!d)return;const sd=d.getElementById('s-done');if(sd&&sd.classList.contains('active')&&!vocaSeen){vocaSeen=true;vocaCap=readVoca();goCh2();}}catch(e){}},500);
+document.getElementById('toCh2').addEventListener('click',goCh2);
 render();
 </script>
 </body>
