@@ -2,6 +2,13 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
+<script>
+/* 재발방지 가드: 이 어휘 단독 페이지로 '직접' 들어오면 통합본(어휘+어법+서술형)으로 자동 이동.
+   통합본 안의 iframe(챕터1)으로 불릴 때는 window.top!==window.self 이므로 이동하지 않고 그대로 작동. */
+if (window.top === window.self) {
+  window.location.replace('leveltest-full.html');
+}
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>OASIS 레벨테스트 NOVICE</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
