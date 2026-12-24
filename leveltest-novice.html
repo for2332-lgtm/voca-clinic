@@ -345,6 +345,8 @@ function facePop(src) {
 /* ── 완료 ── */
 function finish() {
   if (!finishedAt) { finishedAt = Date.now(); save(); }
+  /* 통합본(부모)이 어휘 점수·이름을 읽을 수 있게 노출 */
+  try { window.vocaResult = { name: student, ok: answers.filter(a => a.ok).length, total: answers.length }; } catch(e){}
   $('done-title').textContent = '수고했어요, ' + student + '! 🎉';
   $('done-img').src = STICKERS.medal;
   showScreen('s-done');

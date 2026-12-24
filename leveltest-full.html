@@ -456,8 +456,10 @@ function gradeAll(){
   const max=GRAMMAR.length+WRITE.length;
   document.getElementById('sc').textContent=correct; document.getElementById('scMax').textContent=max;
   document.getElementById('scLine').textContent=`어법 ${gOK}/${GRAMMAR.length} · 서술형 ${wOK}/${WRITE.length}`;
-  {try{const nm=document.getElementById('vf').contentWindow.student;if(nm)document.getElementById('stuName').textContent='이름: '+nm;}catch(e){}}
-  {const v=vocaCap||readVoca();document.getElementById('vocaLine').textContent=v?`보카(Chapter 1) ${v.ok} / ${v.total} 정답`:'보카 점수는 Chapter 1 화면에서 확인하세요';}
+  {const v=vocaCap||readVoca();
+   const nm=(v&&v.name)||'';
+   if(nm)document.getElementById('stuName').textContent='이름: '+nm;
+   document.getElementById('vocaLine').textContent=v?`보카(Chapter 1) ${v.ok} / ${v.total} 정답`:'보카 점수는 Chapter 1 화면에서 확인하세요';}
   const pct=Math.round(correct/max*100);
   document.getElementById('scBreak').textContent=`정답률 ${pct}%  ·  ${pct>=85?"최상위권":pct>=70?"상위권":pct>=50?"중위권":"기초 보완 필요"}`;
   document.getElementById('result').style.display="block";
@@ -475,7 +477,10 @@ function resetAll(){ if(!confirm("모든 답을 지우고 다시 풀까요?"))re
 // ===== 챕터 전환 (보카 완료 감지) =====
 const vf=document.getElementById('vf');
 let vocaSeen=false, vocaCap=null;
-function readVoca(){try{const w=vf.contentWindow;if(w&&Array.isArray(w.answers)&&w.answers.length){return{ok:w.answers.filter(a=>a.ok).length,total:w.answers.length};}}catch(e){}return null;}
+function readVoca(){try{const w=vf.contentWindow;
+  if(w&&w.vocaResult&&w.vocaResult.total){return{ok:w.vocaResult.ok,total:w.vocaResult.total,name:w.vocaResult.name||''};}
+  if(w&&Array.isArray(w.answers)&&w.answers.length){return{ok:w.answers.filter(a=>a.ok).length,total:w.answers.length};}
+}catch(e){}return null;}
 function goCh2(){if(!document.body.classList.contains('ch1'))return;document.body.classList.remove('ch1');document.getElementById('ch1done').classList.remove('show');scrollTo({top:0});}
 // 보카 100단어 끝(s-done) 감지 → 점수 캡처 후 자동으로 챕터2
 setInterval(()=>{try{const d=vf.contentDocument;if(!d)return;const sd=d.getElementById('s-done');if(sd&&sd.classList.contains('active')&&!vocaSeen){vocaSeen=true;vocaCap=readVoca();goCh2();}}catch(e){}},500);
