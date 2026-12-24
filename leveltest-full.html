@@ -127,12 +127,27 @@
   .score small{font-size:18px;color:#9a8fb5}
   .result .line{color:#6b5f85;font-size:14px;margin-top:8px}
   .hide{display:none!important}
+  /* 채점 비밀번호 모달 */
+  .pwmask{position:fixed;inset:0;z-index:90;background:rgba(43,35,64,.48);display:none;align-items:center;justify-content:center;padding:20px}
+  .pwmask.show{display:flex}
+  .pwbox{background:#fff;border-radius:18px;padding:22px 20px 18px;width:100%;max-width:320px;
+    box-shadow:0 18px 50px rgba(77,45,122,.32);text-align:center}
+  .pwbox .pwtitle{font-family:'Cormorant Garamond',serif;color:var(--deepest);font-size:22px;font-weight:700}
+  .pwbox .pwsub{color:#6b5f85;font-size:13px;margin:4px 0 14px}
+  .pwbox input{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;
+    font-size:22px;text-align:center;letter-spacing:8px;font-family:inherit;background:var(--paper);color:var(--ink)}
+  .pwbox input:focus{outline:none;border-color:var(--deep)}
+  .pwbox .pwerr{color:var(--no);font-size:13px;font-weight:600;margin:9px 0 0;min-height:17px;visibility:hidden}
+  .pwbox .pwerr.show{visibility:visible}
+  .pwbox .pwbtns{display:flex;gap:10px;margin-top:16px}
+  .pwbox .pwbtns .btn{flex:1;padding:11px 0}
   @media (prefers-color-scheme: dark){
     :root:not([data-theme="light"]){--paper:#171221;--ink:#ece7f5;--soft:#241a36;--line:#3a2d52;--mid:#9b78c0}
     :root:not([data-theme="light"]) body{background:var(--paper)}
     :root:not([data-theme="light"]) .card,:root:not([data-theme="light"]) .opt,
     :root:not([data-theme="light"]) .bar,:root:not([data-theme="light"]) .tmenu,
-    :root:not([data-theme="light"]) .placed,:root:not([data-theme="light"]) .tok,:root:not([data-theme="light"]) .result{background:#201834;color:var(--ink)}
+    :root:not([data-theme="light"]) .placed,:root:not([data-theme="light"]) .tok,:root:not([data-theme="light"]) .result,
+    :root:not([data-theme="light"]) .pwbox{background:#201834;color:var(--ink)}
     :root:not([data-theme="light"]) .namebox input{background:#201834;color:var(--ink)}
   }
 
@@ -191,6 +206,20 @@
 <div class="tovl" id="tovl" onclick="closeTMenu()"></div>
 <div class="tmenu" id="tmenu"><div class="tt">필요시 알맞은 형태로 변형하세요</div><div class="vwrap" id="tvwrap"></div><button class="rm" id="trm">이 단어 빼기</button></div>
 <div class="toast" id="toast"></div>
+
+<!-- 채점 비밀번호 모달 -->
+<div class="pwmask" id="pwmask">
+  <div class="pwbox" role="dialog" aria-modal="true" aria-labelledby="pwtitle">
+    <div class="pwtitle" id="pwtitle">🔒 채점 비밀번호</div>
+    <div class="pwsub">선생님용 비밀번호를 입력하세요</div>
+    <input id="pwInput" type="password" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="••••">
+    <div class="pwerr" id="pwErr">비밀번호가 올바르지 않습니다.</div>
+    <div class="pwbtns">
+      <button class="btn ghost" id="pwCancel" type="button">취소</button>
+      <button class="btn primary" id="pwOk" type="button">채점하기</button>
+    </div>
+  </div>
+</div>
 
 <script>
 // ---------- DATA : 어법 ----------
@@ -431,13 +460,23 @@ function updProg(){
 // ---------- GRADE ----------
 function arrStr(id){return (answers[id]||[]).map(p=>p.f).join(" ");}
 const GRADE_PW="2332";
-function askGrade(){
-  if(graded)return;
-  const pw=prompt("채점 비밀번호를 입력하세요 (선생님용)");
-  if(pw===null)return;
-  if((pw||"").trim()!==GRADE_PW){alert("비밀번호가 올바르지 않습니다.");return;}
-  gradeAll();
+// 채점 비밀번호: 브라우저 prompt() 대신 HTML 모달 (입력오류/취소/정상인증 각각 처리, 채점 로직은 gradeAll 그대로)
+function askGrade(){ if(graded)return; openPwModal(); }
+function openPwModal(){
+  const m=document.getElementById('pwmask'), inp=document.getElementById('pwInput'), err=document.getElementById('pwErr');
+  err.classList.remove('show'); inp.value=''; m.classList.add('show');
+  setTimeout(()=>inp.focus(),60);
 }
+function closePwModal(){ document.getElementById('pwmask').classList.remove('show'); }
+function submitPw(){
+  const inp=document.getElementById('pwInput'), err=document.getElementById('pwErr');
+  if((inp.value||'').trim()!==GRADE_PW){ err.classList.add('show'); inp.value=''; inp.focus(); return; } // 입력 오류
+  closePwModal(); gradeAll(); // 정상 인증
+}
+document.getElementById('pwOk').addEventListener('click',submitPw);
+document.getElementById('pwCancel').addEventListener('click',closePwModal); // 취소
+document.getElementById('pwInput').addEventListener('keydown',e=>{ if(e.key==='Enter'){e.preventDefault();submitPw();} else if(e.key==='Escape'){closePwModal();} else {document.getElementById('pwErr').classList.remove('show');} });
+document.getElementById('pwmask').addEventListener('click',e=>{ if(e.target===document.getElementById('pwmask'))closePwModal(); }); // 바깥 클릭 = 취소
 function gradeAll(){
   graded=true; let correct=0,gOK=0,wOK=0;
   GRAMMAR.forEach((it,i)=>{
