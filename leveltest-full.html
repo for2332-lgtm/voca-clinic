@@ -139,6 +139,7 @@
   /* ===== 통합(챕터) ===== */
   #chapbar{position:sticky;top:0;z-index:45;background:#fff;border-bottom:1px solid var(--line);
     display:flex;gap:10px;align-items:center;justify-content:center;padding:11px 10px;font-size:13.5px;font-weight:700}
+  #resetAllBtn{position:absolute;right:10px;top:50%;transform:translateY(-50%);border:1px solid var(--line);background:#fff;color:var(--deep);border-radius:8px;padding:5px 11px;font-size:12px;font-weight:700;cursor:pointer}
   #chapbar .st{color:#c9bfe0} #chapbar .cur{color:var(--deep)} #chapbar .sep{color:var(--mid)}
   body.ch1 #chapbar .c1{color:var(--deep)} body.ch1 #chapbar .c2{color:#c9bfe0}
   body:not(.ch1) #chapbar .c1{color:#c9bfe0} body:not(.ch1) #chapbar .c2{color:var(--deep)}
@@ -153,7 +154,7 @@
 </style>
 </head>
 <body class="ch1">
-<div id="chapbar"><span class="st c1">① VOCA</span><span class="sep">›</span><span class="st c2">② GRAMMAR · WRITING</span></div>
+<div id="chapbar"><span class="st c1">① VOCA</span><span class="sep">›</span><span class="st c2">② GRAMMAR · WRITING</span><button id="resetAllBtn" title="새 학생을 위해 처음부터">↻ 처음부터</button></div>
 <section id="ch1">
   <iframe id="vf" src="leveltest-novice.html" title="Chapter 1 Voca"></iframe>
 </section>
@@ -177,7 +178,7 @@
     <div class="line" id="scBreak"></div>
     <div style="margin-top:16px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
       <button class="btn ghost" onclick="scrollTo({top:0,behavior:'smooth'})">↑ 처음으로</button>
-      <button class="btn ghost" onclick="resetAll()">다시 풀기</button>
+      <button class="btn primary" onclick="restartAll()">🔄 새 학생 / 처음부터</button>
     </div>
   </div>
 </div>
@@ -479,6 +480,8 @@ function goCh2(){if(!document.body.classList.contains('ch1'))return;document.bod
 // 보카 100단어 끝(s-done) 감지 → 점수 캡처 후 자동으로 챕터2
 setInterval(()=>{try{const d=vf.contentDocument;if(!d)return;const sd=d.getElementById('s-done');if(sd&&sd.classList.contains('active')&&!vocaSeen){vocaSeen=true;vocaCap=readVoca();goCh2();}}catch(e){}},500);
 document.getElementById('toCh2').addEventListener('click',goCh2);
+function restartAll(){if(!confirm('새 학생을 위해 처음부터 다시 시작할까요?\n(지금까지의 모든 기록이 삭제됩니다)'))return;try{localStorage.clear();}catch(e){}location.href=location.pathname;}
+document.getElementById('resetAllBtn').addEventListener('click',restartAll);
 render();
 </script>
 </body>
