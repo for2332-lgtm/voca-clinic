@@ -952,7 +952,7 @@ body { background: var(--cream); }
     <div id="rs-summary"></div>
     <div id="rs-listblock">
       <div style="background:#FFF9E8;border:2px dashed #E8D49A;border-radius:14px;padding:12px 14px;margin:0 0 12px;font-size:14.5px;color:#9A7B2E;text-align:center;line-height:1.6;font-family:'Jua',sans-serif;">✍️ 깜지 미션 · 아래 단어는<br><b style="color:#C2447A;">한글 뜻 1번 + 영어 4번</b> 쓰고<br>다 외워서 조교쌤한테 검사 받기!</div>
-      <div class="rs-list-title" id="rs-title-row">😵 끝까지 살아남은 단어 <span id="rs-count"></span></div>
+      <div class="rs-list-title" id="rs-title-row">📝 틀린 단어 · 모르는 단어 <span id="rs-count"></span></div>
       <div id="rs-list"></div>
     </div>
     <button class="btn-retry" id="btn-retry" onclick="retrySurvivors()">🔥 이 단어들만 다시 도전</button>
@@ -1345,12 +1345,10 @@ function startGame() {
 
 /* ── round flow ── */
 function showRoundIntro() {
-  $('ri-round').textContent = 'ROUND ' + roundNum;
+  $('ri-round').textContent = retryMode ? '재도전!' : 'START!';
   $('ri-count').textContent = roundList.length + '단어';
   $('ri-sticker').src = roundNum === 1 ? STICKERS.himnae : roundNum === 2 ? STICKERS.yay : STICKERS.jjang;
-  $('ri-msg').textContent = roundNum === 1
-    ? '맞히면 탈락! 틀리면 또 나와요~'
-    : '한 번 틀렸던 단어들이야. 이번엔 이겨보자! 💪';
+  $('ri-msg').textContent = '시간 안에 뜻을 골라보자!\n틀린 단어는 깜지 미션 ✏️';
   $('round-intro').classList.add('show');
   sRoundStart();
   setTimeout(() => {
@@ -1400,7 +1398,7 @@ function renderQuestion() {
 
 function updateHUD() {
   $('qz-progress').textContent = (pos + 1) + ' / ' + roundList.length;
-  $('qz-round').textContent = 'ROUND ' + roundNum;
+  $('qz-round').textContent = 'Day ' + rangeStart + (rangeEnd > rangeStart ? '~' + rangeEnd : '');
   $('qz-bar-fill').style.width = (pos / roundList.length * 100) + '%';
   $('walker').style.left = 'min(calc(' + (pos / roundList.length * 100) + '% - 8px), calc(100% - 26px))';
   $('cnt-live').textContent = '🔥 생존 ' + liveCount;
@@ -1641,7 +1639,7 @@ function settle(reason, remain) {
 function endRound() {
   stopTimer();
   saveGame(true);
-  if (survivors.length === 0) { showResult(); return; }
+  if (true) { showResult(); return; }
   $('re-title').textContent = 'ROUND ' + roundNum + ' 종료';
   $('re-out').textContent = outCount;
   $('re-live').textContent = liveCount;
@@ -1738,7 +1736,7 @@ function showResult() {
     if (review.length === 0) {
       $('rs-summary').innerHTML = gradePanel() +
         '<div class="rs-perfect"><img src="' + STICKERS.love + '" style="width:110px;"><br><b>완벽합니다!</b><br>' +
-        total + '단어 전부 한 번에 맞혔어요.<br>Day 범위를 늘려서 다시 도전해보세요.</div>';
+        total + '단어 전부 맞혔어요. 깜지 면제! 🎉<br>Day 범위를 늘려서 다시 도전해보세요.</div>';
       $('rs-listblock').style.display = 'none';
       $('btn-retry').style.display = 'none';
       resultList = []; resultLabel = '생존 단어';
@@ -1755,12 +1753,12 @@ function showResult() {
     }
   } else {
     $('rs-summary').innerHTML = gradePanel() +
-      '<div class="rs-champ"><div class="t">FINAL SURVIVORS</div>' +
+      '<div class="rs-champ"><div class="t">📝 오늘의 깜지 단어</div>' +
       '<div class="n">' + list.length + '</div>' +
-      '<div class="d">' + total + '단어 중 끝까지 살아남은 단어<br>이 리스트가 오늘 외울 단어입니다</div></div>';
+      '<div class="d">' + total + '단어 중 틀리거나 몰랐던 단어<br>깜지 쓰고 외워서 조교쌤 검사!</div></div>';
     $('rs-listblock').style.display = 'block';
-    $('rs-title-row').firstChild.textContent = '😵 끝까지 살아남은 단어 ';
-    $('rs-count').textContent = '틀린 횟수 순';
+    $('rs-title-row').firstChild.textContent = '📝 틀린 단어 · 모르는 단어 ';
+    $('rs-count').textContent = list.length + '개';
     renderList(list);
     $('btn-retry').style.display = 'block';
     resultList = list; resultLabel = '생존 단어';
@@ -1849,7 +1847,7 @@ function checkSave() {
     const d = JSON.parse(raw);
     if (!d.roundList || !d.roundList.length) { clearSave(); return; }
     $('resume-desc').textContent =
-      'Day ' + d.rangeStart + '~' + d.rangeEnd + ' · ROUND ' + d.roundNum +
+      'Day ' + d.rangeStart + '~' + d.rangeEnd +
       ' · ' + Math.min(d.pos + 1, d.roundList.length) + '/' + d.roundList.length + ' 진행 중';
     $('resume-banner').classList.add('show');
   } catch (e) { clearSave(); }
