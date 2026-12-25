@@ -1019,7 +1019,8 @@ let busy = false;
 /* arcade */
 let score = 0, combo = 0, maxCombo = 0;
 let r1Answered = 0, r1Correct = 0;   // 첫 라운드 성적 (등급용)
-let retryMode = false;               // '이 단어들만 다시 도전' 여부 (기록 경쟁 제외)
+let retryMode = false;
+let retryTotal = 0;               // '이 단어들만 다시 도전' 여부 (기록 경쟁 제외)
 const BEST_KEY = 'vocaCuteBest_v1';
 
 /* per-question runtime */
@@ -1729,14 +1730,15 @@ function gradePanel() {
 
 function showResult() {
   clearSave();
-  const list = finalList();
-  const total = words.length;
+  const list = everLiveList();
+  const total = retryMode ? retryTotal : words.length;
   if (list.length === 0) {
     const review = everLiveList();
     if (review.length === 0) {
       $('rs-summary').innerHTML = gradePanel() +
-        '<div class="rs-perfect"><img src="' + STICKERS.love + '" style="width:110px;"><br><b>완벽합니다!</b><br>' +
-        total + '단어 전부 맞혔어요. 깜지 면제! 🎉<br>Day 범위를 늘려서 다시 도전해보세요.</div>';
+        (retryMode
+        ? '<div class="rs-perfect"><img src="' + STICKERS.love + '" style="width:110px;"><br><b>재도전 통과!</b><br>다시 도전한 ' + total + '단어를 전부 맞혔어요.<br>이제 깜지 들고 조교쌤께 검사 받으러 가자! ✏️</div>'
+        : '<div class="rs-perfect"><img src="' + STICKERS.love + '" style="width:110px;"><br><b>완벽합니다!</b><br>' + total + '단어 전부 맞혔어요. 깜지 면제! 🎉<br>Day 범위를 늘려서 다시 도전해보세요.</div>');
       $('rs-listblock').style.display = 'none';
       $('btn-retry').style.display = 'none';
       resultList = []; resultLabel = '생존 단어';
@@ -1755,7 +1757,7 @@ function showResult() {
     $('rs-summary').innerHTML = gradePanel() +
       '<div class="rs-champ"><div class="t">📝 오늘의 깜지 단어</div>' +
       '<div class="n">' + list.length + '</div>' +
-      '<div class="d">' + total + '단어 중 틀리거나 몰랐던 단어<br>깜지 쓰고 외워서 조교쌤 검사!</div></div>';
+      '<div class="d">' + (retryMode ? '재도전 ' : '') + total + '단어 중 틀리거나 몰랐던 단어<br>깜지 쓰고 외워서 조교쌤 검사!</div></div>';
     $('rs-listblock').style.display = 'block';
     $('rs-title-row').firstChild.textContent = '📝 틀린 단어 · 모르는 단어 ';
     $('rs-count').textContent = list.length + '개';
@@ -1786,6 +1788,7 @@ function renderList(list) {
 function retrySurvivors() {
   if (!resultList.length) return;
   const ids = resultList.map(w => w.id);
+  retryTotal = ids.length;
   roundList = shuffle(ids);
   survivors = [];
   roundNum = 1;
