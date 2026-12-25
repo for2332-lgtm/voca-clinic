@@ -2178,6 +2178,7 @@ function showResult() {
   const sec = document.getElementById('wrongSection');
   sec.innerHTML = '';
   if (wrongList.length > 0) {
+    sec.innerHTML += "<div style=\"background:#FFF9E8;border:2px dashed #E8D49A;border-radius:14px;padding:12px 14px;margin:0 0 12px;font-size:14.5px;color:#9A7B2E;text-align:center;line-height:1.6;font-weight:700;\">✍️ 깜지 미션 · 아래 단어는<br><b style=\"color:#C2447A;\">한글 뜻 1번 + 영어 4번</b> 쓰고<br>다 외워서 조교쌤한테 검사 받기!</div>";
     sec.innerHTML += `<div class="wrong-list-title">✗ 틀린 단어 (${wrongList.length}개)</div>`;
     wrongList.forEach(w => {
       sec.innerHTML += `
