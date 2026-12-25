@@ -1,0 +1,3267 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VOCA Clinic BASIC | 오아시스 영어학원</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&family=Noto+Sans+KR:wght@400;500;700&family=Montserrat:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0F2357;
+    --navy-light: #1a3580;
+    --navy-dark: #081740;
+    --cream: #F5EDD9;
+    --cream-dark: #EBE0C4;
+    --gold: #C9A84C;
+    --gold-light: #E8C96A;
+    --white: #FDFAF4;
+    --text-dark: #0F2357;
+    --text-mid: #3a5080;
+    --correct: #2E7D32;
+    --correct-bg: #E8F5E9;
+    --wrong: #C62828;
+    --wrong-bg: #FFEBEE;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Noto Sans KR', sans-serif;
+    background: var(--cream);
+    color: var(--navy);
+    min-height: 100vh;
+    word-break: keep-all;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    background: var(--navy);
+    padding: 18px 24px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    border-bottom: 3px solid var(--gold);
+  }
+  .logo-mark {
+    width: 40px; height: 40px;
+    background: var(--gold);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900;
+    font-size: 18px;
+    color: var(--navy);
+    flex-shrink: 0;
+  }
+  .header-text h1 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 16px;
+    font-weight: 900;
+    color: var(--cream);
+    letter-spacing: 1px;
+  }
+  .header-text p {
+    font-size: 11px;
+    color: var(--gold-light);
+    margin-top: 1px;
+  }
+
+  /* ── SCREENS ── */
+  .screen { display: none; }
+  .screen.active { display: block; }
+
+  /* ── START SCREEN ── */
+  #startScreen {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 32px 20px 40px;
+  }
+  .start-title {
+    text-align: center;
+    margin-bottom: 32px;
+  }
+  .start-title h2 {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 6px;
+  }
+  .start-title p {
+    font-size: 13px;
+    color: var(--text-mid);
+  }
+
+  .card {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 24px 20px;
+    margin-bottom: 16px;
+    border: 1.5px solid var(--cream-dark);
+    box-shadow: 0 2px 12px rgba(15,35,87,0.07);
+  }
+  .card-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  .range-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .range-row span {
+    font-size: 13px;
+    color: var(--text-mid);
+    white-space: nowrap;
+  }
+  select {
+    flex: 1;
+    padding: 10px 14px;
+    border: 1.5px solid var(--cream-dark);
+    border-radius: 10px;
+    background: var(--cream);
+    color: var(--navy);
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%230F2357' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    cursor: pointer;
+  }
+  select:focus { outline: none; border-color: var(--navy); }
+
+  .info-box {
+    background: var(--navy);
+    border-radius: 10px;
+    padding: 14px 16px;
+    display: flex;
+    gap: 20px;
+    margin-top: 16px;
+  }
+  .info-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 1;
+  }
+  .info-num {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 26px;
+    font-weight: 900;
+    color: var(--gold-light);
+  }
+  .info-desc {
+    font-size: 10px;
+    color: rgba(245,237,217,0.7);
+    margin-top: 2px;
+  }
+
+  .btn-start {
+    width: 100%;
+    padding: 16px;
+    background: var(--navy);
+    color: var(--cream);
+    border: none;
+    border-radius: 12px;
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 8px;
+    border-bottom: 3px solid var(--gold);
+    transition: all 0.15s;
+    letter-spacing: 0.5px;
+  }
+  .btn-start:hover { background: var(--navy-light); transform: translateY(-1px); }
+  .btn-start:active { transform: translateY(0); }
+
+  /* ── QUIZ SCREEN ── */
+  #quizScreen {
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 20px 16px 40px;
+  }
+
+  .quiz-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+  }
+  .quiz-progress-text {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-mid);
+  }
+  .quiz-day-badge {
+    background: var(--navy);
+    color: var(--gold-light);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-family: 'Montserrat', sans-serif;
+  }
+
+  .progress-bar-wrap {
+    height: 6px;
+    background: var(--cream-dark);
+    border-radius: 3px;
+    margin-bottom: 28px;
+    overflow: hidden;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    background: var(--gold);
+    border-radius: 3px;
+    transition: width 0.4s ease;
+  }
+
+  .word-card {
+    background: var(--navy);
+    border-radius: 20px;
+    padding: 36px 28px;
+    text-align: center;
+    margin-bottom: 24px;
+    box-shadow: 0 8px 32px rgba(15,35,87,0.18);
+    position: relative;
+    overflow: hidden;
+  }
+  .word-card::before {
+    content: '';
+    position: absolute;
+    top: -30px; right: -30px;
+    width: 120px; height: 120px;
+    border-radius: 50%;
+    background: rgba(201,168,76,0.08);
+  }
+  .word-num {
+    font-size: 11px;
+    color: rgba(245,237,217,0.5);
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 14px;
+  }
+  .word-english {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 34px;
+    font-weight: 900;
+    color: var(--cream);
+    line-height: 1.1;
+    margin-bottom: 8px;
+  }
+  .word-hint {
+    font-size: 12px;
+    color: rgba(245,237,217,0.45);
+    margin-top: 4px;
+  }
+
+  .choices {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .choice-btn {
+    background: var(--white);
+    border: 1.5px solid var(--cream-dark);
+    border-radius: 12px;
+    padding: 14px 12px;
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--navy);
+    cursor: pointer;
+    transition: all 0.12s;
+    text-align: center;
+    word-break: keep-all;
+    line-height: 1.4;
+  }
+  .choice-btn:hover:not(:disabled) {
+    background: var(--navy);
+    color: var(--cream);
+    border-color: var(--navy);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(15,35,87,0.15);
+  }
+  .choice-btn:active:not(:disabled) { transform: translateY(0); }
+  .choice-btn.selected {
+    background: var(--navy);
+    color: var(--cream);
+    border-color: var(--navy);
+  }
+  .choice-num {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--gold);
+    display: block;
+    margin-bottom: 4px;
+  }
+  .choice-btn.selected .choice-num { color: var(--gold-light); }
+
+  .skip-btn {
+    display: block;
+    width: 100%;
+    padding: 11px;
+    background: transparent;
+    border: 1.5px solid var(--cream-dark);
+    border-radius: 10px;
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 13px;
+    color: var(--text-mid);
+    cursor: pointer;
+    transition: all 0.12s;
+  }
+  .skip-btn:hover { border-color: var(--navy); color: var(--navy); }
+
+
+  /* ── RESULT SCREEN ── */
+  #resultScreen {
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 24px 16px 48px;
+  }
+
+  .result-header {
+    text-align: center;
+    margin-bottom: 24px;
+  }
+  .result-score-ring {
+    width: 110px; height: 110px;
+    margin: 0 auto 16px;
+    position: relative;
+  }
+  .result-score-ring svg { transform: rotate(-90deg); }
+  .score-text {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+  }
+  .score-pct {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 26px;
+    font-weight: 900;
+    color: var(--navy);
+    display: block;
+  }
+  .score-sub {
+    font-size: 10px;
+    color: var(--text-mid);
+    display: block;
+    margin-top: -2px;
+  }
+  .result-title {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 4px;
+  }
+  .result-subtitle {
+    font-size: 13px;
+    color: var(--text-mid);
+  }
+
+  .result-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .stat-card {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 14px 10px;
+    text-align: center;
+    border: 1.5px solid var(--cream-dark);
+  }
+  .stat-num {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 22px;
+    font-weight: 900;
+  }
+  .stat-num.correct { color: var(--correct); }
+  .stat-num.wrong { color: var(--wrong); }
+  .stat-num.total { color: var(--navy); }
+  .stat-label { font-size: 11px; color: var(--text-mid); margin-top: 3px; }
+
+  .wrong-list-title {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .wrong-item {
+    background: var(--white);
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-bottom: 8px;
+    border-left: 3px solid var(--wrong);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .wrong-english {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--navy);
+  }
+  .wrong-answer-row { font-size: 12px; margin-top: 3px; }
+  .wrong-correct { color: var(--correct); font-weight: 700; }
+  .wrong-my { color: var(--wrong); }
+  .wrong-day {
+    font-size: 10px;
+    color: var(--text-mid);
+    white-space: nowrap;
+    margin-top: 2px;
+  }
+
+  .result-btns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 20px;
+  }
+  .btn-retry {
+    padding: 14px;
+    background: var(--navy);
+    color: var(--cream);
+    border: none;
+    border-radius: 12px;
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    border-bottom: 3px solid var(--gold);
+    transition: all 0.15s;
+  }
+  .btn-retry:hover { background: var(--navy-light); }
+  .btn-back {
+    padding: 14px;
+    background: transparent;
+    color: var(--navy);
+    border: 1.5px solid var(--navy);
+    border-radius: 12px;
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .btn-back:hover { background: var(--navy); color: var(--cream); }
+
+  .correct-list-title {
+    font-size: 12px;
+    font-weight: 700;
+    color: #2E7D32;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    margin-top: 16px;
+  }
+  .correct-item {
+    background: var(--white);
+    border-radius: 10px;
+    padding: 10px 14px;
+    margin-bottom: 6px;
+    border-left: 3px solid var(--correct);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .correct-english {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--navy);
+  }
+  .correct-korean { font-size: 12px; color: var(--correct); font-weight: 500; }
+
+  .divider {
+    height: 1px;
+    background: var(--cream-dark);
+    margin: 20px 0;
+  }
+
+  /* ── 이어서 풀기 모달 ── */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(15,35,87,0.6);
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .modal-overlay.active { display: flex; }
+  .modal-box {
+    background: var(--white);
+    border-radius: 20px;
+    padding: 28px 24px;
+    max-width: 360px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 16px 48px rgba(15,35,87,0.25);
+  }
+  .modal-icon { font-size: 36px; margin-bottom: 12px; }
+  .modal-title {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 8px;
+  }
+  .modal-desc {
+    font-size: 13px;
+    color: var(--text-mid);
+    margin-bottom: 20px;
+    line-height: 1.6;
+    word-break: keep-all;
+  }
+  .modal-progress {
+    background: var(--navy);
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .modal-progress-label { font-size: 12px; color: rgba(245,237,217,0.7); }
+  .modal-progress-val {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 18px;
+    font-weight: 900;
+    color: var(--gold-light);
+  }
+  .modal-btns { display: flex; flex-direction: column; gap: 10px; }
+  .btn-continue {
+    padding: 14px;
+    background: var(--navy);
+    color: var(--cream);
+    border: none;
+    border-radius: 12px;
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    border-bottom: 3px solid var(--gold);
+    transition: all 0.15s;
+  }
+  .btn-continue:hover { background: var(--navy-light); }
+  .btn-restart {
+    padding: 12px;
+    background: transparent;
+    color: var(--text-mid);
+    border: 1.5px solid var(--cream-dark);
+    border-radius: 12px;
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .btn-restart:hover { border-color: var(--navy); color: var(--navy); }
+</style>
+<!-- PWA -->
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0C0C0E">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="어휘클리닉">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+</head>
+<body>
+
+<!-- ===== 이어서 풀기 모달 ===== -->
+<div class="modal-overlay" id="resumeModal">
+  <div class="modal-box">
+    <div class="modal-icon">📌</div>
+    <div class="modal-title">이전 학습이 남아있어요!</div>
+    <div class="modal-desc" id="modalDesc">중간에 멈춘 학습을 이어서 풀 수 있어요.</div>
+    <div class="modal-progress">
+      <span class="modal-progress-label">진행 현황</span>
+      <span class="modal-progress-val" id="modalProgress">0 / 0</span>
+    </div>
+    <div class="modal-btns">
+      <button class="btn-continue" onclick="resumeQuiz()">▶ 이어서 풀기</button>
+      <button class="btn-restart" onclick="dismissResume()">처음부터 새로 시작</button>
+    </div>
+  </div>
+</div>
+
+<div class="header">
+  <div class="logo-mark">O</div>
+  <div class="header-text">
+    <h1>VOCA CLINIC</h1>
+    <p>VIOLET WORDS BASIC 중등 영단어·숙어 | 산본 오아시스 영어학원</p>
+  </div>
+</div>
+
+<!-- ===== START SCREEN ===== -->
+<div id="startScreen" class="screen active">
+  <div class="start-title">
+    <h2>Day 범위를 선택하세요</h2>
+    <p>선택한 범위의 단어를 순서대로 출제합니다</p>
+  </div>
+
+  <div class="card">
+    <div class="card-label">📖 학습 범위</div>
+    <div class="range-row">
+      <select id="startDay">
+        <!-- filled by JS -->
+      </select>
+      <span>일 부터</span>
+      <select id="endDay">
+        <!-- filled by JS -->
+      </select>
+      <span>일 까지</span>
+    </div>
+    <div class="info-box" id="infoBox">
+      <div class="info-item">
+        <span class="info-num" id="infodays">—</span>
+        <span class="info-desc">Days</span>
+      </div>
+      <div class="info-item">
+        <span class="info-num" id="infowords">—</span>
+        <span class="info-desc">단어 수</span>
+      </div>
+    </div>
+  </div>
+
+  <button class="btn-start" onclick="startQuiz()">▶ 시작하기</button>
+</div>
+
+<!-- ===== QUIZ SCREEN ===== -->
+<div id="quizScreen" class="screen">
+  <div class="quiz-topbar">
+    <span class="quiz-progress-text" id="progressText">1 / 32</span>
+    <span class="quiz-day-badge" id="dayBadge">Day 1</span>
+  </div>
+  <div class="progress-bar-wrap">
+    <div class="progress-bar-fill" id="progressFill" style="width:0%"></div>
+  </div>
+  <div class="word-card">
+    <div class="word-num" id="wordNum">No.1</div>
+    <div class="word-english" id="wordEnglish">consider</div>
+    <div class="word-hint" id="wordHint">Day 1</div>
+  </div>
+  <div class="choices" id="choicesContainer"></div>
+  <button class="skip-btn" onclick="skipWord()">→ 모르겠어요 (넘기기)</button>
+</div>
+
+<!-- ===== RESULT SCREEN ===== -->
+<div id="resultScreen" class="screen">
+  <div class="result-header">
+    <div class="result-score-ring">
+      <svg width="110" height="110" viewBox="0 0 110 110">
+        <circle cx="55" cy="55" r="46" fill="none" stroke="#EBE0C4" stroke-width="8"/>
+        <circle cx="55" cy="55" r="46" fill="none" stroke="#C9A84C" stroke-width="8"
+          stroke-linecap="round" stroke-dasharray="289" id="scoreCircle" stroke-dashoffset="289"/>
+      </svg>
+      <div class="score-text">
+        <span class="score-pct" id="scorePct">0%</span>
+        <span class="score-sub" id="scoreRaw">0/0</span>
+      </div>
+    </div>
+    <div class="result-title" id="resultTitle">결과</div>
+    <div class="result-subtitle" id="resultSubtitle"></div>
+  </div>
+
+  <div class="result-stats">
+    <div class="stat-card">
+      <div class="stat-num total" id="statTotal">0</div>
+      <div class="stat-label">총 문제</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num correct" id="statCorrect">0</div>
+      <div class="stat-label">정답</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num wrong" id="statWrong">0</div>
+      <div class="stat-label">오답+미답</div>
+    </div>
+  </div>
+
+  <div id="wrongSection"></div>
+
+  <div class="result-btns">
+    <button class="btn-back" onclick="goHome()" style="grid-column: 1 / -1;">← 처음으로 돌아가기</button>
+  </div>
+</div>
+
+<script>
+// ============================================================
+// VIOLET WORDS BASIC 데이터 (Day 1~70, 각 Day 30단어)
+// choices: [정답포함 4개], 정답은 choices[0]이 아님 — 별도 answerIdx
+// 구조: {en, ko, options:[4개 한국어], answer:0~3}
+// ============================================================
+
+const VOCAB = {};
+
+// Helper to build a question entry
+function q(en, ko, w2, w3, w4) {
+  return { en, ko, distractors: [w2, w3, w4] };
+}
+
+function makeDay(words) {
+  return words.map(w => q(w[0], w[1], w[2], w[3], w[4]));
+}
+
+VOCAB[1] = makeDay([
+  ["age","① 나이 ② 시대","부모 (보통 parents로 씀)","태어나다","축하하다, 기념하다"],
+  ["adult","성인, 어른","(형) 나이가 더 많은 (명) 연장자","친척","십대"],
+  ["cousin","사촌","초대, 초대장","~을 돌보다","모이다, 모으다"],
+  ["husband","남편","기쁨, 즐거움","친척","결혼식"],
+  ["celebrate","축하하다, 기념하다","조카 (남자 조카)","모이다","자라다 (어른이 되다)"],
+  ["be born","태어나다","~와 결혼하다","초대, 초대장","축하하다, 기념하다"],
+  ["get together","모이다","여성, 숙녀","기념일","사촌"],
+  ["support","(동) 지지하다 (명) 지지, 지원","조카딸 (여자 조카)","부모 (보통 parents로 씀)","자라다 (어른이 되다)"],
+  ["parent","부모 (보통 parents로 씀)","십대","① 나이 ② 시대","친척"],
+  ["niece","조카딸 (여자 조카)","(형) 나이가 더 많은 (명) 연장자","초대, 초대장","기쁨, 즐거움"],
+  ["lady","여성, 숙녀","기념일","태어나다","성인, 어른"],
+  ["proud","① 자랑스러워하는 ② 거만한","조부모 (보통 grandparents로 씀)","남편","자라다 (어른이 되다)"],
+  ["wife","아내 (여럿일 땐 wives)","기쁨, 즐거움","남편","일생, 평생"],
+  ["anniversary","기념일","모이다","친척","태어나다"],
+  ["marry","~와 결혼하다","일생, 평생","신사","결혼식"],
+  ["relative","친척","기쁨, 즐거움","조부모 (보통 grandparents로 씀)","아내 (여럿일 땐 wives)"],
+  ["lifetime","일생, 평생","조카딸 (여자 조카)","① 자랑스러워하는 ② 거만한","태어나다"],
+  ["invitation","초대, 초대장","아내 (여럿일 땐 wives)","조카딸 (여자 조카)","모이다"],
+  ["gentleman","신사","태어나다","일생, 평생","~와 결혼하다"],
+  ["gather","모이다, 모으다","기쁨, 즐거움","일생, 평생","십대"],
+  ["grandparent","조부모 (보통 grandparents로 씀)","일생, 평생","(동) 지지하다 (명) 지지, 지원","~와 결혼하다"],
+  ["elder","(형) 나이가 더 많은 (명) 연장자","~와 잘 지내다","① 자랑스러워하는 ② 거만한","친척"],
+  ["joy","기쁨, 즐거움","성인, 어른","(사람을) 축하하다","결혼식"],
+  ["wedding","결혼식","아내 (여럿일 땐 wives)","성인, 어른","조부모 (보통 grandparents로 씀)"],
+  ["teenager","십대","기념일","~을 돌보다","태어나다"],
+  ["take care of","~을 돌보다","태어나다","~와 결혼하다","친척"],
+  ["grow up","자라다 (어른이 되다)","여성, 숙녀","모이다, 모으다","~와 잘 지내다"],
+  ["congratulate","(사람을) 축하하다","성인, 어른","초대, 초대장","일생, 평생"],
+  ["get along with","~와 잘 지내다","여성, 숙녀","모이다, 모으다","아내 (여럿일 땐 wives)"],
+  ["nephew","조카 (남자 조카)","아내 (여럿일 땐 wives)","결혼식","남편"]
+]);
+VOCAB[2] = makeDay([
+  ["draw","① 그리다 ② 끌어당기다","보장하다","선택지, 선택권","소포, 꾸러미"],
+  ["select","고르다, 선택하다","나쁜","목록","(맛이) 신"],
+  ["yell","소리치다","~의 가치가 있는 (be worth ~ing)","날카로운","고르다, 선택하다"],
+  ["list","목록","계산대, 판매대","소리치다","숨다, 숨기다"],
+  ["stand","① 서다 ② 참다","① 시력 ② 광경","숨다, 숨기다","계산대, 판매대"],
+  ["price","가격","비명을 지르다","나쁜","뒤쫓다"],
+  ["listen","(귀 기울여) 듣다 (listen to)","① 조언 ② 팁, 봉사료","비명을 지르다","비싼"],
+  ["worth","~의 가치가 있는 (be worth ~ing)","① 시력 ② 광경","① 행동하다 ② 연기하다","비싼"],
+  ["waste","(동) 낭비하다 (명) 쓰레기","비싼","나쁜","뒤쫓다"],
+  ["lose","① 잃어버리다 ② 지다","소리치다","숨다, 숨기다","목록"],
+  ["sharp","날카로운","나쁜","① 시력 ② 광경","떨어지다, 떨어뜨리다"],
+  ["sight","① 시력 ② 광경","나쁜","(동) 낭비하다 (명) 쓰레기","색깔"],
+  ["bad","나쁜","소리치다","떨어지다, 떨어뜨리다","① 조언 ② 팁, 봉사료"],
+  ["scream","비명을 지르다","막대, 막대기","① 시력 ② 광경","비싼"],
+  ["tip","① 조언 ② 팁, 봉사료","팔다","보장하다","① 그리다 ② 끌어당기다"],
+  ["chase","뒤쫓다","소포, 꾸러미","(동) 맛이 나다 (명) 맛","① 서다 ② 참다"],
+  ["sour","(맛이) 신","목록","가격","선택지, 선택권"],
+  ["bar","막대, 막대기","비명을 지르다","(맛이) 신","선택지, 선택권"],
+  ["counter","계산대, 판매대","숨다, 숨기다","고르다, 선택하다","나쁜"],
+  ["sell","팔다","① 시력 ② 광경","색깔","소포, 꾸러미"],
+  ["soft","부드러운","소포, 꾸러미","보장하다","숨다, 숨기다"],
+  ["hide","숨다, 숨기다","① 행동하다 ② 연기하다","비명을 지르다","선택지, 선택권"],
+  ["taste","(동) 맛이 나다 (명) 맛","비명을 지르다","비싼","① 그리다 ② 끌어당기다"],
+  ["option","선택지, 선택권","숨다, 숨기다","날카로운","(귀 기울여) 듣다 (listen to)"],
+  ["act","① 행동하다 ② 연기하다","(맛이) 신","(동) 맛이 나다 (명) 맛","보장하다"],
+  ["guarantee","보장하다","① 서다 ② 참다","비명을 지르다","비싼"],
+  ["expensive","비싼","(맛이) 신","① 조언 ② 팁, 봉사료","숨다, 숨기다"],
+  ["drop","떨어지다, 떨어뜨리다","부드러운","(맛이) 신","① 시력 ② 광경"],
+  ["package","소포, 꾸러미","가격","(귀 기울여) 듣다 (listen to)","① 그리다 ② 끌어당기다"],
+  ["color","색깔","(맛이) 신","숨다, 숨기다","목록"]
+]);
+VOCAB[3] = makeDay([
+  ["west","서쪽","선장, 주장","동쪽","도착하다 (arrive at[in])"],
+  ["arrive","도착하다 (arrive at[in])","① ~ 위에 ② ~이 넘는","① 신청하다 ② 적용하다","서쪽"],
+  ["claim","① 주장하다 ② 요구하다","동쪽","~ 아래에","① ~ 위에 ② ~이 넘는"],
+  ["some","몇몇의, 약간의","① ~ 위에 ② ~이 넘는","도착하다 (arrive at[in])","~ 뒤에"],
+  ["get lost","길을 잃다","~을 따라","① ~ 위에 ② ~이 넘는","마침내"],
+  ["return","돌아오다, 돌려주다","몇몇의, 약간의","길을 잃다","~을 따라"],
+  ["under","~ 아래에","(형) 가까운 (부) 가까이","동쪽","돌아오다, 돌려주다"],
+  ["landscape","풍경","~ 아래에","동쪽","몇몇의, 약간의"],
+  ["flight","비행, 항공편","(부) 오직 (형) 유일한","① ~ 이후로 ② ~하기 때문에","① 주장하다 ② 요구하다"],
+  ["each","각각의","(부) 오직 (형) 유일한","동쪽","① ~ 위에 ② ~이 넘는"],
+  ["east","동쪽","① 주장하다 ② 요구하다","(동) 여행하다 (명) 여행","~ 아래에"],
+  ["journey","(긴) 여행, 여정","~을 따라","① 떠나다 ② 남기다","~ 아래에"],
+  ["much","(형) (양이) 많은","길을 잃다","절반 (여럿일 땐 halves)","① 주장하다 ② 요구하다"],
+  ["since","① ~ 이후로 ② ~하기 때문에","몇몇의, 약간의","① ~ 위에 ② ~이 넘는","~을 따라"],
+  ["leave","① 떠나다 ② 남기다","선장, 주장","~ 뒤에","(긴) 여행, 여정"],
+  ["eventually","결국","길을 잃다","① 주장하다 ② 요구하다","~ 뒤에"],
+  ["captain","선장, 주장","~ 뒤에","동쪽","① 주장하다 ② 요구하다"],
+  ["ago","(지금부터) ~ 전에","몇몇의, 약간의","풍경","① 떠나다 ② 남기다"],
+  ["apply","① 신청하다 ② 적용하다","도착하다 (arrive at[in])","~을 따라","~ 아래에"],
+  ["only","(부) 오직 (형) 유일한","(동) 여행하다 (명) 여행","드러내다, 노출시키다","① 전망 ② 견해"],
+  ["travel","(동) 여행하다 (명) 여행","하나의","마침내","풍경"],
+  ["single","하나의","(형) (양이) 많은","(부) 오직 (형) 유일한","① ~ 위에 ② ~이 넘는"],
+  ["near","(형) 가까운 (부) 가까이","(긴) 여행, 여정","~ 아래에","결국"],
+  ["finally","마침내","(형) 가까운 (부) 가까이","~을 따라","결국"],
+  ["half","절반 (여럿일 땐 halves)","① ~ 이후로 ② ~하기 때문에","비행, 항공편","각각의"],
+  ["expose","드러내다, 노출시키다","각각의","몇몇의, 약간의","① ~ 위에 ② ~이 넘는"],
+  ["along","~을 따라","동쪽","드러내다, 노출시키다","각각의"],
+  ["over","① ~ 위에 ② ~이 넘는","비행, 항공편","~ 뒤에","돌아오다, 돌려주다"],
+  ["view","① 전망 ② 견해","서쪽","~을 따라","절반 (여럿일 땐 halves)"],
+  ["behind","~ 뒤에","(형) (양이) 많은","몇몇의, 약간의","(동) 여행하다 (명) 여행"]
+]);
+VOCAB[4] = makeDay([
+  ["street","거리, 길","마을","① 작동하다 ② 수술하다","시장"],
+  ["wheel","바퀴","피곤한, 지친","잠들다","장애가 있는"],
+  ["weigh","무게가 ~이다","① 길, 선로 ② 자국","암(병)","습관"],
+  ["road","길, 도로","① 작동하다 ② 수술하다","숨, 호흡","기침하다"],
+  ["habit","습관","시장","쉬다, 긴장을 풀다","거리, 길"],
+  ["bicycle","자전거","① 작동하다 ② 수술하다","습관","교통, 교통량"],
+  ["cancer","암(병)","① 작동하다 ② 수술하다","주사를 놓다","죽다"],
+  ["inject","주사를 놓다","숨, 호흡","(동) 순찰하다 (명) 순찰","죽다"],
+  ["relax","쉬다, 긴장을 풀다","타다","(형) 옳은 (명) 오른쪽","① 길, 선로 ② 자국"],
+  ["cough","기침하다","타다","(형) 옳은 (명) 오른쪽","거리, 길"],
+  ["health","건강","피곤한, 지친","암(병)","(동) 충돌하다 (명) 사고"],
+  ["crash","(동) 충돌하다 (명) 사고","주사를 놓다","습관","죽다"],
+  ["operate","① 작동하다 ② 수술하다","(형) 옳은 (명) 오른쪽","시장","(동) 순찰하다 (명) 순찰"],
+  ["right","(형) 옳은 (명) 오른쪽","기침하다","차량, 탈것","자전거"],
+  ["traffic","교통, 교통량","잠들다","거리, 길","무게가 ~이다"],
+  ["fall asleep","잠들다","기침하다","(형) 옳은 (명) 오른쪽","주사를 놓다"],
+  ["distance","(떨어진) 거리","피곤한, 지친","정신의, 마음의","잠들다"],
+  ["disabled","장애가 있는","건강","습관","(동) 순찰하다 (명) 순찰"],
+  ["left","(명) 왼쪽 (동) leave의 과거형","(떨어진) 거리","길, 도로","(동) 순찰하다 (명) 순찰"],
+  ["mental","정신의, 마음의","(동) 순찰하다 (명) 순찰","시장","거리, 길"],
+  ["die","죽다","숨, 호흡","습관","건강"],
+  ["track","① 길, 선로 ② 자국","암(병)","쉬다, 긴장을 풀다","시장"],
+  ["patrol","(동) 순찰하다 (명) 순찰","쉬다, 긴장을 풀다","기침하다","주사를 놓다"],
+  ["ride","타다","주사를 놓다","앞을 못 보는","차량, 탈것"],
+  ["market","시장","바퀴","죽다","(형) 옳은 (명) 오른쪽"],
+  ["blind","앞을 못 보는","쉬다, 긴장을 풀다","거리, 길","피곤한, 지친"],
+  ["village","마을","죽다","(떨어진) 거리","잠들다"],
+  ["vehicle","차량, 탈것","① 작동하다 ② 수술하다","① 길, 선로 ② 자국","피곤한, 지친"],
+  ["breath","숨, 호흡","자전거","정신의, 마음의","주사를 놓다"],
+  ["tired","피곤한, 지친","주사를 놓다","거리, 길","(동) 순찰하다 (명) 순찰"]
+]);
+VOCAB[5] = makeDay([
+  ["win","이기다, (상을) 타다","가장 좋아하는","경쟁, 대회","언덕"],
+  ["branch","① 나뭇가지 ② (가게의) 지점","참가하다 (participate in)","언덕","(스포츠의) 코치"],
+  ["explode","폭발하다","(스포츠의) 코치","(동) 연습하다 (명) 연습","크리스마스, 성탄절"],
+  ["Christmas","크리스마스, 성탄절","참가하다 (participate in)","① 나뭇가지 ② (가게의) 지점","숲"],
+  ["activity","활동","참가하다 (participate in)","허리케인","이기다, (상을) 타다"],
+  ["coach","(스포츠의) 코치","땅, 지면","참가하다 (participate in)","이기다, (상을) 타다"],
+  ["practice","(동) 연습하다 (명) 연습","① 반사하다, 비추다 ② 반영하다","선수","수수께끼, 신비"],
+  ["participate","참가하다 (participate in)","선수","야생 생물","폭발하다"],
+  ["hill","언덕","휴일, 명절","가장 좋아하는","목표, 대상"],
+  ["soil","흙, 토양","① 반사하다, 비추다 ② 반영하다","극복하다","비가 오는"],
+  ["favorite","가장 좋아하는","숲","극복하다","(동) 연습하다 (명) 연습"],
+  ["depth","깊이","목표, 대상","언덕","(스포츠의) 코치"],
+  ["overcome","극복하다","야생 생물","수수께끼, 신비","참가하다 (participate in)"],
+  ["holiday","휴일, 명절","깊이","극복하다","숲"],
+  ["forest","숲","가장 좋아하는","크리스마스, 성탄절","선수"],
+  ["mystery","수수께끼, 신비","활동","참가하다 (participate in)","언덕"],
+  ["base","① 기초, 바닥 ② (야구의) 베이스","깊이","① 나뭇가지 ② (가게의) 지점","(스포츠의) 코치"],
+  ["reflect","① 반사하다, 비추다 ② 반영하다","경쟁, 대회","참가하다 (participate in)","목표, 대상"],
+  ["sweat","(명) 땀 (동) 땀을 흘리다","야생 생물","뿌리","가장 좋아하는"],
+  ["player","선수","목표, 대상","뿌리","① 반사하다, 비추다 ② 반영하다"],
+  ["fun","(명) 재미 (형) 재미있는","흙, 토양","경쟁, 대회","목표, 대상"],
+  ["root","뿌리","① 기초, 바닥 ② (야구의) 베이스","(스포츠의) 코치","(동) 연습하다 (명) 연습"],
+  ["hurricane","허리케인","참가하다 (participate in)","활동","선수"],
+  ["rainy","비가 오는","가장 좋아하는","활동","야생 생물"],
+  ["prize","상, 상품","(동) 연습하다 (명) 연습","허리케인","극복하다"],
+  ["target","목표, 대상","휴일, 명절","폭발하다","허리케인"],
+  ["ground","땅, 지면","① 반사하다, 비추다 ② 반영하다","(동) 연습하다 (명) 연습","극복하다"],
+  ["competition","경쟁, 대회","가장 좋아하는","① 기초, 바닥 ② (야구의) 베이스","비가 오는"],
+  ["wildlife","야생 생물","(스포츠의) 코치","① 기초, 바닥 ② (야구의) 베이스","(명) 땀 (동) 땀을 흘리다"],
+  ["pond","연못","활동","참가하다 (participate in)","① 기초, 바닥 ② (야구의) 베이스"]
+]);
+VOCAB[6] = makeDay([
+  ["set","① 놓다 ② (해가) 지다","붙잡다, 움켜쥐다","과제, 임무","바구니"],
+  ["restaurant","식당","기관, 협회","섞다","(명) 김, 증기 (동) 찌다"],
+  ["institute","기관, 협회","실수","물고기, 생선","싸다, 포장하다"],
+  ["fresh","신선한","싸다, 포장하다","가위","(얇은) 조각"],
+  ["wrap","싸다, 포장하다","(우묵한) 그릇","붙잡다, 움켜쥐다","물고기, 생선"],
+  ["pour","붓다, 따르다","싸다, 포장하다","목적","① 과목 ② 주제"],
+  ["grab","붙잡다, 움켜쥐다","(우묵한) 그릇","(동) 보고하다 (명) 보고서","① 편지 ② 글자"],
+  ["graduate","졸업하다","식당","(명) 김, 증기 (동) 찌다","(동) 물다 (명) 한입"],
+  ["fail","실패하다","① 시리얼 ② 곡물","후식, 디저트","싸다, 포장하다"],
+  ["steam","(명) 김, 증기 (동) 찌다","붓다, 따르다","(얇은) 조각","물고기, 생선"],
+  ["subject","① 과목 ② 주제","빌리다","(명) 김, 증기 (동) 찌다","식당"],
+  ["hall","① 복도 ② 넓은 방, 회관","기관, 협회","① 놓다 ② (해가) 지다","후식, 디저트"],
+  ["dessert","후식, 디저트","기관, 협회","① 편지 ② 글자","(우묵한) 그릇"],
+  ["mistake","실수","상","붓다, 따르다","① 편지 ② 글자"],
+  ["slice","(얇은) 조각","졸업하다","① 과목 ② 주제","① 편지 ② 글자"],
+  ["assignment","과제, 임무","가위","상","① 놓다 ② (해가) 지다"],
+  ["letter","① 편지 ② 글자","(동) 보고하다 (명) 보고서","빌리다","붙잡다, 움켜쥐다"],
+  ["borrow","빌리다","① 놓다 ② (해가) 지다","기관, 협회","물고기, 생선"],
+  ["mix","섞다","목적","신선한","(우묵한) 그릇"],
+  ["skill","기술, 솜씨","바구니","(명) 김, 증기 (동) 찌다","(우묵한) 그릇"],
+  ["basket","바구니","(얇은) 조각","(우묵한) 그릇","붙잡다, 움켜쥐다"],
+  ["cereal","① 시리얼 ② 곡물","상","(동) 물다 (명) 한입","① 복도 ② 넓은 방, 회관"],
+  ["scissors","가위","붓다, 따르다","실수","기술, 솜씨"],
+  ["award","상","① 시리얼 ② 곡물","실수","붙잡다, 움켜쥐다"],
+  ["meat","고기","실패하다","후식, 디저트","① 시리얼 ② 곡물"],
+  ["purpose","목적","① 편지 ② 글자","졸업하다","신선한"],
+  ["bite","(동) 물다 (명) 한입","목적","졸업하다","기관, 협회"],
+  ["bowl","(우묵한) 그릇","① 복도 ② 넓은 방, 회관","① 시리얼 ② 곡물","기술, 솜씨"],
+  ["report","(동) 보고하다 (명) 보고서","상","붙잡다, 움켜쥐다","빌리다"],
+  ["fish","물고기, 생선","① 시리얼 ② 곡물","후식, 디저트","① 놓다 ② (해가) 지다"]
+]);
+VOCAB[7] = makeDay([
+  ["type","종류, 유형","아파트","부엌","정원"],
+  ["metal","금속","아파트","평범한","계단"],
+  ["repair","수리하다","선반, 책꽂이 (여럿일 땐 shelves)","종류, 유형","졸린"],
+  ["garden","정원","①선 ② (차례로 선) 줄","종류, 유형","일반적인"],
+  ["loose","느슨한, 헐렁한","수리하다","종류, 유형","①선 ② (차례로 선) 줄"],
+  ["deep","(형) 깊은 (부) 깊게","수리하다","냉장고","우산"],
+  ["drawer","서랍","수리하다","도구, 연장","문, 대문"],
+  ["ordinary","평범한","서랍","계단","(동) see의 과거형 (명) 톱(연장)"],
+  ["wonderful","아주 멋진, 훌륭한","정원","계단","선반, 책꽂이 (여럿일 땐 shelves)"],
+  ["tight","꽉 조이는","수리하다","아파트","문, 대문"],
+  ["lamp","램프, 등","금속","(동) see의 과거형 (명) 톱(연장)","(형) 깊은 (부) 깊게"],
+  ["umbrella","우산","종류, 유형","계단","램프, 등"],
+  ["fade","희미해지다","비슷한","정원","일반적인"],
+  ["kitchen","부엌","반대의","희미해지다","느슨한, 헐렁한"],
+  ["similar","비슷한","평범한","아주 멋진, 훌륭한","선반, 책꽂이 (여럿일 땐 shelves)"],
+  ["apartment","아파트","금속","졸린","램프, 등"],
+  ["refrigerator","냉장고","둥근","(형) 깊은 (부) 깊게","아파트"],
+  ["general","일반적인","정원","도구, 연장","둥근"],
+  ["line","①선 ② (차례로 선) 줄","머무르다","집안일","아주 멋진, 훌륭한"],
+  ["opposite","반대의","부엌","(형) 깊은 (부) 깊게","졸린"],
+  ["gate","문, 대문","비슷한","평범한","(동) see의 과거형 (명) 톱(연장)"],
+  ["stair","계단","부엌","종류, 유형","집안일"],
+  ["sleepy","졸린","종류, 유형","특정한, 특별한","아주 멋진, 훌륭한"],
+  ["housework","집안일","둥근","특정한, 특별한","수리하다"],
+  ["round","둥근","특정한, 특별한","꽉 조이는","우산"],
+  ["particular","특정한, 특별한","(동) see의 과거형 (명) 톱(연장)","부엌","아파트"],
+  ["shelf","선반, 책꽂이 (여럿일 땐 shelves)","정원","희미해지다","비슷한"],
+  ["tool","도구, 연장","비슷한","램프, 등","아파트"],
+  ["saw","(동) see의 과거형 (명) 톱(연장)","선반, 책꽂이 (여럿일 땐 shelves)","램프, 등","냉장고"],
+  ["stay","머무르다","졸린","특정한, 특별한","(동) see의 과거형 (명) 톱(연장)"]
+]);
+VOCAB[8] = makeDay([
+  ["before","~ 전에","① 걱정 ② 관심사","달력","불평하다"],
+  ["feel sorry for","~을 불쌍히 여기다","질투하는","① 걱정 ② 관심사","겁먹은"],
+  ["concern","① 걱정 ② 관심사","달력","부끄러워하는 (be ashamed of)","몹시 싫어하다"],
+  ["twice","두번","항상, 늘","결코 ~ 않다","필사적인, 절박한"],
+  ["hate","몹시 싫어하다","~을 불쌍히 여기다","① 놓치다 ② 그리워하다","질투하는"],
+  ["jealous","질투하는","달력","불평하다","(형) 매일의 (부) 매일"],
+  ["usually","보통, 대개","~ 내내","① 놓치다 ② 그리워하다","~을 불쌍히 여기다"],
+  ["period","기간, 시대","열정","~ 내내","① 놓치다 ② 그리워하다"],
+  ["complain","불평하다","항상, 늘","(형) 매일의 (부) 매일","~을 불쌍히 여기다"],
+  ["always","항상, 늘","~ 후에","기쁜, 반가운","겁먹은"],
+  ["scared","겁먹은","열정","(형) 매일의 (부) 매일","필사적인, 절박한"],
+  ["daily","(형) 매일의 (부) 매일","~ 쪽으로","충격","모든, ~마다"],
+  ["desperate","필사적인, 절박한","(형) 매일의 (부) 매일","~ 쪽으로","두번"],
+  ["often","자주","(형) 매일의 (부) 매일","훌륭한","일정, 시간표"],
+  ["miss","① 놓치다 ② 그리워하다","기쁜, 반가운","~ 내내","~을 불쌍히 여기다"],
+  ["schedule","일정, 시간표","~ 내내","충격","열정"],
+  ["calendar","달력","결코 ~ 않다","충격","다시, 또"],
+  ["throughout","~ 내내","보통, 대개","두번","기간, 시대"],
+  ["toward","~ 쪽으로","열정","질투하는","결코 ~ 않다"],
+  ["glad","기쁜, 반가운","확신하는","불평하다","몹시 싫어하다"],
+  ["again","다시, 또","열정","충격","결코 ~ 않다"],
+  ["shock","충격","열정","훌륭한","깜짝 놀라게 하다"],
+  ["ashamed","부끄러워하는 (be ashamed of)","두번","다시, 또","모든, ~마다"],
+  ["sure","확신하는","기간, 시대","항상, 늘","두번"],
+  ["every","모든, ~마다","필사적인, 절박한","~ 쪽으로","충격"],
+  ["amaze","깜짝 놀라게 하다","자주","① 놓치다 ② 그리워하다","~ 후에"],
+  ["after","~ 후에","열정","~ 쪽으로","부끄러워하는 (be ashamed of)"],
+  ["passion","열정","① 걱정 ② 관심사","기간, 시대","기쁜, 반가운"],
+  ["excellent","훌륭한","결코 ~ 않다","다시, 또","기쁜, 반가운"],
+  ["never","결코 ~ 않다","기쁜, 반가운","두번","~ 내내"]
+]);
+VOCAB[9] = makeDay([
+  ["clothes","옷","허리띠","날씬한","~하기 때문에"],
+  ["improve","향상시키다, 나아지다","문제, 쟁점","옷","아마"],
+  ["reality","현실","날씬한","아마","그렇지 않으면"],
+  ["hope","(동) 바라다, 희망하다 (명) 희망","아마","잘생긴","아름다운"],
+  ["pants","바지","못생긴, 추한","아름다운","허리띠"],
+  ["casual","평상시의, 격식 없는","아름다운","못생긴, 추한","매력적인"],
+  ["ugly","못생긴, 추한","아름다운","아마","(명) 계획 (동) 계획하다"],
+  ["realize","깨닫다","현실","① 분명한 ② 무늬 없는","어깨"],
+  ["opinion","의견","옷","~하기 때문에","향상시키다, 나아지다"],
+  ["beautiful","아름다운","(동) 바라다 (명) 소원","향상시키다, 나아지다","갈등, 충돌"],
+  ["wish","(동) 바라다 (명) 소원","날씬한","길이","현실"],
+  ["tongue","혀","(동) 바라다, 희망하다 (명) 희망","매력적인","바지"],
+  ["attractive","매력적인","옷","(명) 요점 (동) 가리키다","어깨"],
+  ["point","(명) 요점 (동) 가리키다","깨닫다","매력적인","(동) 바라다, 희망하다 (명) 희망"],
+  ["shorts","반바지","패션, 유행","잘생긴","문제, 쟁점"],
+  ["length","길이","반바지","갈등, 충돌","(동) 바라다 (명) 소원"],
+  ["handsome","잘생긴","평상시의, 격식 없는","길이","문제, 쟁점"],
+  ["issue","문제, 쟁점","(명) 계획 (동) 계획하다","(동) 바라다, 희망하다 (명) 희망","길이"],
+  ["plain","① 분명한 ② 무늬 없는","바지","깨닫다","(동) 바라다 (명) 소원"],
+  ["plan","(명) 계획 (동) 계획하다","매력적인","못생긴, 추한","현실"],
+  ["shoulder","어깨","현실","알아내다, 이해하다","(명) 계획 (동) 계획하다"],
+  ["figure out","알아내다, 이해하다","어깨","잘생긴","(동) 바라다, 희망하다 (명) 희망"],
+  ["otherwise","그렇지 않으면","문제, 쟁점","평상시의, 격식 없는","깨닫다"],
+  ["belt","허리띠","혀","그렇지 않으면","의견"],
+  ["fashion","패션, 유행","(동) 바라다, 희망하다 (명) 희망","매력적인","평상시의, 격식 없는"],
+  ["probably","아마","혀","날씬한","현실"],
+  ["because","~하기 때문에","반바지","(동) 바라다, 희망하다 (명) 희망","갈등, 충돌"],
+  ["conflict","갈등, 충돌","문제, 쟁점","길이","매력적인"],
+  ["charming","매력적인","바지","향상시키다, 나아지다","(동) 바라다, 희망하다 (명) 희망"],
+  ["slim","날씬한","허리띠","아름다운","깨닫다"]
+]);
+VOCAB[10] = makeDay([
+  ["come from","~ 출신이다, ~에서 오다","(버스 등에) 타다","제시간에","포기하다"],
+  ["and so on","기타 등등","시끄럽게 하다","~에게 인사하다, 안부를 전하다","그런데, 그건 그렇고"],
+  ["put on","~을 입다, (모자를) 쓰다","자리에 앉다","~ 때문에","서두르다"],
+  ["use up","다 써 버리다","포기하다","~처럼 보이다","① ~까지 ② ~에게 달린"],
+  ["find out","알아내다","~을 입다, (모자를) 쓰다","~ 출신이다, ~에서 오다","어려움에 처한"],
+  ["in need","어려움에 처한","① ~을 벗다 ② 이륙하다","(경보가) 울리다","~에게 인사하다, 안부를 전하다"],
+  ["go off","(경보가) 울리다","~을 검토하다","어려움에 처한","시끄럽게 하다"],
+  ["have[take] a seat","자리에 앉다","① 운동하다 ② 해결하다","끝나다","① ~까지 ② ~에게 달린"],
+  ["look up","(사전에서) 찾아보다","포기하다","① ~까지 ② ~에게 달린","줄을 서다"],
+  ["line up","줄을 서다","제시간에","~처럼 보이다","~에게 인사하다, 안부를 전하다"],
+  ["watch out","조심하다","① 운동하다 ② 해결하다","서두르다","제시간에"],
+  ["be into","~에 푹 빠져 있다","(버스 등에) 타다","줄을 서다","자리에 앉다"],
+  ["take off","① ~을 벗다 ② 이륙하다","~을 입다, (모자를) 쓰다","(사전에서) 찾아보다","끝나다"],
+  ["get out of","~에서 나가다","기타 등등","자리에 앉다","조심하다"],
+  ["say hello to","~에게 인사하다, 안부를 전하다","~ 때문에","서두르다","그런데, 그건 그렇고"],
+  ["long for","~을 간절히 바라다","자리에 앉다","~에 푹 빠져 있다","~에서 나가다"],
+  ["go over","~을 검토하다","알아내다","(사전에서) 찾아보다","줄을 서다"],
+  ["be good at","~을 잘하다","시끄럽게 하다","포기하다","(경보가) 울리다"],
+  ["by the way","그런데, 그건 그렇고","~을 잘하다","(버스 등에) 타다","제자리에"],
+  ["get on","(버스 등에) 타다","(사전에서) 찾아보다","포기하다","① 운동하다 ② 해결하다"],
+  ["look like","~처럼 보이다","자리에 앉다","~에서 나가다","~ 출신이다, ~에서 오다"],
+  ["up to","① ~까지 ② ~에게 달린","~을 잘하다","① ~을 벗다 ② 이륙하다","그런데, 그건 그렇고"],
+  ["on time","제시간에","(사전에서) 찾아보다","~에서 나가다","~처럼 보이다"],
+  ["be over","끝나다","줄을 서다","(사전에서) 찾아보다","~ 출신이다, ~에서 오다"],
+  ["give up","포기하다","(경보가) 울리다","~에게 인사하다, 안부를 전하다","조심하다"],
+  ["because of","~ 때문에","기타 등등","어려움에 처한","~에 푹 빠져 있다"],
+  ["make a noise","시끄럽게 하다","조심하다","~에서 나가다","끝나다"],
+  ["work out","① 운동하다 ② 해결하다","어려움에 처한","~ 출신이다, ~에서 오다","~ 때문에"],
+  ["hurry up","서두르다","시끄럽게 하다","어려움에 처한","① 운동하다 ② 해결하다"],
+  ["in place","제자리에","① ~을 벗다 ② 이륙하다","① ~까지 ② ~에게 달린","제시간에"]
+]);
+VOCAB[11] = makeDay([
+  ["success","성공","야생의","경험이 많은","색이 화려한"],
+  ["butterfly","나비","원하다","(명) 경험 (동) 경험하다","장비"],
+  ["failure","실패","(땅을) 파다","작가","과일"],
+  ["chance","기회, 가능성","기자","수확하다","작가"],
+  ["fruit","과일","작가","사업가","전문가"],
+  ["harvest","수확하다","관리자, 경영자","기회, 가능성","사슴"],
+  ["wild","야생의","채소","관리자, 경영자","기회, 가능성"],
+  ["tail","꼬리","실패","전문가","(직장) 동료"],
+  ["responsible","책임이 있는 (be responsible for)","(땅을) 파다","여우","진전, 발전"],
+  ["insect","곤충","(직장) 동료","(명) 경험 (동) 경험하다","실패"],
+  ["level","수준, 단계","수확하다","(직장) 동료","전문가"],
+  ["deer","사슴","잦은, 빈번한","(직장) 동료","수확하다"],
+  ["frequent","잦은, 빈번한","꼬리","작가","사업가"],
+  ["manager","관리자, 경영자","사슴","성공","경험이 많은"],
+  ["office","사무실","장비","원하다","기자"],
+  ["assign","맡기다, 배정하다","실패","사슴","곤충"],
+  ["experienced","경험이 많은","맡기다, 배정하다","색이 화려한","여우"],
+  ["dig","(땅을) 파다","(명) 경험 (동) 경험하다","관리자, 경영자","사무실"],
+  ["progress","진전, 발전","잦은, 빈번한","실패","수확하다"],
+  ["vegetable","채소","맡기다, 배정하다","책임이 있는 (be responsible for)","꼬리"],
+  ["colorful","색이 화려한","야생의","사무실","여우"],
+  ["businessman","사업가","(땅을) 파다","기회, 가능성","성공"],
+  ["expert","전문가","실패","맡기다, 배정하다","(명) 경험 (동) 경험하다"],
+  ["fox","여우","진전, 발전","(명) 경험 (동) 경험하다","잦은, 빈번한"],
+  ["reporter","기자","곤충","성공","야생의"],
+  ["colleague","(직장) 동료","진전, 발전","관리자, 경영자","경험이 많은"],
+  ["want","원하다","기회, 가능성","야생의","성공"],
+  ["experience","(명) 경험 (동) 경험하다","원하다","야생의","진전, 발전"],
+  ["equipment","장비","진전, 발전","성공","기자"],
+  ["writer","작가","사슴","진전, 발전","잦은, 빈번한"]
+]);
+VOCAB[12] = makeDay([
+  ["hold","① 잡다, 들다 ② (행사를) 열다","욕심 많은","(형) 친절한 (명) 종류","① 성격"],
+  ["character","① 성격","욕심 많은","잔인한","① 잡다, 들다 ② (행사를) 열다"],
+  ["behavior","행동","영리한","조용한","이마"],
+  ["stupid","어리석은, 멍청한","고개를 끄덕이다","빠른","우아한"],
+  ["tear","찢다 (눈물은 [tiər]로 읽음)","맛, 풍미","(동) 떨어지다 (명) 가을","① 잡다, 들다 ② (행사를) 열다"],
+  ["brilliant","① 뛰어난, 훌륭한 ② 눈부신","① 지나가다, 건네다 ② 합격하다","행동","쾌활한, 명랑한"],
+  ["loud","(소리가) 큰, 시끄러운","욕심 많은","매끄러운","조용한"],
+  ["stretch","늘이다, 뻗다","쾌활한, 명랑한","우아한","① 방식"],
+  ["elegant","우아한","전형적인, 보통의","고개를 끄덕이다","① 뛰어난, 훌륭한 ② 눈부신"],
+  ["touch","만지다","깨다, 부수다","매끄러운","늘이다, 뻗다"],
+  ["slide","미끄러지다","고개를 끄덕이다","제거하다","① 지나가다, 건네다 ② 합격하다"],
+  ["cheerful","쾌활한, 명랑한","잔인한","(형) 친절한 (명) 종류","① 뛰어난, 훌륭한 ② 눈부신"],
+  ["greedy","욕심 많은","이마","자신감 있는","만지다"],
+  ["voice","목소리","어리석은, 멍청한","이마","쾌활한, 명랑한"],
+  ["forehead","이마","우아한","행동","① 뛰어난, 훌륭한 ② 눈부신"],
+  ["remove","제거하다","우아한","만지다","① 방식"],
+  ["pass","① 지나가다, 건네다 ② 합격하다","① 잡다, 들다 ② (행사를) 열다","매끄러운","찢다 (눈물은 [tiər]로 읽음)"],
+  ["cruel","잔인한","고개를 끄덕이다","욕심 많은","제거하다"],
+  ["nod","고개를 끄덕이다","제거하다","① 잡다, 들다 ② (행사를) 열다","만지다"],
+  ["quiet","조용한","영리한","이마","① 뛰어난, 훌륭한 ② 눈부신"],
+  ["kind","(형) 친절한 (명) 종류","맛, 풍미","욕심 많은","이마"],
+  ["manner","① 방식","(소리가) 큰, 시끄러운","잔인한","매끄러운"],
+  ["typical","전형적인, 보통의","① 성격","조용한","(형) 친절한 (명) 종류"],
+  ["break","깨다, 부수다","맛, 풍미","자신감 있는","① 뛰어난, 훌륭한 ② 눈부신"],
+  ["clever","영리한","우아한","(동) 떨어지다 (명) 가을","이마"],
+  ["flavor","맛, 풍미","① 성격","매끄러운","깨다, 부수다"],
+  ["quick","빠른","이마","(소리가) 큰, 시끄러운","욕심 많은"],
+  ["confident","자신감 있는","잔인한","목소리","쾌활한, 명랑한"],
+  ["smooth","매끄러운","① 지나가다, 건네다 ② 합격하다","① 잡다, 들다 ② (행사를) 열다","(형) 친절한 (명) 종류"],
+  ["fall","(동) 떨어지다 (명) 가을","어리석은, 멍청한","미끄러지다","(형) 친절한 (명) 종류"]
+]);
+VOCAB[13] = makeDay([
+  ["diet","① 식단 ② 다이어트","닦다","의사소통하다","소스"],
+  ["piece","조각","퍼즐, 수수께끼","(동) 집중하다 (명) 초점","① 공연"],
+  ["author","작가, 저자","소스","①잼 ② 혼잡","버터"],
+  ["focus","(동) 집중하다 (명) 초점","의사소통하다","(명) 열, 더위 (동) 가열하다","남은 음식"],
+  ["jam","①잼 ② 혼잡","조각","원래의, 독창적인","재능"],
+  ["reveal","드러내다, 밝히다","남은 음식","끓다, 끓이다","① 치다, 때리다 ② 이기다"],
+  ["squeeze","(즙을) 짜다, 꽉 쥐다","①잼 ② 혼잡","의사소통하다","그림"],
+  ["magic","마법, 마술","재능","퍼즐, 수수께끼","(동) 집중하다 (명) 초점"],
+  ["original","원래의, 독창적인","① 공연","(동) 집중하다 (명) 초점","① 치다, 때리다 ② 이기다"],
+  ["talent","재능","① 장면 ② 현장","①잼 ② 혼잡","냄비, 항아리"],
+  ["butter","버터","(명) 열, 더위 (동) 가열하다","관객, 청중","소스"],
+  ["beat","① 치다, 때리다 ② 이기다","냄비, 항아리","원래의, 독창적인","드러내다, 밝히다"],
+  ["leftovers","남은 음식","그림","가루, 분말","(동) 집중하다 (명) 초점"],
+  ["bread","빵","해산물","의사소통하다","닦다"],
+  ["actress","여배우","드러내다, 밝히다","닦다","① 치다, 때리다 ② 이기다"],
+  ["puzzle","퍼즐, 수수께끼","① 실시하다 ② 지휘하다","(즙을) 짜다, 꽉 쥐다","남은 음식"],
+  ["wipe","닦다","빵","퍼즐, 수수께끼","① 장면 ② 현장"],
+  ["conduct","① 실시하다 ② 지휘하다","① 공연","해산물","버터"],
+  ["program","프로그램","퍼즐, 수수께끼","원래의, 독창적인","① 장면 ② 현장"],
+  ["audience","관객, 청중","조각","① 공연","빵"],
+  ["heat","(명) 열, 더위 (동) 가열하다","드러내다, 밝히다","프로그램","의사소통하다"],
+  ["seafood","해산물","가루, 분말","드러내다, 밝히다","남은 음식"],
+  ["performance","① 공연","(동) 집중하다 (명) 초점","(즙을) 짜다, 꽉 쥐다","관객, 청중"],
+  ["pot","냄비, 항아리","원래의, 독창적인","작가, 저자","버터"],
+  ["boil","끓다, 끓이다","마법, 마술","조각","(동) 집중하다 (명) 초점"],
+  ["sauce","소스","① 공연","재능","조각"],
+  ["powder","가루, 분말","프로그램","① 실시하다 ② 지휘하다","(명) 열, 더위 (동) 가열하다"],
+  ["communicate","의사소통하다","작가, 저자","(즙을) 짜다, 꽉 쥐다","버터"],
+  ["painting","그림","남은 음식","조각","관객, 청중"],
+  ["scene","① 장면 ② 현장","관객, 청중","드러내다, 밝히다","끓다, 끓이다"]
+]);
+VOCAB[14] = makeDay([
+  ["joke","농담","동아리, 동호회","멋진 광경, 구경거리","결혼하다"],
+  ["path","길, 오솔길","(명) 장소, 지점 (동) 발견하다","해외에, 해외로","멋진 광경, 구경거리"],
+  ["elderly","나이가 지긋한","(짧은) 여행","① 위치를 찾아내다 ② 위치시키다","해외에, 해외로"],
+  ["agree","동의하다 (agree with)","방학, 휴가","우연히 만나다","이웃"],
+  ["spot","(명) 장소, 지점 (동) 발견하다","오르다","연락하다","신나는, 흥미진진한"],
+  ["underground","지하의","배경","(짐을) 싸다","신나는, 흥미진진한"],
+  ["guest","손님","오르다","연락하다","멋진 광경, 구경거리"],
+  ["background","배경","농담","(명) 개인 (형) 개인의","해외에, 해외로"],
+  ["locate","① 위치를 찾아내다 ② 위치시키다","멋진 광경, 구경거리","연락하다","(짐을) 싸다"],
+  ["contact","연락하다","담요","동의하다 (agree with)","우연히 만나다"],
+  ["tour","(여러 곳을 도는) 여행, 관광","연락하다","지하의","손님"],
+  ["run into","우연히 만나다","이웃","해외에, 해외로","여권"],
+  ["depart","출발하다, 떠나다","신나는, 흥미진진한","나이가 지긋한","농담"],
+  ["pack","(짐을) 싸다","(명) 개인 (형) 개인의","농담","(명) 비밀 (형) 비밀의"],
+  ["blanket","담요","출발하다, 떠나다","우연히 만나다","지하의"],
+  ["club","동아리, 동호회","(짧은) 여행","① 눕다 ② 거짓말하다","우연히 만나다"],
+  ["passport","여권","(짐을) 싸다","결혼하다","동아리, 동호회"],
+  ["individual","(명) 개인 (형) 개인의","신나는, 흥미진진한","우연히 만나다","여권"],
+  ["exciting","신나는, 흥미진진한","길, 오솔길","① 채택하다 ② 입양하다","담요"],
+  ["neighbor","이웃","해외에, 해외로","결혼하다","연락하다"],
+  ["life","삶, 생명 (여럿일 땐 lives)","출발하다, 떠나다","해외에, 해외로","(여러 곳을 도는) 여행, 관광"],
+  ["vacation","방학, 휴가","연락하다","(여러 곳을 도는) 여행, 관광","멋진 광경, 구경거리"],
+  ["spectacle","멋진 광경, 구경거리","길, 오솔길","출발하다, 떠나다","결혼하다"],
+  ["get married","결혼하다","신나는, 흥미진진한","① 위치를 찾아내다 ② 위치시키다","나이가 지긋한"],
+  ["climb","오르다","손님","길, 오솔길","농담"],
+  ["trip","(짧은) 여행","나이가 지긋한","여권","동의하다 (agree with)"],
+  ["secret","(명) 비밀 (형) 비밀의","나이가 지긋한","① 위치를 찾아내다 ② 위치시키다","배경"],
+  ["adopt","① 채택하다 ② 입양하다","멋진 광경, 구경거리","(명) 장소, 지점 (동) 발견하다","나이가 지긋한"],
+  ["lie","① 눕다 ② 거짓말하다","(여러 곳을 도는) 여행, 관광","우연히 만나다","동의하다 (agree with)"],
+  ["abroad","해외에, 해외로","길, 오솔길","담요","(명) 개인 (형) 개인의"]
+]);
+VOCAB[15] = makeDay([
+  ["part","부분","~와 달리","(건물을) 짓다","(동) 막다 (명) 구역"],
+  ["signal","신호","진짜의","① 정사각형 ② 광장","전체의"],
+  ["appropriate","알맞은, 적절한","① 정사각형 ② 광장","진실인, 사실인","모퉁이, 구석"],
+  ["interesting","재미있는, 흥미로운","(건물을) 짓다","결점, 단점","(동) 막다 (명) 구역"],
+  ["whole","전체의","고속도로","틀린, 거짓의","(건너는) 다리"],
+  ["square","① 정사각형 ② 광장","신호","백화점","지역, 구역"],
+  ["fare","(교통) 요금","지역, 구역","밝은","인공의"],
+  ["transfer","옮기다, 갈아타다","① 정사각형 ② 광장","(건너는) 다리","~와 달리"],
+  ["airport","공항","끔찍한, 심한","(건너는) 다리","백화점"],
+  ["crowded","붐비는","백화점","(건너는) 다리","~와 달리"],
+  ["dark","어두운","끔찍한, 심한","붐비는","결점, 단점"],
+  ["area","지역, 구역","신호","시내에, 도심지에","알맞은, 적절한"],
+  ["unlike","~와 달리","(동) 건너다 (명) 십자가","고속도로","지역, 구역"],
+  ["real","진짜의","끔찍한, 심한","~와 달리","붐비는"],
+  ["corner","모퉁이, 구석","(건너는) 다리","전체의","옮기다, 갈아타다"],
+  ["cross","(동) 건너다 (명) 십자가","알맞은, 적절한","끔찍한, 심한","진짜의"],
+  ["block","(동) 막다 (명) 구역","전체의","인공의","진짜의"],
+  ["drawback","결점, 단점","① 정사각형 ② 광장","부분","~와 달리"],
+  ["false","틀린, 거짓의","~와 달리","옮기다, 갈아타다","(동) 건너다 (명) 십자가"],
+  ["bridge","(건너는) 다리","시내에, 도심지에","① 정사각형 ② 광장","신호"],
+  ["downtown","시내에, 도심지에","공항","틀린, 거짓의","(건너는) 다리"],
+  ["terrible","끔찍한, 심한","전체의","지역, 구역","~와 달리"],
+  ["shallow","얕은","결점, 단점","(건물을) 짓다","~와 달리"],
+  ["department store","백화점","인공의","① 정사각형 ② 광장","알맞은, 적절한"],
+  ["high","(형) 높은 (부) 높게","부분","공항","지역, 구역"],
+  ["build","(건물을) 짓다","결점, 단점","밝은","지역, 구역"],
+  ["true","진실인, 사실인","① 정사각형 ② 광장","백화점","(건너는) 다리"],
+  ["artificial","인공의","① 정사각형 ② 광장","진짜의","끔찍한, 심한"],
+  ["highway","고속도로","결점, 단점","공항","얕은"],
+  ["bright","밝은","(동) 건너다 (명) 십자가","진실인, 사실인","붐비는"]
+]);
+VOCAB[16] = makeDay([
+  ["sweet","달콤한","거친","소음, 시끄러운 소리","위험에 빠뜨리다"],
+  ["shake","흔들다","가져오다, 데려오다","위험에 빠뜨리다","① 고치다 ② 고정하다"],
+  ["resource","자원","공장","탈출하다","(명) 막대기 (동) 붙이다"],
+  ["kick","(발로) 차다","(명) 막대기 (동) 붙이다","흔들다","거친"],
+  ["stick","(명) 막대기 (동) 붙이다","자원","① 구하다 ② 아끼다, 저축하다","탈출하다"],
+  ["endanger","위험에 빠뜨리다","공장","찾다, 구하다","흔들다"],
+  ["save","① 구하다 ② 아끼다, 저축하다","(동) 알아차리다 (명) 안내문","느린","나르다, 들고 가다"],
+  ["factory","공장","소음, 시끄러운 소리","흔들다","(형) 단단한, 어려운 (부) 열심히"],
+  ["crisis","위기","부족","바람","(발로) 차다"],
+  ["same","같은","바람","① 가스, 기체 ② 휘발유","① 고치다 ② 고정하다"],
+  ["wind","바람","거친","(동) 미소 짓다 (명) 미소","(동) 알아차리다 (명) 안내문"],
+  ["raw","날것의, 가공하지 않은","달콤한","위기","(동) 알아차리다 (명) 안내문"],
+  ["seek","찾다, 구하다","자원","달콤한","(명) 막대기 (동) 붙이다"],
+  ["use","사용하다","같은","(발로) 차다","바람"],
+  ["plastic","(명) 플라스틱 (형) 플라스틱의","찾다, 구하다","(발로) 차다","바람"],
+  ["hard","(형) 단단한, 어려운 (부) 열심히","소음, 시끄러운 소리","사용하다","부족"],
+  ["fix","① 고치다 ② 고정하다","위험에 빠뜨리다","(동) 미소 짓다 (명) 미소","위기"],
+  ["shortage","부족","달콤한","(형) 단단한, 어려운 (부) 열심히","① 가스, 기체 ② 휘발유"],
+  ["smile","(동) 미소 짓다 (명) 미소","① 고치다 ② 고정하다","나르다, 들고 가다","거친"],
+  ["rough","거친","(동) 미소 짓다 (명) 미소","위험에 빠뜨리다","(동) 알아차리다 (명) 안내문"],
+  ["slow","느린","소음, 시끄러운 소리","(동) 알아차리다 (명) 안내문","가져오다, 데려오다"],
+  ["notice","(동) 알아차리다 (명) 안내문","부족","바람","① 가스, 기체 ② 휘발유"],
+  ["impact","영향, 충격","자원","① 구하다 ② 아끼다, 저축하다","위험에 빠뜨리다"],
+  ["bring","가져오다, 데려오다","위기","끼워 넣다, 삽입하다","날것의, 가공하지 않은"],
+  ["carry","나르다, 들고 가다","영향, 충격","거친","가져오다, 데려오다"],
+  ["escape","탈출하다","달콤한","① 구하다 ② 아끼다, 저축하다","(동) 알아차리다 (명) 안내문"],
+  ["gas","① 가스, 기체 ② 휘발유","(명) 플라스틱 (형) 플라스틱의","자원","달콤한"],
+  ["insert","끼워 넣다, 삽입하다","나르다, 들고 가다","흔들다","같은"],
+  ["noise","소음, 시끄러운 소리","공장","① 가스, 기체 ② 휘발유","자원"],
+  ["hit","치다, 때리다","(동) 알아차리다 (명) 안내문","① 가스, 기체 ② 휘발유","느린"]
+]);
+VOCAB[17] = makeDay([
+  ["answer","(동) 대답하다 (명) 답","결국, 마침내","허락하다","거절하다"],
+  ["quarter","4분의 1, 15분","① 즉시 ② 한꺼번에","다음의","(명) 일과 (형) 일상적인"],
+  ["else","그 밖의, 다른","생각나게 하다 (remind A of B)","허락하다","4분의 1, 15분"],
+  ["total","(명) 합계 (형) 전체의","채우다","그 밖의, 다른","더하다, 추가하다"],
+  ["add","더하다, 추가하다","(명) 일과 (형) 일상적인","기대하다, 예상하다","(명) 과거 (형) 지난"],
+  ["remark","말, 발언","(동) 대답하다 (명) 답","더하다, 추가하다","(명) 마음, 정신 (동) 꺼리다"],
+  ["yesterday","어제","남쪽","북쪽","(명) 일과 (형) 일상적인"],
+  ["at once","① 즉시 ② 한꺼번에","더하다, 추가하다","생각나게 하다 (remind A of B)","① 묻다 ② 부탁하다"],
+  ["reject","거절하다","남쪽","결국, 마침내","채우다"],
+  ["mind","(명) 마음, 정신 (동) 꺼리다","기대하다, 예상하다","(명) 과거 (형) 지난","영감을 주다, 격려하다"],
+  ["north","북쪽","맨 아래, 바닥","남쪽","더하다, 추가하다"],
+  ["forever","영원히","어제","다음의","(명) 과거 (형) 지난"],
+  ["urge","(동) 강력히 권하다 (명) 충동","허락하다","기대하다, 예상하다","남쪽"],
+  ["top","꼭대기, 맨 위","(동) 대답하다 (명) 답","영원히","받아들이다"],
+  ["ask","① 묻다 ② 부탁하다","(동) 대답하다 (명) 답","그 밖의, 다른","꼭대기, 맨 위"],
+  ["expect","기대하다, 예상하다","말, 발언","꼭대기, 맨 위","결국, 마침내"],
+  ["next","다음의","아마","(명) 일과 (형) 일상적인","북쪽"],
+  ["routine","(명) 일과 (형) 일상적인","(명) 마음, 정신 (동) 꺼리다","4분의 1, 15분","기대하다, 예상하다"],
+  ["perhaps","아마","허락하다","생각나게 하다 (remind A of B)","북쪽"],
+  ["speak","말하다","(동) 강력히 권하다 (명) 충동","(동) 대답하다 (명) 답","다음의"],
+  ["south","남쪽","(동) 강력히 권하다 (명) 충동","(명) 과거 (형) 지난","거절하다"],
+  ["accept","받아들이다","① 묻다 ② 부탁하다","아마","영원히"],
+  ["inspire","영감을 주다, 격려하다","① 묻다 ② 부탁하다","(동) 강력히 권하다 (명) 충동","4분의 1, 15분"],
+  ["past","(명) 과거 (형) 지난","(명) 마음, 정신 (동) 꺼리다","생각나게 하다 (remind A of B)","더하다, 추가하다"],
+  ["bottom","맨 아래, 바닥","허락하다","영원히","① 즉시 ② 한꺼번에"],
+  ["in the end","결국, 마침내","어제","더하다, 추가하다","다음의"],
+  ["fact","사실","생각나게 하다 (remind A of B)","(명) 합계 (형) 전체의","더하다, 추가하다"],
+  ["remind","생각나게 하다 (remind A of B)","(명) 일과 (형) 일상적인","(명) 합계 (형) 전체의","거절하다"],
+  ["allow","허락하다","(동) 강력히 권하다 (명) 충동","남쪽","더하다, 추가하다"],
+  ["fill","채우다","(동) 대답하다 (명) 답","사실","(명) 합계 (형) 전체의"]
+]);
+VOCAB[18] = makeDay([
+  ["appointment","(만날) 약속, 예약","(돈을) 벌다, 얻다","정치인","사냥하다"],
+  ["wolf","늑대 (여럿일 땐 wolves)","농부","솜, 면(옷감)","① 회사 ② 함께 있음"],
+  ["manage","① 관리하다 ② 간신히 해내다","미래","소방관","늑대 (여럿일 땐 wolves)"],
+  ["earn","(돈을) 벌다, 얻다","농부","(공장에서) 제조하다","① 관리하다 ② 간신히 해내다"],
+  ["company","① 회사 ② 함께 있음","농부","필요로 하다, 요구하다","소방관"],
+  ["mission","임무","(돈을) 벌다, 얻다","고용하다","독, 독약"],
+  ["enterprise","① 기업 ② 대규모 사업","① 회사 ② 함께 있음","사냥하다","임무"],
+  ["horse","말(동물)","발전시키다, 개발하다","소방관","늑대 (여럿일 땐 wolves)"],
+  ["career","직업, 경력","날개","솜, 면(옷감)","사자"],
+  ["require","필요로 하다, 요구하다","농부","(만날) 약속, 예약","① 장교 ② 공무원"],
+  ["officer","① 장교 ② 공무원","고용하다","① 관리하다 ② 간신히 해내다","직업, 경력"],
+  ["wing","날개","독, 독약","임무","① 기업 ② 대규모 사업"],
+  ["basis","기초, 근거","솜, 면(옷감)","① 회사 ② 함께 있음","발전시키다, 개발하다"],
+  ["detail","세부 사항","(만날) 약속, 예약","① 기업 ② 대규모 사업","① 관리하다 ② 간신히 해내다"],
+  ["future","미래","호랑이","발전시키다, 개발하다","(돈을) 벌다, 얻다"],
+  ["politician","정치인","(공장에서) 제조하다","직업, 일","발전시키다, 개발하다"],
+  ["cotton","솜, 면(옷감)","미래","독, 독약","세부 사항"],
+  ["tiger","호랑이","(만날) 약속, 예약","소방관","세부 사항"],
+  ["manufacture","(공장에서) 제조하다","① 장교 ② 공무원","미래","① 기업 ② 대규모 사업"],
+  ["poison","독, 독약","말(동물)","① 회사 ② 함께 있음","(공장에서) 제조하다"],
+  ["fisherman","어부","① 놓다, 눕히다 ② (알을) 낳다","말(동물)","사자"],
+  ["job","직업, 일","어부","사냥하다","(공장에서) 제조하다"],
+  ["develop","발전시키다, 개발하다","(돈을) 벌다, 얻다","말(동물)","필요로 하다, 요구하다"],
+  ["firefighter","소방관","직업, 경력","솜, 면(옷감)","임무"],
+  ["lion","사자","호랑이","① 기업 ② 대규모 사업","소방관"],
+  ["employ","고용하다","날개","미래","소방관"],
+  ["lay","① 놓다, 눕히다 ② (알을) 낳다","말(동물)","사자","솜, 면(옷감)"],
+  ["farmer","농부","① 관리하다 ② 간신히 해내다","① 놓다, 눕히다 ② (알을) 낳다","① 회사 ② 함께 있음"],
+  ["hire","고용하다","호랑이","사자","농부"],
+  ["hunt","사냥하다","① 기업 ② 대규모 사업","필요로 하다, 요구하다","① 회사 ② 함께 있음"]
+]);
+VOCAB[19] = makeDay([
+  ["rope","밧줄","외우다, 암기하다","운동선수","(명) 대안 (형) 대신할 수 있는"],
+  ["due","① 예정된, 마감인 ② ~ 때문인(due to)","주말","(동) 응원하다 (명) 환호","책상"],
+  ["aim","(명) 목표 (동) 겨냥하다","수비수","능력","제출하다"],
+  ["cheer","(동) 응원하다 (명) 환호","밧줄","외우다, 암기하다","낚시"],
+  ["ability","능력","수비수","(경기) 상대","결과 (result in: ~을 낳다)"],
+  ["alternative","(명) 대안 (형) 대신할 수 있는","입구, 들어감","경쟁자","(물에) 뛰어들다"],
+  ["copy","(동) 복사하다, 베끼다 (명) 복사본","(명) 목표 (동) 겨냥하다","(명) 대안 (형) 대신할 수 있는","운동선수"],
+  ["rival","경쟁자","밧줄","결과 (result in: ~을 낳다)","운동선수"],
+  ["encourage","격려하다","(물에) 뛰어들다","볼링","제출하다"],
+  ["hobby","취미","풀, 접착제","우승자, 챔피언","(명) 대안 (형) 대신할 수 있는"],
+  ["desk","책상","취미","(물에) 뛰어들다","입구, 들어감"],
+  ["dive","(물에) 뛰어들다","외우다, 암기하다","책상","① 학년 ② 성적"],
+  ["opponent","(경기) 상대","주말","운동선수","밧줄"],
+  ["correct","(형) 맞는, 정확한 (동) 고치다","능력","(동) 복사하다, 베끼다 (명) 복사본","경쟁자"],
+  ["college","대학","경쟁자","① 예정된, 마감인 ② ~ 때문인(due to)","결과 (result in: ~을 낳다)"],
+  ["memorize","외우다, 암기하다","풀, 접착제","(경기) 상대","(동) 복사하다, 베끼다 (명) 복사본"],
+  ["grade","① 학년 ② 성적","입구, 들어감","책상","(경기) 상대"],
+  ["result","결과 (result in: ~을 낳다)","(동) 복사하다, 베끼다 (명) 복사본","운동선수","① 목표 ② 골, 득점"],
+  ["submit","제출하다","(명) 대안 (형) 대신할 수 있는","취미","볼링"],
+  ["fishing","낚시","수비수","① 목표 ② 골, 득점","주말"],
+  ["glue","풀, 접착제","볼링","① 목표 ② 골, 득점","능력"],
+  ["entrance","입구, 들어감","주말","(물에) 뛰어들다","밧줄"],
+  ["athlete","운동선수","볼링","(물에) 뛰어들다","결과 (result in: ~을 낳다)"],
+  ["bowling","볼링","① 예정된, 마감인 ② ~ 때문인(due to)","수비수","① 목표 ② 골, 득점"],
+  ["champion","우승자, 챔피언","(동) 응원하다 (명) 환호","입구, 들어감","구내식당"],
+  ["goal","① 목표 ② 골, 득점","(형) 맞는, 정확한 (동) 고치다","① 예정된, 마감인 ② ~ 때문인(due to)","결과 (result in: ~을 낳다)"],
+  ["defender","수비수","풀, 접착제","대학","낚시"],
+  ["scholarship","장학금","낚시","대학","(형) 맞는, 정확한 (동) 고치다"],
+  ["weekend","주말","운동선수","(동) 복사하다, 베끼다 (명) 복사본","취미"],
+  ["cafeteria","구내식당","낚시","결과 (result in: ~을 낳다)","능력"]
+]);
+VOCAB[20] = makeDay([
+  ["be used for","~에 사용되다","걸어서","깨끗이 치우다","방과 후에"],
+  ["turn on","(전원을) 켜다","(전원을) 끄다","걸어서","나날이"],
+  ["pay for","~의 값을 내다","공짜로, 무료로","나날이","~을 기다리다"],
+  ["a lot of","많은","(나중으로) 미루다","외식하다","깨끗이 치우다"],
+  ["show up","나타나다","취소하다","설거지하다","외식하다"],
+  ["head for","~으로 향하다","나날이","잠깐 들르다","(~으로) 가는 길에"],
+  ["such as","~와 같은","잠깐 들르다","설거지하다","~의 값을 내다"],
+  ["call off","취소하다","(~와) 친구가 되다","~와 같은","(전원을) 끄다"],
+  ["wait for","~을 기다리다","방과 후에","~으로 향하다","~의 값을 내다"],
+  ["show off","자랑하다, 뽐내다","설거지하다","나날이","~을 조사하다"],
+  ["on the way (to)","(~으로) 가는 길에","① ~에서 먼 ② 결코 ~이 아닌","방과 후에","설거지하다"],
+  ["eat out","외식하다","자랑하다, 뽐내다","~하기 위해","~을 기다리다"],
+  ["day by day","나날이","(~으로) 가는 길에","~을 보충하다, 만회하다","A와 B를 구별하다"],
+  ["do the dishes","설거지하다","잠시 동안","(전원을) 켜다","~에 사용되다"],
+  ["look into","~을 조사하다","~을 기다리다","~하기 위해","많은"],
+  ["make up for","~을 보충하다, 만회하다","나날이","잠깐 들르다","설거지하다"],
+  ["take a break","쉬다, 휴식을 취하다","자랑하다, 뽐내다","걸어서","① ~에서 먼 ② 결코 ~이 아닌"],
+  ["for free","공짜로, 무료로","(전원을) 끄다","~에 사용되다","잠깐 들르다"],
+  ["make friends (with)","(~와) 친구가 되다","깨끗이 치우다","~와 같은","~의 값을 내다"],
+  ["put off","(나중으로) 미루다","방과 후에","~의 값을 내다","~을 보충하다, 만회하다"],
+  ["set up","① 설치하다 ② 세우다, 시작하다","~에 사용되다","취소하다","설거지하다"],
+  ["after school","방과 후에","쉬다, 휴식을 취하다","외식하다","① 설치하다 ② 세우다, 시작하다"],
+  ["in order to","~하기 위해","(~으로) 가는 길에","~에 사용되다","나날이"],
+  ["clean up","깨끗이 치우다","방과 후에","~의 값을 내다","취소하다"],
+  ["far from","① ~에서 먼 ② 결코 ~이 아닌","(전원을) 켜다","~하기 위해","걸어서"],
+  ["tell A from B","A와 B를 구별하다","~으로 향하다","외식하다","잠시 동안"],
+  ["on foot","걸어서","① ~에서 먼 ② 결코 ~이 아닌","~으로 향하다","외식하다"],
+  ["stop by","잠깐 들르다","공짜로, 무료로","설거지하다","~에 사용되다"],
+  ["turn off","(전원을) 끄다","~으로 향하다","잠시 동안","쉬다, 휴식을 취하다"],
+  ["for a while","잠시 동안","~으로 향하다","~와 같은","~을 조사하다"]
+]);
+VOCAB[21] = makeDay([
+  ["freezing","몹시 추운","기후","바람이 부는","관, 튜브"],
+  ["flat","평평한","북극의","규칙적인","~으로 가득 차다"],
+  ["brief","짧은, 간단한","① 가난한","관, 튜브","믿기 힘들 만큼 놀라운"],
+  ["tube","관, 튜브","골짜기, 계곡","특별한","① (온도·각도의) 도 ② 정도"],
+  ["special","특별한","몹시 추운","동굴","넓은"],
+  ["state","① 상태 ② (미국의) 주","요소, 원소","특별한","① (온도·각도의) 도 ② 정도"],
+  ["weather","날씨","넓은","몹시 추운","~으로 가득 차다"],
+  ["cloudy","흐린, 구름 낀","① (온도·각도의) 도 ② 정도","요소, 원소","짧은, 간단한"],
+  ["degree","① (온도·각도의) 도 ② 정도","씨앗","젖은","넓은"],
+  ["cave","동굴","바람이 부는","① (온도·각도의) 도 ② 정도","① 시원한 ② 멋진"],
+  ["large","큰, 넓은","짧은, 간단한","① 상태 ② (미국의) 주","기후"],
+  ["seed","씨앗","규칙적인","바람이 부는","기후"],
+  ["element","요소, 원소","① 가난한","관, 튜브","큰, 넓은"],
+  ["wet","젖은","넓은","~으로 가득 차다","관, 튜브"],
+  ["common","흔한, 공통의","흐린, 구름 낀","요소, 원소","기후"],
+  ["Arctic","북극의","믿기 힘들 만큼 놀라운","독특한","동굴"],
+  ["cool","① 시원한 ② 멋진","독특한","① (온도·각도의) 도 ② 정도","북극의"],
+  ["regular","규칙적인","몹시 추운","① (온도·각도의) 도 ② 정도","① 자연 ② 본성"],
+  ["unique","독특한","흐린, 구름 낀","북극의","짧은, 간단한"],
+  ["stone","돌","젖은","독특한","믿기 힘들 만큼 놀라운"],
+  ["poor","① 가난한","북극의","동굴","평평한"],
+  ["be full of","~으로 가득 차다","규칙적인","흐린, 구름 낀","흔한, 공통의"],
+  ["broad","넓은","~으로 가득 차다","① 상태 ② (미국의) 주","믿기 힘들 만큼 놀라운"],
+  ["sunny","화창한","씨앗","젖은","① (온도·각도의) 도 ② 정도"],
+  ["nature","① 자연 ② 본성","바람이 부는","① 상태 ② (미국의) 주","규칙적인"],
+  ["climate","기후","평평한","동굴","① 상태 ② (미국의) 주"],
+  ["windy","바람이 부는","기후","흐린, 구름 낀","몹시 추운"],
+  ["valley","골짜기, 계곡","① 시원한 ② 멋진","믿기 힘들 만큼 놀라운","① 자연 ② 본성"],
+  ["incredible","믿기 힘들 만큼 놀라운","흐린, 구름 낀","돌","① 자연 ② 본성"],
+  ["ready","준비된","몹시 추운","믿기 힘들 만큼 놀라운","① 시원한 ② 멋진"]
+]);
+VOCAB[22] = makeDay([
+  ["alter","바꾸다, 변경하다","(형) 살찐","한 쌍, 한 켤레","창조하다, 만들다"],
+  ["tie","(동) 묶다","기부하다","장갑","(형) 살찐"],
+  ["pattern","무늬, 패턴","행사, 사건","(옷 등을) 입다, 쓰다","선거"],
+  ["election","선거","일반적으로, 보통","전략","부족한, 알맞지 않은"],
+  ["button","단추, 버튼","선거","적절한, 알맞은","장갑"],
+  ["in general","일반적으로, 보통","부족한, 알맞지 않은","행사, 사건","장갑"],
+  ["boost","북돋우다, 늘리다","지갑","적절한, 알맞은","장갑"],
+  ["gloves","장갑","① 계좌 ② 설명","적절한, 알맞은","지갑"],
+  ["president","① 대통령 ② 회장","이, 치아 (여럿일 땐 teeth)","바꾸다, 변경하다","기부하다"],
+  ["debt","빚","장갑","일반적으로, 보통","방식, 스타일"],
+  ["event","행사, 사건","피부","단정한, 깔끔한","지위, 신분"],
+  ["fat","(형) 살찐","한 쌍, 한 켤레","부족한, 알맞지 않은","전략"],
+  ["account","① 계좌 ② 설명","무늬, 패턴","일반적으로, 보통","피부"],
+  ["create","창조하다, 만들다","기부하다","빚","단추, 버튼"],
+  ["skin","피부","전략","북돋우다, 늘리다","단정한, 깔끔한"],
+  ["status","지위, 신분","행사, 사건","화려한, 고급의","전략"],
+  ["fancy","화려한, 고급의","빚","단정한, 깔끔한","① 대통령 ② 회장"],
+  ["tooth","이, 치아 (여럿일 땐 teeth)","선거","① 대통령 ② 회장","피부"],
+  ["proper","적절한, 알맞은","부족한, 알맞지 않은","전략","(옷 등을) 입다, 쓰다"],
+  ["wallet","지갑","선거","피부","부유한"],
+  ["style","방식, 스타일","부족한, 알맞지 않은","(동) 묶다","(형) 살찐"],
+  ["neat","단정한, 깔끔한","① 대통령 ② 회장","일반적으로, 보통","무늬, 패턴"],
+  ["strategy","전략","부유한","① 대통령 ② 회장","행사, 사건"],
+  ["pair","한 쌍, 한 켤레","부족한, 알맞지 않은","선거","일반적으로, 보통"],
+  ["case","① 경우 ② 상자","(동) (크기가) 맞다 (형) 건강한","(동) 묶다","한 쌍, 한 켤레"],
+  ["donate","기부하다","부족한, 알맞지 않은","(옷 등을) 입다, 쓰다","부유한"],
+  ["wear","(옷 등을) 입다, 쓰다","이, 치아 (여럿일 땐 teeth)","일반적으로, 보통","(형) 살찐"],
+  ["fit","(동) (크기가) 맞다 (형) 건강한","부유한","이, 치아 (여럿일 땐 teeth)","빚"],
+  ["inadequate","부족한, 알맞지 않은","① 계좌 ② 설명","선거","지갑"],
+  ["rich","부유한","피부","단추, 버튼","① 경우 ② 상자"]
+]);
+VOCAB[23] = makeDay([
+  ["strong","강한, 튼튼한","토하다","회복하다","혼자, 홀로"],
+  ["childhood","어린 시절","아픈, 쓰린","탄생, 출생","부상"],
+  ["mature","성숙한","초대하다","상처, 부상","서로"],
+  ["hospital","병원","(형) 자기 자신의 (동) 소유하다","한 쌍, 부부","사람들"],
+  ["worse","더 나쁜","만나다","무리, 그룹","상호 작용하다"],
+  ["interact","상호 작용하다","한 쌍, 부부","함께, 같이","아픈, 쓰린"],
+  ["group","무리, 그룹","어린 시절","아픈, 쓰린","더 나쁜"],
+  ["couple","한 쌍, 부부","서로","상호 작용하다","탄생, 출생"],
+  ["injury","부상","탄생, 출생","둘다","(형) 자기 자신의 (동) 소유하다"],
+  ["each other","서로","더 나쁜","무리, 그룹","병원"],
+  ["people","사람들","탄생, 출생","부상","무리, 그룹"],
+  ["birth","탄생, 출생","더 나쁜","강한, 튼튼한","토하다"],
+  ["funeral","장례식","부상","토하다","사람들"],
+  ["both","둘다","충고, 조언","한 쌍, 부부","혼자, 홀로"],
+  ["ache","(동) 아프다 (명) 통증","병원","무리, 그룹","임신한"],
+  ["wound","상처, 부상","성숙한","충고, 조언","탄생, 출생"],
+  ["invite","초대하다","성숙한","회복하다","함께, 같이"],
+  ["sore","아픈, 쓰린","함께, 같이","(동) 아프다 (명) 통증","만나다"],
+  ["vomit","토하다","아픈, 쓰린","둘다","(동) 아프다 (명) 통증"],
+  ["meet","만나다","초대하다","상호 작용하다","피, 혈액"],
+  ["own","(형) 자기 자신의 (동) 소유하다","어린 시절","임신한","병원"],
+  ["hang out (with)","(~와) 어울려 놀다","병원","한 쌍, 부부","회복하다"],
+  ["pregnant","임신한","상처, 부상","(형) 자기 자신의 (동) 소유하다","(명) 스트레스 (동) 강조하다"],
+  ["together","함께, 같이","더 나쁜","토하다","(~와) 어울려 놀다"],
+  ["advice","충고, 조언","함께, 같이","토하다","둘다"],
+  ["blood","피, 혈액","사람들","만나다","어린 시절"],
+  ["death","죽음","더 나쁜","(동) 아프다 (명) 통증","회복하다"],
+  ["recover","회복하다","아픈, 쓰린","토하다","피, 혈액"],
+  ["alone","혼자, 홀로","상호 작용하다","장례식","더 나쁜"],
+  ["stress","(명) 스트레스 (동) 강조하다","서로","함께, 같이","죽음"]
+]);
+VOCAB[24] = makeDay([
+  ["official","(형) 공식적인 (명) 공무원","(납작한) 냄비, 팬","(빵을) 굽다","① 죄가 없는 ② 순진한"],
+  ["assume","추정하다, 가정하다","매운","폭탄","(동) 주문하다 (명) 명령, 순서"],
+  ["cook","(동) 요리하다 (명) 요리사","① 접시 ② 요리","① 죄가 없는 ② 순진한","(동) 투표하다 (명) 투표"],
+  ["instant","(형) 즉각적인 (명) 순간","① 죄책감을 느끼는 ② 유죄의","① (음식을) 내다 ② 봉사하다","(땅에) 묻다"],
+  ["guilty","① 죄책감을 느끼는 ② 유죄의","① 죄가 없는 ② 순진한","충돌하다","불법의"],
+  ["safety","안전","폭탄","(빵을) 굽다","(활동) 시간, 기간"],
+  ["ingredient","(요리의) 재료","맛있는","폭탄","매운"],
+  ["pan","(납작한) 냄비, 팬","(동) 투표하다 (명) 투표","(동) 다루다 (명) 손잡이","폭탄"],
+  ["deliver","배달하다","달걀, 알","① 접시 ② 요리","고립시키다, 격리하다"],
+  ["isolate","고립시키다, 격리하다","(명) 목격자 (동) 목격하다","① 구르다, 굴리다 ② 둥글게 말다","폭탄"],
+  ["spicy","매운","추정하다, 가정하다","꿀","(동) 투표하다 (명) 투표"],
+  ["serve","① (음식을) 내다 ② 봉사하다","① 죄가 없는 ② 순진한","(동) 요리하다 (명) 요리사","(명) 목격자 (동) 목격하다"],
+  ["illegal","불법의","① (음식을) 내다 ② 봉사하다","맛있는","(땅에) 묻다"],
+  ["bomb","폭탄","맛있는","(활동) 시간, 기간","(형) 즉각적인 (명) 순간"],
+  ["order","(동) 주문하다 (명) 명령, 순서","(형) 즉각적인 (명) 순간","맛있는","① 구르다, 굴리다 ② 둥글게 말다"],
+  ["witness","(명) 목격자 (동) 목격하다","배달하다","① 접시 ② 요리","(요리의) 재료"],
+  ["delicious","맛있는","(동) 다루다 (명) 손잡이","(활동) 시간, 기간","(납작한) 냄비, 팬"],
+  ["kill","죽이다","폭탄","(납작한) 냄비, 팬","(동) 투표하다 (명) 투표"],
+  ["innocent","① 죄가 없는 ② 순진한","① 죄책감을 느끼는 ② 유죄의","(명) 목격자 (동) 목격하다","충돌하다"],
+  ["vote","(동) 투표하다 (명) 투표","배달하다","죽이다","맛있는"],
+  ["handle","(동) 다루다 (명) 손잡이","(형) 즉각적인 (명) 순간","추정하다, 가정하다","매운"],
+  ["bake","(빵을) 굽다","(활동) 시간, 기간","매운","(동) 주문하다 (명) 명령, 순서"],
+  ["session","(활동) 시간, 기간","① 노동조합 ② 연합","① 구르다, 굴리다 ② 둥글게 말다","안전"],
+  ["honey","꿀","(납작한) 냄비, 팬","① 구르다, 굴리다 ② 둥글게 말다","불법의"],
+  ["egg","달걀, 알","① 죄가 없는 ② 순진한","(형) 즉각적인 (명) 순간","(명) 목격자 (동) 목격하다"],
+  ["collide","충돌하다","달걀, 알","① 접시 ② 요리","(빵을) 굽다"],
+  ["roll","① 구르다, 굴리다 ② 둥글게 말다","(동) 다루다 (명) 손잡이","매운","(동) 주문하다 (명) 명령, 순서"],
+  ["dish","① 접시 ② 요리","(활동) 시간, 기간","① 죄책감을 느끼는 ② 유죄의","(땅에) 묻다"],
+  ["bury","(땅에) 묻다","달걀, 알","추정하다, 가정하다","① 노동조합 ② 연합"],
+  ["union","① 노동조합 ② 연합","① 구르다, 굴리다 ② 둥글게 말다","안전","죽이다"]
+]);
+VOCAB[25] = makeDay([
+  ["enemy","적","(동) 보다 (명) 손목시계","자유","(동) (글을) 올리다 (명) 우편"],
+  ["laugh","(소리 내어) 웃다 (laugh at: ~을 비웃다)","노력하다, 해 보다","언어","(맛이) 쓴"],
+  ["colony","식민지","(동) 보다 (명) 손목시계","시민의","기금, 자금"],
+  ["post","(동) (글을) 올리다 (명) 우편","던지다","(맛이) 쓴","오르다, (해가) 뜨다"],
+  ["website","웹사이트","던지다","연장하다, 넓히다","서두르다, 급히 가다"],
+  ["independence","독립","식민지","자유","① 정착하다 ② 해결하다"],
+  ["peace","평화","협력하다","① 관찰하다 ② (법을) 지키다","울다"],
+  ["watch","(동) 보다 (명) 손목시계","평화","언어","기금, 자금"],
+  ["cooperate","협력하다","연장하다, 넓히다","울다","식민지"],
+  ["explore","탐험하다","시민의","독립","협력하다"],
+  ["sense","(명) 감각 (동) 느끼다","서두르다, 급히 가다","(동) 보다 (명) 손목시계","기금, 자금"],
+  ["cry","울다","탐험하다","서두르다, 급히 가다","식민지"],
+  ["settle","① 정착하다 ② 해결하다","(명) 감각 (동) 느끼다","언어","고르다, (꽃을) 꺾다"],
+  ["strike","(동) 치다, 때리다 (명) 파업","① 관찰하다 ② (법을) 지키다","(명) 감각 (동) 느끼다","자유"],
+  ["pick","고르다, (꽃을) 꺾다","(맛이) 쓴","울다","자유"],
+  ["extend","연장하다, 넓히다","① 정착하다 ② 해결하다","서두르다, 급히 가다","울다"],
+  ["freedom","자유","적","연장하다, 넓히다","웹사이트"],
+  ["throw","던지다","(동) 보다 (명) 손목시계","독립","식민지"],
+  ["civil","시민의","(맛이) 쓴","① 관찰하다 ② (법을) 지키다","웹사이트"],
+  ["rise","오르다, (해가) 뜨다","(명) 감각 (동) 느끼다","서두르다, 급히 가다","독립"],
+  ["bitter","(맛이) 쓴","외국의","① 쏘다 ② 슛을 하다","(고통을) 겪다 (suffer from)"],
+  ["try","노력하다, 해 보다","① 정착하다 ② 해결하다","자유","① 관찰하다 ② (법을) 지키다"],
+  ["fund","기금, 자금","(고통을) 겪다 (suffer from)","노력하다, 해 보다","(동) 치다, 때리다 (명) 파업"],
+  ["rush","서두르다, 급히 가다","연장하다, 넓히다","(명) 감각 (동) 느끼다","고르다, (꽃을) 꺾다"],
+  ["smell","(동) 냄새가 나다 (명) 냄새","기금, 자금","던지다","① 관찰하다 ② (법을) 지키다"],
+  ["suffer","(고통을) 겪다 (suffer from)","(명) 감각 (동) 느끼다","시민의","울다"],
+  ["language","언어","(동) 냄새가 나다 (명) 냄새","(소리 내어) 웃다 (laugh at: ~을 비웃다)","(명) 감각 (동) 느끼다"],
+  ["shoot","① 쏘다 ② 슛을 하다","① 정착하다 ② 해결하다","(소리 내어) 웃다 (laugh at: ~을 비웃다)","평화"],
+  ["observe","① 관찰하다 ② (법을) 지키다","독립","자유","(고통을) 겪다 (suffer from)"],
+  ["foreign","외국의","① 정착하다 ② 해결하다","식민지","(고통을) 겪다 (suffer from)"]
+]);
+VOCAB[26] = makeDay([
+  ["determine","결정하다","지불하다","이론","(명) 가게 (동) 저장하다"],
+  ["guess","추측하다","돌려주다","문제","이론"],
+  ["decide","결정하다","이론","상표, 라벨","① 합리적인 ② (값이) 적당한"],
+  ["insight","통찰력","어쨌든","생각","손님, 고객"],
+  ["problem","문제","(명) 가게 (동) 저장하다","질, 품질","할인"],
+  ["cost","(명) 비용 (동) (비용이) 들다","(형) 가짜의 (명) 가짜","생각","어쨌든"],
+  ["apologize","사과하다","생각하다","① (돈을) 쓰다 ② (시간을) 보내다","어쨌든"],
+  ["mean","(동) 의미하다 (형) 못된","~을 제외하고","(명) 가게 (동) 저장하다","질, 품질"],
+  ["label","상표, 라벨","생각","~을 제외하고","(명) 가게 (동) 저장하다"],
+  ["reasonable","① 합리적인 ② (값이) 적당한","(형) 가짜의 (명) 가짜","~을 제외하고","(명) 가게 (동) 저장하다"],
+  ["trend","경향, 유행","(형) 가짜의 (명) 가짜","통찰력","(동) 빌리다 (명) 집세"],
+  ["pay","지불하다","문제","할인","어쨌든"],
+  ["consider","고려하다, 여기다","사과하다","(명) 가게 (동) 저장하다","생각"],
+  ["fake","(형) 가짜의 (명) 가짜","돌려주다","손님, 고객","~을 논의하다, 토론하다"],
+  ["think","생각하다","사과하다","할인","이론"],
+  ["theory","이론","~을 논의하다, 토론하다","어쨌든","생각하다"],
+  ["discuss","~을 논의하다, 토론하다","손님, 고객","추측하다","어쨌든"],
+  ["give back","돌려주다","손님, 고객","생각하다","현금"],
+  ["quality","질, 품질","할인","이론","① 합리적인 ② (값이) 적당한"],
+  ["thought","생각","(동) 빌리다 (명) 집세","보여 주다","결정하다"],
+  ["cash","현금","추측하다","생각","돌려주다"],
+  ["customer","손님, 고객","생각하다","통찰력","~을 논의하다, 토론하다"],
+  ["except","~을 제외하고","사과하다","현금","(명) 가게 (동) 저장하다"],
+  ["spend","① (돈을) 쓰다 ② (시간을) 보내다","~을 논의하다, 토론하다","지불하다","할인"],
+  ["anyway","어쨌든","지불하다","돌려주다","(형) 가짜의 (명) 가짜"],
+  ["exchange","교환하다","고려하다, 여기다","① (돈을) 쓰다 ② (시간을) 보내다","경향, 유행"],
+  ["show","보여 주다","생각","고려하다, 여기다","사과하다"],
+  ["discount","할인","교환하다","경향, 유행","고려하다, 여기다"],
+  ["rent","(동) 빌리다 (명) 집세","어쨌든","교환하다","결정하다"],
+  ["store","(명) 가게 (동) 저장하다","(명) 비용 (동) (비용이) 들다","추측하다","보여 주다"]
+]);
+VOCAB[27] = makeDay([
+  ["surface","표면","오늘 밤","물질","마지막의"],
+  ["inside","~ 안에","~ 밖에","이익, 혜택","거의"],
+  ["repeat","반복하다","(명) 반지 (동) (전화가) 울리다","①한번 ② (과거) 한때","화성"],
+  ["device","장치, 기구","①한번 ② (과거) 한때","발명, 발명품","기계"],
+  ["ring","(명) 반지 (동) (전화가) 울리다","외계인","즉시","① (요금을) 청구하다 ② 충전하다"],
+  ["alien","외계인","~ 안에","장치, 기구","화성"],
+  ["absorb","흡수하다","발명, 발명품","오늘 밤","장치, 기구"],
+  ["from","~에서, ~부터","이익, 혜택","~ 밖에","마지막의"],
+  ["imagine","상상하다","~ 동안","화성","① ~하는 동안 ② 반면에"],
+  ["benefit","이익, 혜택","아직도, 여전히","화성","① (요금을) 청구하다 ② 충전하다"],
+  ["machine","기계","오늘 밤","마지막의","(둘) ~ 사이에"],
+  ["percent","퍼센트","(명) 반지 (동) (전화가) 울리다","① ~하는 동안 ② 반면에","상상하다"],
+  ["substance","물질","(둘) ~ 사이에","반복하다","(형) 화학의 (명) 화학 물질"],
+  ["Mars","화성","아직도, 여전히","즉시","퍼센트"],
+  ["tonight","오늘 밤","~ 안에","기계","① (요금을) 청구하다 ② 충전하다"],
+  ["construct","건설하다","~ 밖에","상상하다","즉시"],
+  ["final","마지막의","① (요금을) 청구하다 ② 충전하다","건설하다","거의"],
+  ["still","아직도, 여전히","(형) 화학의 (명) 화학 물질","~ 밖에","외계인"],
+  ["solution","해결책","상상하다","(형) 화학의 (명) 화학 물질","물질"],
+  ["invention","발명, 발명품","(형) 화학의 (명) 화학 물질","기계","마지막의"],
+  ["around","① ~ 주위에 ② 대략, ~쯤","① ~하는 동안 ② 반면에","반복하다","발명, 발명품"],
+  ["charge","① (요금을) 청구하다 ② 충전하다","표면","기계","(명) 반지 (동) (전화가) 울리다"],
+  ["chemical","(형) 화학의 (명) 화학 물질","기계","물질","상상하다"],
+  ["once","①한번 ② (과거) 한때","마지막의","오늘 밤","~ 안에"],
+  ["while","① ~하는 동안 ② 반면에","오늘 밤","~ 동안","(둘) ~ 사이에"],
+  ["immediately","즉시","상상하다","(둘) ~ 사이에","아직도, 여전히"],
+  ["between","(둘) ~ 사이에","마지막의","오늘 밤","물질"],
+  ["during","~ 동안","해결책","(명) 반지 (동) (전화가) 울리다","물질"],
+  ["nearly","거의","해결책","외계인","① ~하는 동안 ② 반면에"],
+  ["outside","~ 밖에","해결책","물질","상상하다"]
+]);
+VOCAB[28] = makeDay([
+  ["straight","(형) 곧은 (부) 똑바로","극장","① 뚜렷한 ② 별개의","콘서트, 연주회"],
+  ["town","(작은) 도시, 읍","(동) 돌다, 돌리다 (명) 차례","~을 가로질러","비판하다, 비평하다"],
+  ["direct","직접적인","연속, 시리즈","전시하다","~을 가로질러"],
+  ["series","연속, 시리즈","① 때, 경우 ② 행사","① 작곡하다 ② 구성하다","(한 편의) 시"],
+  ["across","~을 가로질러","① 때, 경우 ② 행사","주제, 테마","(명) 칭찬 (동) 칭찬하다"],
+  ["compose","① 작곡하다 ② 구성하다","소설","전시하다","(동) 제한하다 (명) 한계"],
+  ["novel","소설","운전하다","경고하다","주제, 테마"],
+  ["turn","(동) 돌다, 돌리다 (명) 차례","소설","(명) 장소 (동) 놓다","예술, 미술"],
+  ["occasion","① 때, 경우 ② 행사","길, 노선","콘서트, 연주회","역할"],
+  ["role","역할","경고하다","박물관","직접적인"],
+  ["theme","주제, 테마","길, 노선","운전하다","① 뚜렷한 ② 별개의"],
+  ["art","예술, 미술","극장","경고하다","지하철"],
+  ["exhibit","전시하다","지하철","주제, 테마","(명) 칭찬 (동) 칭찬하다"],
+  ["poem","(한 편의) 시","직접적인","길, 노선","(명) 칭찬 (동) 칭찬하다"],
+  ["hero","영웅, 주인공","길, 노선","(명) 칭찬 (동) 칭찬하다","경찰"],
+  ["criticize","비판하다, 비평하다","콘서트, 연주회","① 때, 경우 ② 행사","예술, 미술"],
+  ["limit","(동) 제한하다 (명) 한계","박물관","예술, 미술","길, 노선"],
+  ["police","경찰","콘서트, 연주회","(동) 돌다, 돌리다 (명) 차례","주제, 테마"],
+  ["compliment","(명) 칭찬 (동) 칭찬하다","(동) 돌다, 돌리다 (명) 차례","주제, 테마","극장"],
+  ["warn","경고하다","연속, 시리즈","(동) 돌다, 돌리다 (명) 차례","(형) 곧은 (부) 똑바로"],
+  ["drive","운전하다","예술, 미술","앞으로","연속, 시리즈"],
+  ["forward","앞으로","(한 편의) 시","운전하다","(동) 돌다, 돌리다 (명) 차례"],
+  ["transport","수송하다, 운송하다","비판하다, 비평하다","(한 편의) 시","(형) 곧은 (부) 똑바로"],
+  ["subway","지하철","박물관","연속, 시리즈","길, 노선"],
+  ["museum","박물관","연속, 시리즈","콘서트, 연주회","① 때, 경우 ② 행사"],
+  ["concert","콘서트, 연주회","(명) 칭찬 (동) 칭찬하다","(작은) 도시, 읍","운전하다"],
+  ["theater","극장","(동) 돌다, 돌리다 (명) 차례","① 작곡하다 ② 구성하다","① 때, 경우 ② 행사"],
+  ["distinct","① 뚜렷한 ② 별개의","앞으로","수송하다, 운송하다","극장"],
+  ["place","(명) 장소 (동) 놓다","(형) 곧은 (부) 똑바로","앞으로","주제, 테마"],
+  ["route","길, 노선","(한 편의) 시","(동) 제한하다 (명) 한계","콘서트, 연주회"]
+]);
+VOCAB[29] = makeDay([
+  ["odd","① 이상한 ② 홀수의","접다","부지런한, 성실한","(동) 가라앉다 (명) 싱크대"],
+  ["lazy","게으른","주소","엄격한","① 이상한 ② 홀수의"],
+  ["pride","자부심","게으른","명예, 영광","씻다"],
+  ["lawn","잔디밭","① 바닥 ② (건물의) 층","주소","지붕"],
+  ["bathroom","욕실, 화장실","자부심","(명) 경보, 자명종 (동) 놀라게 하다","걸다, 매달다"],
+  ["honor","명예, 영광","가구","혼자서, 혼자 힘으로","(윤이 나게) 닦다"],
+  ["sink","(동) 가라앉다 (명) 싱크대","먼지","씻다","독립적인"],
+  ["wash","씻다","가구","(윤이 나게) 닦다","욕실, 화장실"],
+  ["appliance","(가정용) 기기","명예, 영광","① 이상한 ② 홀수의","웃기는, 재미있는"],
+  ["curious","호기심이 많은","(윤이 나게) 닦다","도움이 되는","① 이상한 ② 홀수의"],
+  ["stay up","(늦게까지) 깨어 있다","독립적인","혼자서, 혼자 힘으로","명예, 영광"],
+  ["floor","① 바닥 ② (건물의) 층","잔디밭","게으른","(동) 가라앉다 (명) 싱크대"],
+  ["generous","너그러운, 후한","겸손한, 수수한","① 이상한 ② 홀수의","독립적인"],
+  ["dust","먼지","걸다, 매달다","욕실, 화장실","게으른"],
+  ["helpful","도움이 되는","수건","접다","(동) 가라앉다 (명) 싱크대"],
+  ["fold","접다","수건","호기심이 많은","씻다"],
+  ["tap","(동) 가볍게 두드리다 (명) 수도꼭지","엄격한","(명) 경보, 자명종 (동) 놀라게 하다","혼자서, 혼자 힘으로"],
+  ["diligent","부지런한, 성실한","(동) 가라앉다 (명) 싱크대","도움이 되는","(명) 경보, 자명종 (동) 놀라게 하다"],
+  ["towel","수건","명예, 영광","① 바닥 ② (건물의) 층","웃기는, 재미있는"],
+  ["furniture","가구","(가정용) 기기","씻다","수건"],
+  ["address","주소","씻다","(명) 경보, 자명종 (동) 놀라게 하다","잔디밭"],
+  ["funny","웃기는, 재미있는","먼지","잔디밭","(명) 경보, 자명종 (동) 놀라게 하다"],
+  ["modest","겸손한, 수수한","도움이 되는","수건","자부심"],
+  ["strict","엄격한","(가정용) 기기","(동) 가볍게 두드리다 (명) 수도꼭지","① 이상한 ② 홀수의"],
+  ["roof","지붕","혼자서, 혼자 힘으로","잔디밭","독립적인"],
+  ["polish","(윤이 나게) 닦다","엄격한","(동) 가라앉다 (명) 싱크대","혼자서, 혼자 힘으로"],
+  ["hang","걸다, 매달다","도움이 되는","지붕","호기심이 많은"],
+  ["independent","독립적인","명예, 영광","너그러운, 후한","먼지"],
+  ["alarm","(명) 경보, 자명종 (동) 놀라게 하다","(윤이 나게) 닦다","(동) 가볍게 두드리다 (명) 수도꼭지","웃기는, 재미있는"],
+  ["on one’s own","혼자서, 혼자 힘으로","엄격한","(동) 가라앉다 (명) 싱크대","욕실, 화장실"]
+]);
+VOCAB[30] = makeDay([
+  ["run out of","~이 다 떨어지다","~으로 구성되다","~을 믿다","너무 ~해서 …⁠할 수 없다"],
+  ["for example","예를 들어","~이 다 떨어지다","~보다는","~으로 변하다"],
+  ["too ~ to ...","너무 ~해서 …⁠할 수 없다","~ 옆에","즐거운 시간을 보내다","예를 들어"],
+  ["instead of","~ 대신에","일종의","~을 바탕으로 하다","예를 들어"],
+  ["all the time","항상, 내내","비록 ~이지만","~을 바탕으로 하다","~이 다 떨어지다"],
+  ["run away","도망치다","항상, 내내","~할 예정이다","너무 ~해서 …⁠할 수 없다"],
+  ["deal with","~을 다루다, 처리하다","즐거운 시간을 보내다","~에 뒤처지지 않다","항상, 내내"],
+  ["rather than","~보다는","~에 도착하다","~으로 구성되다","몇몇의, 조금 (셀 수 있는 것)"],
+  ["all over the world","전 세계에","~ 덕분에","~으로 변하다","~ 대신에"],
+  ["be based on","~을 바탕으로 하다","(일이) 일어나다, 열리다","비록 ~이지만","~에 참가하다"],
+  ["take part in","~에 참가하다","~ 대신에","~ 덕분에","도망치다"],
+  ["get to","~에 도착하다","~할 예정이다","비록 ~이지만","~보다는"],
+  ["be made up of","~으로 구성되다","예를 들어","~보다는","~을 바탕으로 하다"],
+  ["come up with","~을 생각해 내다","~에 도착하다","~ 대신에","일종의"],
+  ["a little","조금 (셀 수 없는 것)","~을 생각해 내다","산책하다","~을 다루다, 처리하다"],
+  ["take place","(일이) 일어나다, 열리다","몇몇의, 조금 (셀 수 있는 것)","전 세계에","~으로 변하다"],
+  ["keep up with","~에 뒤처지지 않다","~으로 구성되다","너무 ~해서 …⁠할 수 없다","도망치다"],
+  ["pay off","① (빚을) 다 갚다 ② 성과를 내다","~보다는","~으로 변하다","예를 들어"],
+  ["next to","~ 옆에","(일이) 일어나다, 열리다","~할 예정이다","~을 믿다"],
+  ["a kind of","일종의","막 ~하려고 하다","~을 믿다","~에 뒤처지지 않다"],
+  ["thanks to","~ 덕분에","~을 다루다, 처리하다","비록 ~이지만","~에 뒤처지지 않다"],
+  ["a few","몇몇의, 조금 (셀 수 있는 것)","~을 생각해 내다","~하는 데 익숙하다","~할 예정이다"],
+  ["turn into","~으로 변하다","막 ~하려고 하다","~에 뒤처지지 않다","전 세계에"],
+  ["have a good time","즐거운 시간을 보내다","~을 믿다","~ 옆에","항상, 내내"],
+  ["even though","비록 ~이지만","~할 예정이다","산책하다","일종의"],
+  ["be used to ~ing","~하는 데 익숙하다","~이 다 떨어지다","~에 도착하다","산책하다"],
+  ["be going to","~할 예정이다","(일이) 일어나다, 열리다","항상, 내내","~에 도착하다"],
+  ["believe in","~을 믿다","비록 ~이지만","~ 옆에","~하는 데 익숙하다"],
+  ["take a walk","산책하다","~보다는","일종의","~을 생각해 내다"],
+  ["be about to","막 ~하려고 하다","전 세계에","~을 바탕으로 하다","~을 생각해 내다"]
+]);
+VOCAB[31] = makeDay([
+  ["occur","일어나다, 발생하다","바다, 대양","바쁜","① 대기 ② 분위기"],
+  ["wood","목재, 나무","해안","대서양의","① 대기 ② 분위기"],
+  ["wave","(명) 파도 (동) 손을 흔들다","다양한","폭풍","호수"],
+  ["Atlantic","대서양의","쓸모없는","일어나다, 발생하다","더러운"],
+  ["storm","폭풍","① 대기 ② 분위기","① ~조차 ② 훨씬","① 재료 ② 직물, 천"],
+  ["stream","개울, 시냇물","쓸모없는","아주 작은","홍수"],
+  ["ultimate","최종적인, 최고의","홍수","대서양의","(바람이) 불다"],
+  ["field","① 들판, 밭 ② 분야","둘러싸다","호수","① 재료 ② 직물, 천"],
+  ["useless","쓸모없는","① 들판, 밭 ② 분야","개울, 시냇물","바다, 대양"],
+  ["various","다양한","목재, 나무","호수","① 재료 ② 직물, 천"],
+  ["ocean","바다, 대양","더러운","① 재료 ② 직물, 천","호수"],
+  ["quickly","빨리","다양한","개울, 시냇물","대서양의"],
+  ["form","(명) 형태 (동) 형성하다","대서양의","빨리","호수"],
+  ["tiny","아주 작은","바쁜","큰, 훌륭한","해안"],
+  ["busy","바쁜","일어나다, 발생하다","(명) 형태 (동) 형성하다","아주 작은"],
+  ["diverse","다양한","(바람이) 불다","~할 것 같은 (be likely to)","최종적인, 최고의"],
+  ["coast","해안","(명) 파도 (동) 손을 흔들다","아주 작은","다양한"],
+  ["great","큰, 훌륭한","다양한","부분, 구역","목재, 나무"],
+  ["material","① 재료 ② 직물, 천","최종적인, 최고의","일어나다, 발생하다","목재, 나무"],
+  ["section","부분, 구역","쓸모없는","바다, 대양","아주 작은"],
+  ["lake","호수","(바람이) 불다","바쁜","(명) 형태 (동) 형성하다"],
+  ["discover","발견하다","(바람이) 불다","홍수","~할 것 같은 (be likely to)"],
+  ["surround","둘러싸다","개울, 시냇물","호수","대서양의"],
+  ["dirty","더러운","① ~조차 ② 훨씬","큰, 훌륭한","발견하다"],
+  ["even","① ~조차 ② 훨씬","일어나다, 발생하다","다양한","목재, 나무"],
+  ["likely","~할 것 같은 (be likely to)","① ~조차 ② 훨씬","(명) 파도 (동) 손을 흔들다","폭풍"],
+  ["blow","(바람이) 불다","발견하다","① 재료 ② 직물, 천","다양한"],
+  ["flood","홍수","(명) 형태 (동) 형성하다","다양한","아주 작은"],
+  ["atmosphere","① 대기 ② 분위기","① ~조차 ② 훨씬","홍수","다양한"],
+  ["full","① 가득 찬 ② 배부른","개울, 시냇물","목재, 나무","일어나다, 발생하다"]
+]);
+VOCAB[32] = makeDay([
+  ["battle","전투","믿음, 신앙","수다를 떨다","긁다, 할퀴다"],
+  ["international","국제적인","이전의","과학","(문화) 유산"],
+  ["check","확인하다","긁다, 할퀴다","전투","(잠에서) 깨다, 깨우다"],
+  ["hunger","배고픔, 굶주림","믿음, 신앙","느끼다","긁다, 할퀴다"],
+  ["disappear","사라지다","수다를 떨다","(외국으로) 이민 가다","(명) 목표 (형) 객관적인"],
+  ["rub","문지르다","① 움직이다 ② 이사하다","빤히 쳐다보다","긁다, 할퀴다"],
+  ["stare","빤히 쳐다보다","수다를 떨다","(문화) 유산","과학"],
+  ["move","① 움직이다 ② 이사하다","이전의","당기다, 끌다","느끼다"],
+  ["objective","(명) 목표 (형) 객관적인","느끼다","(외국으로) 이민 가다","국제적인"],
+  ["science","과학","확인하다","당기다, 끌다","배고픔, 굶주림"],
+  ["juicy","즙이 많은","지역","국제적인","(일이) 일어나다"],
+  ["pull","당기다, 끌다","문지르다","① 움직이다 ② 이사하다","잡다"],
+  ["heritage","(문화) 유산","잡다","충실한","(명) 목표 (형) 객관적인"],
+  ["custom","관습, 풍습","배고픔, 굶주림","잡다","이전의"],
+  ["push","밀다","믿음, 신앙","과학","빤히 쳐다보다"],
+  ["prior","이전의","당기다, 끌다","감소하다, 줄이다","과학"],
+  ["wake","(잠에서) 깨다, 깨우다","(문화) 유산","수다를 떨다","국제적인"],
+  ["catch","잡다","사라지다","구조하다","지역"],
+  ["faithful","충실한","밀다","감소하다, 줄이다","관습, 풍습"],
+  ["rescue","구조하다","감소하다, 줄이다","(잠에서) 깨다, 깨우다","(외국으로) 이민 가다"],
+  ["decrease","감소하다, 줄이다","국제적인","(외국으로) 이민 가다","밀다"],
+  ["feel","느끼다","구조하다","수다를 떨다","지역"],
+  ["region","지역","(명) 목표 (형) 객관적인","(잠에서) 깨다, 깨우다","① 들어 올리다 ② 기르다"],
+  ["raise","① 들어 올리다 ② 기르다","전투","관습, 풍습","믿음, 신앙"],
+  ["happen","(일이) 일어나다","관습, 풍습","잡다","과학"],
+  ["emigrate","(외국으로) 이민 가다","즙이 많은","감소하다, 줄이다","느끼다"],
+  ["silent","조용한, 침묵하는","배고픔, 굶주림","느끼다","관습, 풍습"],
+  ["chat","수다를 떨다","조용한, 침묵하는","과학","배고픔, 굶주림"],
+  ["faith","믿음, 신앙","충실한","① 들어 올리다 ② 기르다","밀다"],
+  ["scratch","긁다, 할퀴다","믿음, 신앙","배고픔, 굶주림","수다를 떨다"]
+]);
+VOCAB[33] = makeDay([
+  ["emergency","비상사태, 응급","두통","배우다","아픔, 고통"],
+  ["healthy","건강한","뇌, 두뇌","대회, 시합","목구멍"],
+  ["headache","두통","유치원","목구멍","비상사태, 응급"],
+  ["lung","폐, 허파","(불에) 타다, 태우다","두통","지적하다"],
+  ["pain","아픔, 고통","① 대하다 ② 치료하다","① 매직펜 ② 표시","(명) 환자 (형) 참을성 있는"],
+  ["treat","① 대하다 ② 치료하다","배우다","대회, 시합","(불에) 타다, 태우다"],
+  ["motivate","동기를 주다","아픔, 고통","~에 참석하다,","① 수업, 과 ② 교훈"],
+  ["contest","대회, 시합","시작하다","대학교","아픈"],
+  ["burn","(불에) 타다, 태우다","폐, 허파","(명) 환자 (형) 참을성 있는","귀가 안 들리는"],
+  ["lecture","강의","비상사태, 응급","① 확인하다 ② (책을) 빌리다","폐, 허파"],
+  ["deaf","귀가 안 들리는","뇌, 두뇌","지적하다","도서관"],
+  ["learn","배우다","대학교","증상","① 확인하다 ② (책을) 빌리다"],
+  ["evaluate","평가하다","제출하다","(명) 환자 (형) 참을성 있는","도서관"],
+  ["check out","① 확인하다 ② (책을) 빌리다","(불에) 타다, 태우다","도서관","지적하다"],
+  ["brain","뇌, 두뇌","비상사태, 응급","강의","유치원"],
+  ["examine","① 조사하다 ② 진찰하다","① 대하다 ② 치료하다","동기를 주다","배우다"],
+  ["allergy","알레르기","두통","제출하다","시작하다"],
+  ["begin","시작하다","① 매직펜 ② 표시","대회, 시합","두통"],
+  ["symptom","증상","① 대하다 ② 치료하다","① 조사하다 ② 진찰하다","뇌, 두뇌"],
+  ["throat","목구멍","(불에) 타다, 태우다","평가하다","비상사태, 응급"],
+  ["university","대학교","제출하다","아픈","목구멍"],
+  ["lesson","① 수업, 과 ② 교훈","배우다","① 조사하다 ② 진찰하다","폐, 허파"],
+  ["attend","~에 참석하다,","강의","① 조사하다 ② 진찰하다","① 수업, 과 ② 교훈"],
+  ["marker","① 매직펜 ② 표시","평가하다","(불에) 타다, 태우다","알레르기"],
+  ["library","도서관","① 대하다 ② 치료하다","(불에) 타다, 태우다","귀가 안 들리는"],
+  ["patient","(명) 환자 (형) 참을성 있는","건강한","대회, 시합","뇌, 두뇌"],
+  ["kindergarten","유치원","(명) 환자 (형) 참을성 있는","강의","① 확인하다 ② (책을) 빌리다"],
+  ["sick","아픈","폐, 허파","제출하다","① 확인하다 ② (책을) 빌리다"],
+  ["point out","지적하다","① 수업, 과 ② 교훈","두통","① 조사하다 ② 진찰하다"],
+  ["hand in","제출하다","증상","(불에) 타다, 태우다","시작하다"]
+]);
+VOCAB[34] = makeDay([
+  ["democracy","민주주의","~보다 위에","따르다, 복종하다","사건, 일"],
+  ["above","~보다 위에","아무것도 ~ 없다","규제하다, 조절하다","~보다 아래에"],
+  ["prison","감옥, 교도소","(형) 더 적은 (부) 덜","(동) 호소하다 (명) 매력","(형) 좋은, 괜찮은 (명) 벌금"],
+  ["obey","따르다, 복종하다","(형) 좋은, 괜찮은 (명) 벌금","(형) 충분한 (부) 충분히","(동) 호소하다 (명) 매력"],
+  ["until","~까지","정의, 공정함","따르다, 복종하다","규제하다, 조절하다"],
+  ["several","몇몇의","요즘에는","① 마지막의 ② 지난","~까지"],
+  ["nowadays","요즘에는","몇몇의","(형) 더 적은 (부) 덜","(형) 이른 (부) 일찍"],
+  ["date","① 날짜 ② 데이트","규제하다, 조절하다","아무것도 ~ 없다","(동) 호소하다 (명) 매력"],
+  ["fine","(형) 좋은, 괜찮은 (명) 벌금","우연히","~보다 위에","최근의"],
+  ["in advance","미리","(형) 충분한 (부) 충분히","중심, 가운데","최근의"],
+  ["count","(수를) 세다","아무것도 ~ 없다","(동) 호소하다 (명) 매력","법"],
+  ["enough","(형) 충분한 (부) 충분히","아무것도 ~ 없다","최근의","아직"],
+  ["regulate","규제하다, 조절하다","① 재판 ② (시험 삼아) 시도","(동) 호소하다 (명) 매력","~보다 위에"],
+  ["yet","아직","중심, 가운데","최근의","사건, 일"],
+  ["early","(형) 이른 (부) 일찍","(형) 더 적은 (부) 덜","(형) 좋은, 괜찮은 (명) 벌금","① 재판 ② (시험 삼아) 시도"],
+  ["conservative","보수적인","규제하다, 조절하다","① 단계 ② 걸음","(수를) 세다"],
+  ["recent","최근의","감옥, 교도소","법","정의, 공정함"],
+  ["nothing","아무것도 ~ 없다","몇몇의","보수적인","(동) 호소하다 (명) 매력"],
+  ["trial","① 재판 ② (시험 삼아) 시도","법","사건, 일","정의, 공정함"],
+  ["empty","비어 있는","정의, 공정함","민주주의","우연히"],
+  ["below","~보다 아래에","규제하다, 조절하다","아무것도 ~ 없다","(수를) 세다"],
+  ["by accident","우연히","법","~보다 위에","민주주의"],
+  ["incident","사건, 일","(동) 호소하다 (명) 매력","(형) 이른 (부) 일찍","(형) 좋은, 괜찮은 (명) 벌금"],
+  ["center","중심, 가운데","① 마지막의 ② 지난","민주주의","① 단계 ② 걸음"],
+  ["less","(형) 더 적은 (부) 덜","① 날짜 ② 데이트","① 재판 ② (시험 삼아) 시도","(형) 충분한 (부) 충분히"],
+  ["justice","정의, 공정함","~까지","(동) 호소하다 (명) 매력","우연히"],
+  ["last","① 마지막의 ② 지난","~보다 위에","사건, 일","① 단계 ② 걸음"],
+  ["law","법","중심, 가운데","① 재판 ② (시험 삼아) 시도","아직"],
+  ["appeal","(동) 호소하다 (명) 매력","(형) 더 적은 (부) 덜","~보다 아래에","~보다 위에"],
+  ["step","① 단계 ② 걸음","(형) 이른 (부) 일찍","보수적인","따르다, 복종하다"]
+]);
+VOCAB[35] = makeDay([
+  ["index","① 찾아보기, 색인 ② 지표","회의, 모임","속임수, 장난","축제"],
+  ["present","(명) 선물 (형) 현재의","조종사","과정","① 자유로운 ② 무료의"],
+  ["trick","속임수, 장난","그만두다","① 모형 ② 모델","회의, 모임"],
+  ["ideal","이상적인","즐기다","(명) 점수 (동) 득점하다","기쁨, 즐거움"],
+  ["enjoy","즐기다","(동) 통제하다 (명) 통제","① 포함하다 ② 관련시키다","여가"],
+  ["fountain","(물 뿜는) 분수","승리","모으다, 수집하다","회의, 모임"],
+  ["quit","그만두다","(동) 패배시키다 (명) 패배","속임수, 장난","① 포함하다 ② 관련시키다"],
+  ["model","① 모형 ② 모델","여가","(명) 점수 (동) 득점하다","과학자"],
+  ["control","(동) 통제하다 (명) 통제","조종사","이상적인","① 자유로운 ② 무료의"],
+  ["process","과정","성공하다 (succeed in)","노동","① 찾아보기, 색인 ② 지표"],
+  ["continue","계속하다","(명) 점수 (동) 득점하다","(동) 통제하다 (명) 통제","(형) 공정한 (명) 박람회"],
+  ["score","(명) 점수 (동) 득점하다","속임수, 장난","승리","과학자"],
+  ["defeat","(동) 패배시키다 (명) 패배","노동","(동) 운동하다 (명) 운동, 연습","① 포함하다 ② 관련시키다"],
+  ["pleasure","기쁨, 즐거움","① 찾아보기, 색인 ② 지표","(동) 통제하다 (명) 통제","(동) 패배시키다 (명) 패배"],
+  ["fair","(형) 공정한 (명) 박람회","그만두다","(명) 선물 (형) 현재의","(명) 점수 (동) 득점하다"],
+  ["succeed","성공하다 (succeed in)","조종사","(동) 패배시키다 (명) 패배","여가"],
+  ["festival","축제","① 찾아보기, 색인 ② 지표","① 모형 ② 모델","① 포함하다 ② 관련시키다"],
+  ["meeting","회의, 모임","축제","① 포함하다 ② 관련시키다","성공하다 (succeed in)"],
+  ["involve","① 포함하다 ② 관련시키다","모으다, 수집하다","① 모형 ② 모델","① 선물 ② 재능"],
+  ["exercise","(동) 운동하다 (명) 운동, 연습","(동) 통제하다 (명) 통제","이상적인","승리"],
+  ["pilot","조종사","이상적인","과정","① 포함하다 ② 관련시키다"],
+  ["scientist","과학자","조종사","(동) 패배시키다 (명) 패배","그만두다"],
+  ["victory","승리","조종사","(형) 공정한 (명) 박람회","(명) 점수 (동) 득점하다"],
+  ["free","① 자유로운 ② 무료의","① 모형 ② 모델","(동) 패배시키다 (명) 패배","① 선물 ② 재능"],
+  ["collect","모으다, 수집하다","① 포함하다 ② 관련시키다","(물 뿜는) 분수","축제"],
+  ["labor","노동","이상적인","(형) 공정한 (명) 박람회","계속하다"],
+  ["candy","사탕","회의, 모임","(형) 공정한 (명) 박람회","(물 뿜는) 분수"],
+  ["decorate","장식하다","과학자","① 자유로운 ② 무료의","모으다, 수집하다"],
+  ["leisure","여가","(명) 선물 (형) 현재의","축제","장식하다"],
+  ["gift","① 선물 ② 재능","그만두다","장식하다","이상적인"]
+]);
+VOCAB[36] = makeDay([
+  ["pollution","오염","(물에) 뜨다","완전히 바꾸다","살아남다"],
+  ["introduce","소개하다","연료","나누다, 함께 쓰다","재활용하다"],
+  ["battery","건전지, 배터리","(물에) 뜨다","낯선 사람","쓰레기"],
+  ["generation","세대","짝, 동반자","용서하다","(동) 믿다 (명) 신뢰"],
+  ["danger","위험","(액체·기체가) 새다","또 하나의, 다른","나누다, 함께 쓰다"],
+  ["leak","(액체·기체가) 새다","(동) 약속하다 (명) 약속","~하게 하다, 허락하다","소개하다"],
+  ["associate","연관 짓다","짝, 동반자","결혼","운명"],
+  ["let","~하게 하다, 허락하다","오염","연료","바위, 암석"],
+  ["recycle","재활용하다","쓰레기","(물에) 뜨다","위험"],
+  ["fate","운명","위험","오염","낯선 사람"],
+  ["survive","살아남다","(불을) 끄다","재활용하다","남용하다"],
+  ["another","또 하나의, 다른","(동) 믿다 (명) 신뢰","오염","바위, 암석"],
+  ["marriage","결혼","건전지, 배터리","나누다, 함께 쓰다","소개하다"],
+  ["breed","(동) 새끼를 낳다 (명) 품종","바위, 암석","쓰레기","나누다, 함께 쓰다"],
+  ["partner","짝, 동반자","살아남다","만들어 내다, 발생시키다","세대"],
+  ["float","(물에) 뜨다","남용하다","~하게 하다, 허락하다","오염"],
+  ["fuel","연료","남용하다","건전지, 배터리","(액체·기체가) 새다"],
+  ["someone","누군가, 어떤 사람","건전지, 배터리","~하게 하다, 허락하다","(동) 약속하다 (명) 약속"],
+  ["trust","(동) 믿다 (명) 신뢰","완전히 바꾸다","운명","용서하다"],
+  ["reduce","줄이다","(액체·기체가) 새다","(동) 새끼를 낳다 (명) 품종","(동) 약속하다 (명) 약속"],
+  ["share","나누다, 함께 쓰다","낯선 사람","(동) 약속하다 (명) 약속","살아남다"],
+  ["stranger","낯선 사람","재활용하다","짝, 동반자","만들어 내다, 발생시키다"],
+  ["transform","완전히 바꾸다","오염","누군가, 어떤 사람","재활용하다"],
+  ["promise","(동) 약속하다 (명) 약속","누군가, 어떤 사람","~하게 하다, 허락하다","운명"],
+  ["forgive","용서하다","쓰레기","(동) 새끼를 낳다 (명) 품종","만들어 내다, 발생시키다"],
+  ["overuse","남용하다","~하게 하다, 허락하다","낯선 사람","(동) 믿다 (명) 신뢰"],
+  ["trash","쓰레기","운명","또 하나의, 다른","(동) 약속하다 (명) 약속"],
+  ["put out","(불을) 끄다","건전지, 배터리","결혼","소개하다"],
+  ["generate","만들어 내다, 발생시키다","(물에) 뜨다","(액체·기체가) 새다","재활용하다"],
+  ["rock","바위, 암석","~하게 하다, 허락하다","소개하다","짝, 동반자"]
+]);
+VOCAB[37] = makeDay([
+  ["budget","예산","영향을 미치다","장점, 이점","중요한"],
+  ["goat","염소","개인의, 사적인","농장","중요한"],
+  ["fly","(동) 날다 (명) 파리(곤충)","예산","(형) 안전한 (동) 확보하다","가치"],
+  ["public","대중의, 공공의","가치","(명) 영향 (동) 영향을 주다","(명) 식물 (동) 심다"],
+  ["cause","(명) 원인 (동) 일으키다","돼지","기회","(형) 안전한 (동) 확보하다"],
+  ["species","(생물의) 종","역사","(동) 삼키다 (명) 제비(새)","운, 행운"],
+  ["situation","상황","(명) 원인 (동) 일으키다","먹이를 주다","운, 행운"],
+  ["important","중요한","(명) 원인 (동) 일으키다","① 자라다 ② 기르다","결과"],
+  ["fortune","① 행운 ② 큰돈, 재산","개인의, 사적인","① 자라다 ② 기르다","돼지"],
+  ["economic","경제의","(명) 잠재력 (형) 잠재적인","염소","① 행운 ② 큰돈, 재산"],
+  ["value","가치","예산","(생물의) 종","(동) 날다 (명) 파리(곤충)"],
+  ["personal","개인적인","영향을 미치다","결과","주인"],
+  ["farm","농장","(명) 원인 (동) 일으키다","중요한","예산"],
+  ["potential","(명) 잠재력 (형) 잠재적인","결과","먹이를 주다","(명) 영향 (동) 영향을 주다"],
+  ["feed","먹이를 주다","기회","경제의","예산"],
+  ["outcome","결과","(명) 영향 (동) 영향을 주다","경제의","돼지"],
+  ["secure","(형) 안전한 (동) 확보하다","역사","장점, 이점","(명) 원인 (동) 일으키다"],
+  ["plant","(명) 식물 (동) 심다","(명) 원인 (동) 일으키다","장점, 이점","영향을 미치다"],
+  ["swallow","(동) 삼키다 (명) 제비(새)","예산","가치","요인, 요소"],
+  ["advantage","장점, 이점","요인, 요소","주인","가치"],
+  ["private","개인의, 사적인","(동) 삼키다 (명) 제비(새)","운, 행운","(명) 영향 (동) 영향을 주다"],
+  ["luck","운, 행운","주인","역사","먹이를 주다"],
+  ["pig","돼지","(명) 잠재력 (형) 잠재적인","역사","염소"],
+  ["influence","(명) 영향 (동) 영향을 주다","경제의","대중의, 공공의","농장"],
+  ["history","역사","먹이를 주다","(생물의) 종","① 행운 ② 큰돈, 재산"],
+  ["opportunity","기회","돼지","예산","결과"],
+  ["factor","요인, 요소","기회","예산","주인"],
+  ["grow","① 자라다 ② 기르다","(형) 안전한 (동) 확보하다","(동) 날다 (명) 파리(곤충)","(명) 원인 (동) 일으키다"],
+  ["owner","주인","(동) 삼키다 (명) 제비(새)","(생물의) 종","중요한"],
+  ["affect","영향을 미치다","(명) 잠재력 (형) 잠재적인","역사","(명) 영향 (동) 영향을 주다"]
+]);
+VOCAB[38] = makeDay([
+  ["struggle","애쓰다, 분투하다","크기","기분, 분위기","즐거워하는"],
+  ["size","크기","극심한 공포","근본적인","~하고 싶다"],
+  ["design","(명) 디자인 (동) 설계하다","(동) 놀라게 하다 (명) 놀라움","즐거운, 쾌적한","보통의, 정상적인"],
+  ["amused","즐거워하는","구체적인, 특정한","기분, 분위기","두꺼운"],
+  ["excited","신이 난, 흥분한","기분, 분위기","(형) 구체적인 (명) 콘크리트","몹시 화난"],
+  ["image","모습, 이미지","두꺼운","보통의, 정상적인","꽤"],
+  ["panic","극심한 공포","(명) 디자인 (동) 설계하다","(동) 용서하다, 봐주다","짜증 나게 하다"],
+  ["mad","몹시 화난","모습, 이미지","신이 난, 흥분한","근본적인"],
+  ["bother","귀찮게 하다","극심한 공포","기분, 분위기","고마워하는"],
+  ["relieve","(고통을) 덜어 주다","꽤","사랑스러운, 아주 좋은","구체적인, 특정한"],
+  ["concrete","(형) 구체적인 (명) 콘크리트","(명) 디자인 (동) 설계하다","꽤","신이 난, 흥분한"],
+  ["lovely","사랑스러운, 아주 좋은","근본적인","극심한 공포","감정"],
+  ["would like to","~하고 싶다","모습, 이미지","극심한 공포","(동) 용서하다, 봐주다"],
+  ["pleasant","즐거운, 쾌적한","근본적인","고마워하는","(동) 완성하다 (형) 완전한"],
+  ["surprise","(동) 놀라게 하다 (명) 놀라움","꽤","크기","신이 난, 흥분한"],
+  ["emotion","감정","즐거워하는","기분, 분위기","모습, 이미지"],
+  ["tough","힘든, 튼튼한","기분, 분위기","꽤","크기"],
+  ["thick","두꺼운","꽤","극심한 공포","(동) 완성하다 (형) 완전한"],
+  ["quite","꽤","즐거운, 쾌적한","전체의","극심한 공포"],
+  ["fundamental","근본적인","사랑스러운, 아주 좋은","보통의, 정상적인","힘든, 튼튼한"],
+  ["specific","구체적인, 특정한","근본적인","(고통을) 덜어 주다","(명) 디자인 (동) 설계하다"],
+  ["normal","보통의, 정상적인","즐거운, 쾌적한","기분, 분위기","짜증 나게 하다"],
+  ["excuse","(동) 용서하다, 봐주다","(동) 완성하다 (형) 완전한","꽤","(고통을) 덜어 주다"],
+  ["entire","전체의","(동) 용서하다, 봐주다","꽤","짜증 나게 하다"],
+  ["change","(동) 바꾸다, 변하다 (명) 변화, 거스름돈","(동) 놀라게 하다 (명) 놀라움","사랑스러운, 아주 좋은","(고통을) 덜어 주다"],
+  ["annoy","짜증 나게 하다","전체의","(동) 용서하다, 봐주다","두꺼운"],
+  ["grateful","고마워하는","극심한 공포","신이 난, 흥분한","꽤"],
+  ["mood","기분, 분위기","(동) 바꾸다, 변하다 (명) 변화, 거스름돈","(동) 용서하다, 봐주다","(고통을) 덜어 주다"],
+  ["complete","(동) 완성하다 (형) 완전한","구체적인, 특정한","애쓰다, 분투하다","두꺼운"],
+  ["rather","꽤, 오히려","짜증 나게 하다","전체의","(동) 완성하다 (형) 완전한"]
+]);
+VOCAB[39] = makeDay([
+  ["instruction","설명, 지시","또한, ~도","확실히 하다, 꼭 ~하다","수학"],
+  ["difficult","어려운","끝내다","믿다","진실"],
+  ["make sure","확실히 하다, 꼭 ~하다","(동) 대답하다 (명) 대답","주제, 화제","또래, 동료"],
+  ["pupil","① 학생 ② 눈동자","(명) 교장 (형) 주요한","믿다","어려운"],
+  ["teach","가르치다","~인 것 같다","설명, 지시","확실히 하다, 꼭 ~하다"],
+  ["demonstrate","① 증명하다 ② 시범을 보이다","확실히 하다, 꼭 ~하다","~인 것 같다","또한, ~도"],
+  ["principal","(명) 교장 (형) 주요한","이유","주제, 화제","확실히 하다, 꼭 ~하다"],
+  ["topic","주제, 화제","차이","꾸짖다","가르치다"],
+  ["math","수학","가르치다","(명) 교장 (형) 주요한","설명, 지시"],
+  ["interpret","① 해석하다 ② 통역하다","(문제를) 풀다, 해결하다","~인지 아닌지","수학"],
+  ["whether","~인지 아닌지","(동) 대답하다 (명) 대답","믿다","주제, 화제"],
+  ["reason","이유","비록 ~이지만","① ~ 외에도 ② 게다가","어려운"],
+  ["solve","(문제를) 풀다, 해결하다","주제, 화제","(명) 메모, 쪽지 (동) 적어 두다","수학"],
+  ["scold","꾸짖다","주제, 화제","가르치다","① ~ 외에도 ② 게다가"],
+  ["keep","① 유지하다 ② 계속하다","① 학생 ② 눈동자","진실","이유"],
+  ["difference","차이","비록 ~이지만","철자를 말하다[쓰다]","가르치다"],
+  ["although","비록 ~이지만","또래, 동료","주제, 화제","철자를 말하다[쓰다]"],
+  ["note","(명) 메모, 쪽지 (동) 적어 두다","꾸짖다","수학","끝내다"],
+  ["reply","(동) 대답하다 (명) 대답","(문제를) 풀다, 해결하다","또래, 동료","언급하다"],
+  ["grant","(동) 주다, 허락하다 (명) 보조금","철자를 말하다[쓰다]","가르치다","설명, 지시"],
+  ["peer","또래, 동료","설명, 지시","(동) 대답하다 (명) 대답","(명) 교장 (형) 주요한"],
+  ["finish","끝내다","이유","가르치다","어려운"],
+  ["seem","~인 것 같다","주제, 화제","또래, 동료","① 학생 ② 눈동자"],
+  ["doubt","(동) 의심하다 (명) 의심","철자를 말하다[쓰다]","주제, 화제","(동) 주다, 허락하다 (명) 보조금"],
+  ["also","또한, ~도","① ~ 외에도 ② 게다가","① 해석하다 ② 통역하다","진실"],
+  ["spell","철자를 말하다[쓰다]","~인 것 같다","언급하다","이유"],
+  ["mention","언급하다","수학","(문제를) 풀다, 해결하다","① ~ 외에도 ② 게다가"],
+  ["believe","믿다","① 유지하다 ② 계속하다","① 학생 ② 눈동자","철자를 말하다[쓰다]"],
+  ["truth","진실","가르치다","① 증명하다 ② 시범을 보이다","끝내다"],
+  ["besides","① ~ 외에도 ② 게다가","끝내다","차이","① 해석하다 ② 통역하다"]
+]);
+VOCAB[40] = makeDay([
+  ["at the same time","동시에","~에 늦다","① 집어 들다","둘러보다"],
+  ["catch a cold","감기에 걸리다","~하도록, ~하기 위해","~의 사진을 찍다","① 집어 들다"],
+  ["take advantage of","~을 이용하다","반면에","(전쟁 등이) 일어나다","① 거절하다 ② (소리를) 줄이다"],
+  ["from time to time","때때로, 가끔","~ 앞에","감기에 걸리다","~을 꼭 잡다"],
+  ["take a picture of","~의 사진을 찍다","~을 꼭 잡다","반면에","~에 집중하다"],
+  ["get away with","벌받지 않고 넘어가다","~할 준비가 되다","~에 늦다","① 집어 들다"],
+  ["on sale","① 할인 중인 ② 판매되는","감기에 걸리다","곧바로, 즉시","~에 집중하다"],
+  ["be afraid of","~을 무서워하다","~할 준비가 되다","~ 앞에","위아래로"],
+  ["on the other hand","반면에","~에 집중하다","~을 무서워하다","(전쟁 등이) 일어나다"],
+  ["focus on","~에 집중하다","~ 앞에","~하도록, ~하기 위해","~을 이용하다"],
+  ["by chance","우연히","~에 집중하다","~을 이용하다","동시에"],
+  ["look around","둘러보다","~을 일으키다","① 거절하다 ② (소리를) 줄이다","(전쟁 등이) 일어나다"],
+  ["in other words","다시 말해서","~을 무서워하다","~을 꼭 잡다","~을 이용하다"],
+  ["be late for","~에 늦다","우연히","~을 나타내다, 상징하다","~ 앞에"],
+  ["right away","곧바로, 즉시","반면에","~하도록, ~하기 위해","~을 나타내다, 상징하다"],
+  ["look up to","~을 존경하다","우연히","다시 말해서","때때로, 가끔"],
+  ["be ready to","~할 준비가 되다","기꺼이 ~하다","~을 무서워하다","우연히"],
+  ["up and down","위아래로","~의 사진을 찍다","우연히","재미있게 놀다"],
+  ["be willing to","기꺼이 ~하다","~을 일으키다","~하도록, ~하기 위해","벌받지 않고 넘어가다"],
+  ["turn down","① 거절하다 ② (소리를) 줄이다","~하도록, ~하기 위해","위아래로","감기에 걸리다"],
+  ["hold on to","~을 꼭 잡다","~에 늦다","① 집어 들다","~에 집중하다"],
+  ["have fun","재미있게 놀다","반면에","~을 꼭 잡다","둘러보다"],
+  ["stand for","~을 나타내다, 상징하다","곧바로, 즉시","~에 늦다","~을 존경하다"],
+  ["so that","~하도록, ~하기 위해","~에 집중하다","우연히","~ 앞에"],
+  ["try on","입어 보다, 신어 보다","~에 늦다","~ 앞에","~을 이용하다"],
+  ["break out","(전쟁 등이) 일어나다","① 거절하다 ② (소리를) 줄이다","~의 사진을 찍다","~을 일으키다"],
+  ["be known for","~으로 유명하다","~하도록, ~하기 위해","동시에","~을 무서워하다"],
+  ["bring about","~을 일으키다","위아래로","~의 사진을 찍다","~을 이용하다"],
+  ["pick up","① 집어 들다","~을 일으키다","~으로 유명하다","① 할인 중인 ② 판매되는"],
+  ["in front of","~ 앞에","~하도록, ~하기 위해","① 집어 들다","~에 늦다"]
+]);
+VOCAB[41] = makeDay([
+  ["island","섬","부정적인","온화한, 부드러운","고집 센"],
+  ["impatient","참을성 없는","(명) 계절 (동) 양념하다","친절한, 상냥한","파괴적인"],
+  ["brave","용감한","(명) 계절 (동) 양념하다","예의 바른, 공손한","파괴적인"],
+  ["rude","무례한, 버릇없는","천둥","인상, 느낌","(동) 흐르다 (명) 흐름"],
+  ["negative","부정적인","참을성 없는","온화한, 부드러운","어리석은"],
+  ["gentle","온화한, 부드러운","천둥","방해하다","겸손한"],
+  ["temperature","온도","용감한","생물, 생명체","똑똑한"],
+  ["land","(명) 땅, 육지 (동) 착륙하다","겸손한","(명) 계절 (동) 양념하다","용감한"],
+  ["flow","(동) 흐르다 (명) 흐름","구름","똑똑한","섬"],
+  ["ignorant","무지한, 모르는","힘, 강점","천둥","참을성 없는"],
+  ["polite","예의 바른, 공손한","(명) 계절 (동) 양념하다","잎 (여럿일 땐 leaves)","파괴적인"],
+  ["creature","생물, 생명체","섬","번개","(동) 흐르다 (명) 흐름"],
+  ["smart","똑똑한","어리석은","무지한, 모르는","(명) 계절 (동) 양념하다"],
+  ["thunder","천둥","참을성 없는","재난, 재해","어리석은"],
+  ["strength","힘, 강점","참을성 없는","예의 바른, 공손한","방해하다"],
+  ["season","(명) 계절 (동) 양념하다","(명) 땅, 육지 (동) 착륙하다","사막","겸손한"],
+  ["humble","겸손한","(명) 땅, 육지 (동) 착륙하다","온도","부정적인"],
+  ["leaf","잎 (여럿일 땐 leaves)","친절한, 상냥한","무지한, 모르는","예의 바른, 공손한"],
+  ["evil","악한, 사악한","어리석은","생물, 생명체","(명) 땅, 육지 (동) 착륙하다"],
+  ["destructive","파괴적인","(명) 계절 (동) 양념하다","온화한, 부드러운","참을성 없는"],
+  ["impression","인상, 느낌","사막","참을성 없는","무지한, 모르는"],
+  ["friendly","친절한, 상냥한","고집 센","방해하다","참을성 없는"],
+  ["desert","사막","용감한","인상, 느낌","부정적인"],
+  ["stubborn","고집 센","부정적인","(명) 땅, 육지 (동) 착륙하다","용감한"],
+  ["grass","풀, 잔디","힘, 강점","무지한, 모르는","똑똑한"],
+  ["lightning","번개","친절한, 상냥한","재난, 재해","(명) 계절 (동) 양념하다"],
+  ["disturb","방해하다","어리석은","온도","온화한, 부드러운"],
+  ["cloud","구름","예의 바른, 공손한","인상, 느낌","섬"],
+  ["silly","어리석은","구름","힘, 강점","온도"],
+  ["disaster","재난, 재해","(명) 땅, 육지 (동) 착륙하다","참을성 없는","잎 (여럿일 땐 leaves)"]
+]);
+VOCAB[42] = makeDay([
+  ["extinct","멸종된","(명) 정장 (동) 어울리다","① 얇은","물리학"],
+  ["thin","① 얇은","아주 마른","스웨터","(동) 재다, 측정하다 (명) 조치"],
+  ["data","자료, 데이터","무릎","격식을 차린, 공식적인","(명) 정장 (동) 어울리다"],
+  ["appearance","① 겉모습, 외모 ② 등장","자료, 데이터","(명) 드레스, 원피스 (동) 옷을 입다","생물학"],
+  ["sweater","스웨터","전기의","① 겉모습, 외모 ② 등장","(명) 드레스, 원피스 (동) 옷을 입다"],
+  ["uniform","(명) 제복, 유니폼 (형) 똑같은","① 겉모습, 외모 ② 등장","로켓","① 얇은"],
+  ["biology","생물학","격식을 차린, 공식적인","멸종된","① 겉모습, 외모 ② 등장"],
+  ["rocket","로켓","A를 B로 바꾸다","① 얇은","부츠, 장화"],
+  ["include","포함하다","망원경","(명) 제복, 유니폼 (형) 똑같은","자료, 데이터"],
+  ["experiment","실험","(동) 재다, 측정하다 (명) 조치","오류, 실수","눈에 보이는"],
+  ["physics","물리학","(명) 드레스, 원피스 (동) 옷을 입다","손가락","① 얇은"],
+  ["boots","부츠, 장화","물리학","망원경","실험"],
+  ["error","오류, 실수","(동) 재다, 측정하다 (명) 조치","① 얇은","전기의"],
+  ["accurate","정확한","실험","부츠, 장화","격식을 차린, 공식적인"],
+  ["finger","손가락","눈에 보이는","스웨터","A를 B로 바꾸다"],
+  ["suit","(명) 정장 (동) 어울리다","정확한","청바지","오류, 실수"],
+  ["analyze","분석하다","청바지","과체중의","로켓"],
+  ["dress","(명) 드레스, 원피스 (동) 옷을 입다","실험","(명) 편안함 (동) 위로하다","자료, 데이터"],
+  ["comfort","(명) 편안함 (동) 위로하다","① 겉모습, 외모 ② 등장","망원경","아주 마른"],
+  ["formal","격식을 차린, 공식적인","(명) 드레스, 원피스 (동) 옷을 입다","무릎","손가락"],
+  ["turn A into B","A를 B로 바꾸다","로켓","전기의","눈에 보이는"],
+  ["knee","무릎","주머니","생물학","실험"],
+  ["visible","눈에 보이는","실험","아주 마른","정확한"],
+  ["electric","전기의","스웨터","부츠, 장화","(동) 재다, 측정하다 (명) 조치"],
+  ["pocket","주머니","손가락","정확한","오류, 실수"],
+  ["telescope","망원경","(명) 드레스, 원피스 (동) 옷을 입다","오류, 실수","(명) 편안함 (동) 위로하다"],
+  ["overweight","과체중의","눈에 보이는","포함하다","분석하다"],
+  ["jeans","청바지","(동) 재다, 측정하다 (명) 조치","물리학","망원경"],
+  ["measure","(동) 재다, 측정하다 (명) 조치","생물학","① 얇은","A를 B로 바꾸다"],
+  ["skinny","아주 마른","(명) 드레스, 원피스 (동) 옷을 입다","무릎","(명) 정장 (동) 어울리다"]
+]);
+VOCAB[43] = makeDay([
+  ["freeze","얼다, 얼리다","식사","혼란스럽게 하다","(기름에) 튀기다, 볶다"],
+  ["confuse","혼란스럽게 하다","① 말다툼하다 ② 주장하다","① 후추 ② 고추","피해자, 희생자"],
+  ["knife","칼","피하다","설득하다","체포하다"],
+  ["recipe","요리법","추천하다","(기름에) 튀기다, 볶다","캠페인, 사회 운동"],
+  ["recommend","추천하다","얼다, 얼리다","선출하다","① 드문 ② 살짝 익힌"],
+  ["in trouble","곤경에 처한","가난, 빈곤","(유리) 병","설득하다"],
+  ["argue","① 말다툼하다 ② 주장하다","설득하다","(~일 거라고) 의심하다","캠페인, 사회 운동"],
+  ["bottle","(유리) 병","간식","선출하다","(식당) 종업원"],
+  ["fry","(기름에) 튀기다, 볶다","캠페인, 사회 운동","얼다, 얼리다","쏟다, 엎지르다"],
+  ["poverty","가난, 빈곤","쏟다, 엎지르다","설득하다","피하다"],
+  ["spill","쏟다, 엎지르다","칼","가난, 빈곤","간식"],
+  ["convince","확신시키다, 설득하다","선출하다","① 후추 ② 고추","(기름에) 튀기다, 볶다"],
+  ["police station","경찰서","곤경에 처한","얼다, 얼리다","(명) 문장 (동) (형을) 선고하다"],
+  ["campaign","캠페인, 사회 운동","곤경에 처한","확신시키다, 설득하다","얼다, 얼리다"],
+  ["sentence","(명) 문장 (동) (형을) 선고하다","경찰서","가난, 빈곤","칼"],
+  ["thirsty","목마른","곤경에 처한","(~일 거라고) 의심하다","경찰서"],
+  ["persuade","설득하다","쏟다, 엎지르다","녹다, 녹이다","혼란스럽게 하다"],
+  ["snack","간식","① 후추 ② 고추","요리법","① 드문 ② 살짝 익힌"],
+  ["pepper","① 후추 ② 고추","혼란스럽게 하다","(유리) 병","간식"],
+  ["victim","피해자, 희생자","① 말다툼하다 ② 주장하다","① 가져가다 ② (시간이) 걸리다","처벌하다"],
+  ["punish","처벌하다","(기름에) 튀기다, 볶다","① 드문 ② 살짝 익힌","가난, 빈곤"],
+  ["meal","식사","캠페인, 사회 운동","① 후추 ② 고추","① 말다툼하다 ② 주장하다"],
+  ["avoid","피하다","캠페인, 사회 운동","추천하다","(식당) 종업원"],
+  ["suspect","(~일 거라고) 의심하다","① 드문 ② 살짝 익힌","설득하다","식사"],
+  ["melt","녹다, 녹이다","(명) 문장 (동) (형을) 선고하다","선출하다","목마른"],
+  ["rare","① 드문 ② 살짝 익힌","가난, 빈곤","(명) 문장 (동) (형을) 선고하다","추천하다"],
+  ["elect","선출하다","체포하다","① 드문 ② 살짝 익힌","혼란스럽게 하다"],
+  ["take","① 가져가다 ② (시간이) 걸리다","확신시키다, 설득하다","추천하다","① 드문 ② 살짝 익힌"],
+  ["waiter","(식당) 종업원","① 가져가다 ② (시간이) 걸리다","① 드문 ② 살짝 익힌","(~일 거라고) 의심하다"],
+  ["arrest","체포하다","확신시키다, 설득하다","간식","캠페인, 사회 운동"]
+]);
+VOCAB[44] = makeDay([
+  ["memory","기억, 추억","~에도 불구하고","명심하다","배낭"],
+  ["concept","개념","알고 있는 (be aware of)","① 제안하다 ② 암시하다","불행히도"],
+  ["idea","생각, 아이디어","배낭","① 제안하다 ② 청혼하다","~에도 불구하고"],
+  ["tourist","관광객","정의하다","표현하다","모험"],
+  ["vary","다양하다, 달라지다","① 제안하다 ② 청혼하다","예를 들어","명심하다"],
+  ["guide","(동) 안내하다 (명) 안내인","배낭","보험","겪다, 경험하다"],
+  ["aware","알고 있는 (be aware of)","불행히도","보험","① ~에 도착하다 ② (손이) 닿다"],
+  ["without","~ 없이","① ~에 도착하다 ② (손이) 닿다","정의하다","생각, 아이디어"],
+  ["go through","겪다, 경험하다","아마","다양하다, 달라지다","~을 넘어서"],
+  ["despite","~에도 불구하고","아마","경치, 풍경","~을 넘어서"],
+  ["adventure","모험","알고 있는 (be aware of)","생각, 아이디어","관광객"],
+  ["keep in mind","명심하다","(동) 안내하다 (명) 안내인","생각, 아이디어","보험"],
+  ["trouble","문제, 곤란","겪다, 경험하다","~ 없이","경치, 풍경"],
+  ["reach","① ~에 도착하다 ② (손이) 닿다","예를 들어","경치, 풍경","(동) 미루다, 늦추다 (명) 지연"],
+  ["unfortunately","불행히도","(동) 미루다, 늦추다 (명) 지연","① 제안하다 ② 청혼하다","① ~에 도착하다 ② (손이) 닿다"],
+  ["suggest","① 제안하다 ② 암시하다","~ 없이","명심하다","① 전화하다 ② 부르다"],
+  ["beyond","~을 넘어서","개념","겪다, 경험하다","질문, 문제"],
+  ["call","① 전화하다 ② 부르다","정의하다","① 제안하다 ② 암시하다","모험"],
+  ["beside","~ 옆에","(동) 미루다, 늦추다 (명) 지연","알고 있는 (be aware of)","① 제안하다 ② 암시하다"],
+  ["delay","(동) 미루다, 늦추다 (명) 지연","경치, 풍경","질문, 문제","① 제안하다 ② 청혼하다"],
+  ["wonder","(동) 궁금해하다 (명) 놀라움","명심하다","(동) 미루다, 늦추다 (명) 지연","모험"],
+  ["define","정의하다","관광객","기억, 추억","겪다, 경험하다"],
+  ["question","질문, 문제","① 제안하다 ② 청혼하다","알고 있는 (be aware of)","예를 들어"],
+  ["for instance","예를 들어","보험","① ~에 도착하다 ② (손이) 닿다","① 제안하다 ② 암시하다"],
+  ["insurance","보험","아마","~ 옆에","알고 있는 (be aware of)"],
+  ["express","표현하다","질문, 문제","① 제안하다 ② 암시하다","불행히도"],
+  ["propose","① 제안하다 ② 청혼하다","다양하다, 달라지다","~ 옆에","배낭"],
+  ["maybe","아마","알고 있는 (be aware of)","~에도 불구하고","다양하다, 달라지다"],
+  ["backpack","배낭","① 제안하다 ② 청혼하다","~ 옆에","표현하다"],
+  ["scenery","경치, 풍경","명심하다","~ 옆에","① 제안하다 ② 암시하다"]
+]);
+VOCAB[45] = makeDay([
+  ["moderate","적당한, 보통의","(형) 중간의 (명) 가운데","낮은","극도의, 극단적인"],
+  ["messy","지저분한","가능한","(형) 중간의 (명) 가운데","다른, 차이가 나는"],
+  ["simple","간단한","그림, 사진","① 고마워하다 ② 가치를 알아보다","토론하다"],
+  ["release","① 풀어 주다 ② 발표하다","균형","(명) 접근 (동) 이용하다","(동) 누르다 (명) 언론"],
+  ["edit","편집하다","문맥, 상황","적당한, 보통의","필요한"],
+  ["outstanding","뛰어난","중간의","필요한","극도의, 극단적인"],
+  ["access","(명) 접근 (동) 이용하다","완벽한","~을 담고 있다, 포함하다","(명) 덩어리 (형) 대중의, 대량의"],
+  ["low","낮은","(명) 덩어리 (형) 대중의, 대량의","균형","가능한"],
+  ["sudden","갑작스러운","토론하다","유명한","~을 담고 있다, 포함하다"],
+  ["contain","~을 담고 있다, 포함하다","다른, 차이가 나는","균형","그림, 사진"],
+  ["context","문맥, 상황","(명) 접근 (동) 이용하다","간단한","균형"],
+  ["picture","그림, 사진","필요한","(동) 누르다 (명) 언론","(명) 접근 (동) 이용하다"],
+  ["press","(동) 누르다 (명) 언론","좁은","뛰어난","문맥, 상황"],
+  ["extreme","극도의, 극단적인","필요한","다른, 차이가 나는","(형) 중간의 (명) 가운데"],
+  ["different","다른, 차이가 나는","좁은","쪽, 옆면","중간의"],
+  ["narrow","좁은","그림, 사진","간단한","(명) 접근 (동) 이용하다"],
+  ["expression","① 표현 ② 표정","낮은","문맥, 상황","유명한"],
+  ["perfect","완벽한","(명) 접근 (동) 이용하다","좁은","문맥, 상황"],
+  ["interest","① 관심, 흥미 ② 이자","~을 담고 있다, 포함하다","(명) 덩어리 (형) 대중의, 대량의","① 풀어 주다 ② 발표하다"],
+  ["medium","중간의","주된, 가장 중요한","쪽, 옆면","~을 담고 있다, 포함하다"],
+  ["appreciate","① 고마워하다 ② 가치를 알아보다","낮은","가능한","(형) 중간의 (명) 가운데"],
+  ["middle","(형) 중간의 (명) 가운데","갑작스러운","낮은","① 풀어 주다 ② 발표하다"],
+  ["possible","가능한","균형","지저분한","토론하다"],
+  ["necessary","필요한","갑작스러운","편집하다","① 고마워하다 ② 가치를 알아보다"],
+  ["famous","유명한","토론하다","완벽한","적당한, 보통의"],
+  ["main","주된, 가장 중요한","① 관심, 흥미 ② 이자","쪽, 옆면","① 고마워하다 ② 가치를 알아보다"],
+  ["balance","균형","중간의","필요한","(명) 덩어리 (형) 대중의, 대량의"],
+  ["side","쪽, 옆면","지저분한","간단한","좁은"],
+  ["debate","토론하다","가능한","편집하다","쪽, 옆면"],
+  ["mass","(명) 덩어리 (형) 대중의, 대량의","간단한","다른, 차이가 나는","완벽한"]
+]);
+VOCAB[46] = makeDay([
+  ["pure","순수한","(단어를 찾는) 사전","생산하다","노력"],
+  ["effort","노력","선택","환경","① 가르치다 ② 지시하다"],
+  ["earth","① 지구 ② 땅, 흙","재사용하다","① 가르치다 ② 지시하다","순수한"],
+  ["contaminate","오염시키다","멸종 위기에 처한","순수한","보호하다"],
+  ["global warming","지구 온난화","멸종 위기에 처한","보호하다","유리, 유리잔"],
+  ["effect","영향, 효과","순수한","① 지구 ② 땅, 흙","속이다, 부정행위를 하다"],
+  ["document","문서, 서류","① 가르치다 ② 지시하다","결석한","환경"],
+  ["glass","유리, 유리잔","속이다, 부정행위를 하다","오염시키다","학업의, 학문의"],
+  ["conversation","대화","놀이터, 운동장","멸종 위기에 처한","지키다, 보존하다"],
+  ["endangered","멸종 위기에 처한","문서, 서류","순수한","영향, 효과"],
+  ["preserve","지키다, 보존하다","(명) 도전 (동) 도전하다","속이다, 부정행위를 하다","~하는 데 어려움을 겪다"],
+  ["energy","에너지, 힘","오염시키다","생산하다","학업의, 학문의"],
+  ["exam","시험","대화","선택","에너지, 힘"],
+  ["instruct","① 가르치다 ② 지시하다","인정하다","교육하다","순수한"],
+  ["protect","보호하다","재사용하다","영향, 효과","선택"],
+  ["produce","생산하다","유리, 유리잔","① 지구 ② 땅, 흙","~하는 데 어려움을 겪다"],
+  ["educate","교육하다","~하는 데 어려움을 겪다","선택","놀이터, 운동장"],
+  ["playground","놀이터, 운동장","순수한","결석한","선택"],
+  ["cheat","속이다, 부정행위를 하다","① 지구 ② 땅, 흙","재사용하다","노력"],
+  ["challenge","(명) 도전 (동) 도전하다","영향, 효과","속이다, 부정행위를 하다","재사용하다"],
+  ["damage","(명) 손상, 피해 (동) 손상시키다","~하는 데 어려움을 겪다","보존하다, 아껴 쓰다","생산하다"],
+  ["admit","인정하다","지구 온난화","순수한","대화"],
+  ["dictionary","(단어를 찾는) 사전","① 지구 ② 땅, 흙","노력","대화"],
+  ["have trouble ~ing","~하는 데 어려움을 겪다","오염시키다","문서, 서류","재사용하다"],
+  ["environment","환경","(명) 손상, 피해 (동) 손상시키다","오염시키다","결석한"],
+  ["absent","결석한","재사용하다","문서, 서류","노력"],
+  ["academic","학업의, 학문의","오염시키다","유리, 유리잔","인정하다"],
+  ["choice","선택","재사용하다","노력","보호하다"],
+  ["reuse","재사용하다","환경","유리, 유리잔","순수한"],
+  ["conserve","보존하다, 아껴 쓰다","대화","지구 온난화","① 가르치다 ② 지시하다"]
+]);
+VOCAB[47] = makeDay([
+  ["knock","(문을) 두드리다","의자","재산, 소유물","① 비율 ② 속도"],
+  ["convenient","편리한","(명) 무역 (동) 거래하다","(명) 스위치 (동) 바꾸다","(문을) 두드리다"],
+  ["soap","비누","(명) 무역 (동) 거래하다","① 다리미 ②철","(문을) 두드리다"],
+  ["ceiling","천장","벽, 담","재산, 소유물","낮잠"],
+  ["rate","① 비율 ② 속도","산업","벽, 담","(문을) 두드리다"],
+  ["lift","들어 올리다","쓰레기","(문을) 두드리다","상황, 환경"],
+  ["rely","의지하다, 믿다 (rely on)","들어 올리다","추정하다","① 비율 ② 속도"],
+  ["wall","벽, 담","평소의, 보통의","편안한","의지하다, 믿다 (rely on)"],
+  ["yard","마당, 뜰","추정하다","상황, 환경","(명) 스위치 (동) 바꾸다"],
+  ["property","재산, 소유물","세탁물, 빨래","(명) 스위치 (동) 바꾸다","(문을) 두드리다"],
+  ["garbage","쓰레기","상황, 환경","천장","평소의, 보통의"],
+  ["undertake","(일을) 맡다, 시작하다","현대의","상황, 환경","의지하다, 믿다 (rely on)"],
+  ["key","(명) 열쇠 (형) 핵심적인","쓰레기","(일을) 맡다, 시작하다","소비자"],
+  ["sweep","(빗자루로) 쓸다","의지하다, 믿다 (rely on)","거울","① 비율 ② 속도"],
+  ["iron","① 다리미 ②철","산업","의지하다, 믿다 (rely on)","쓰레기"],
+  ["consumer","소비자","쓰레기","들어 올리다","마당, 뜰"],
+  ["modern","현대의","낮잠","상황, 환경","(일을) 맡다, 시작하다"],
+  ["curtain","커튼","(일을) 맡다, 시작하다","① 비율 ② 속도","거울"],
+  ["industry","산업","의자","① 다리미 ②철","비누"],
+  ["comfortable","편안한","(명) 무역 (동) 거래하다","(일을) 맡다, 시작하다","(문을) 두드리다"],
+  ["risk","위험","소비자","마당, 뜰","산업"],
+  ["chair","의자","세탁물, 빨래","위험","천장"],
+  ["estimate","추정하다","들어 올리다","마당, 뜰","커튼"],
+  ["laundry","세탁물, 빨래","편리한","(명) 스위치 (동) 바꾸다","① 다리미 ②철"],
+  ["mirror","거울","커튼","낮잠","천장"],
+  ["trade","(명) 무역 (동) 거래하다","(문을) 두드리다","추정하다","편안한"],
+  ["nap","낮잠","천장","의지하다, 믿다 (rely on)","소비자"],
+  ["switch","(명) 스위치 (동) 바꾸다","추정하다","편안한","재산, 소유물"],
+  ["circumstance","상황, 환경","(문을) 두드리다","(명) 스위치 (동) 바꾸다","벽, 담"],
+  ["usual","평소의, 보통의","쓰레기","들어 올리다","소비자"]
+]);
+VOCAB[48] = makeDay([
+  ["behave","행동하다","모든 사람, 모두","같은, 평등한","닮다"],
+  ["century","100년, 세기","① 국내의 ② 가정의","(동) 공격하다 (명) 공격","행동하다"],
+  ["welcome","환영하다","같은, 평등한","(동) 존경하다 (명) 존중","남은 것, 유적"],
+  ["relationship","관계","혁명","모든 사람, 모두","조상, 선조"],
+  ["harmony","조화","관계","국가의","도움, 원조"],
+  ["remains","남은 것, 유적","무기","(동) 공격하다 (명) 공격","고향"],
+  ["domestic","① 국내의 ② 가정의","전쟁","무기","행동하다"],
+  ["war","전쟁","관계","조상, 선조","닮다"],
+  ["equal","같은, 평등한","관계","이끌다","환영하다"],
+  ["female","(형) 여성의 (명) 여성","조화","고향","시도하다"],
+  ["aid","도움, 원조","남은 것, 유적","무기","(형) 여성의 (명) 여성"],
+  ["ancestor","조상, 선조","전쟁","도움, 원조","충고하다, 조언하다"],
+  ["classmate","반 친구","전쟁","국가의","조상, 선조"],
+  ["hometown","고향","우정","닮다","반 친구"],
+  ["urban","도시의","전쟁","시도하다","껴안다"],
+  ["pray","기도하다","(동) 공격하다 (명) 공격","시골의","우정"],
+  ["revolution","혁명","조화","100년, 세기","껴안다"],
+  ["hug","껴안다","(형) 여성의 (명) 여성","고향","충고하다, 조언하다"],
+  ["respect","(동) 존경하다 (명) 존중","조화","시도하다","충고하다, 조언하다"],
+  ["resemble","닮다","이끌다","무기","남은 것, 유적"],
+  ["national","국가의","관계","우정","이끌다"],
+  ["ancient","고대의, 아주 오래된","닮다","조상, 선조","100년, 세기"],
+  ["everyone","모든 사람, 모두","조상, 선조","국가의","무기"],
+  ["advise","충고하다, 조언하다","시도하다","조상, 선조","고향"],
+  ["rural","시골의","(동) 존경하다 (명) 존중","닮다","(동) 공격하다 (명) 공격"],
+  ["lead","이끌다","닮다","우정","(동) 존경하다 (명) 존중"],
+  ["weapon","무기","모든 사람, 모두","행동하다","우정"],
+  ["friendship","우정","행동하다","충고하다, 조언하다","국가의"],
+  ["attack","(동) 공격하다 (명) 공격","고향","조화","혁명"],
+  ["attempt","시도하다","우정","(동) 존경하다 (명) 존중","100년, 세기"]
+]);
+VOCAB[49] = makeDay([
+  ["awake","깨어 있는","잊다","결국, 어쨌든","잠든"],
+  ["conclude","결론을 내리다","메시지, 전하는 말","결론","(동) 다가가다 (명) 접근법"],
+  ["know","알다","(동) 치료하다 (명) 치료법","(동) 다가가다 (명) 접근법","깨어 있는"],
+  ["however","하지만","의학의, 의료의","메시지, 전하는 말","잊다"],
+  ["conclusion","결론","① 숫자, 수치 ② 인물, 모습","바이러스","대신에"],
+  ["guard","(동) 지키다 (명) 경비원","결론을 내리다","아무(것)도 ~ 않다","결론"],
+  ["urgent","긴급한, 급한","① 숫자, 수치 ② 인물, 모습","다치게 하다","대신에"],
+  ["hurt","다치게 하다, 아프다","의학의, 의료의","(동) 치료하다 (명) 치료법","결론"],
+  ["virus","바이러스","알다","약한","(몸의) 위, 배"],
+  ["after all","결국, 어쨌든","흉터","강조하다","메시지, 전하는 말"],
+  ["instead","대신에","(동) 치료하다 (명) 치료법","아무(것)도 ~ 않다","하지만"],
+  ["emphasize","강조하다","손목","대신에","메시지, 전하는 말"],
+  ["cut","자르다, 베다","(동) 치료하다 (명) 치료법","손목","아무(것)도 ~ 않다"],
+  ["none","아무(것)도 ~ 않다","의학의, 의료의","① 숫자, 수치 ② 인물, 모습","(동) 다가가다 (명) 접근법"],
+  ["approach","(동) 다가가다 (명) 접근법","(동) 지키다 (명) 경비원","대신에","내용, 내용물"],
+  ["stomach","(몸의) 위, 배","잊다","말하다","(동) 다가가다 (명) 접근법"],
+  ["content","내용, 내용물","결론을 내리다","아무(것)도 ~ 않다","(동) 치료하다 (명) 치료법"],
+  ["forget","잊다","바이러스","하지만","손목"],
+  ["cure","(동) 치료하다 (명) 치료법","하지만","의학의, 의료의","(몸의) 위, 배"],
+  ["scar","흉터","바이러스","(동) 지키다 (명) 경비원","잠든"],
+  ["injure","다치게 하다","하지만","아무(것)도 ~ 않다","① 숫자, 수치 ② 인물, 모습"],
+  ["weak","약한","대신에","흉터","긴급한, 급한"],
+  ["asleep","잠든","결론을 내리다","말하다","(동) 다가가다 (명) 접근법"],
+  ["figure","① 숫자, 수치 ② 인물, 모습","깨어 있는","흉터","손목"],
+  ["message","메시지, 전하는 말","의학의, 의료의","긴급한, 급한","(몸의) 위, 배"],
+  ["heal","(상처가) 낫다, 치유하다","결론을 내리다","(동) 지키다 (명) 경비원","손목"],
+  ["digest","소화하다","흉터","바이러스","대신에"],
+  ["say","말하다","의학의, 의료의","알다","결론"],
+  ["wrist","손목","(동) 지키다 (명) 경비원","(몸의) 위, 배","① 숫자, 수치 ② 인물, 모습"],
+  ["medical","의학의, 의료의","하지만","(몸의) 위, 배","결국, 어쨌든"]
+]);
+VOCAB[50] = makeDay([
+  ["set the table","상을 차리다","~와 비슷하다","A 또는 B 둘 중 하나","조금씩"],
+  ["in spite of","~에도 불구하고","~하는 한","(서류를) 작성하다","교대로 하다"],
+  ["look for","~을 찾다","~을 신청하다","옷을 차려입다","처음에는"],
+  ["by oneself","혼자서, 스스로","~하기로 되어 있다","처음에는","하루 종일"],
+  ["dress up","옷을 차려입다","① 고장 나다 ② 무너지다","~에도 불구하고","조금씩"],
+  ["keep away (from)","(~에) 가까이 가지 않다","그 결과","옷을 차려입다","~을 찾다"],
+  ["as a result","그 결과","혼자서, 스스로","~하기로 되어 있다","A와 B 둘 다"],
+  ["at first","처음에는","(~을) 중퇴하다","(~에서) 역할을 하다","~하기로 되어 있다"],
+  ["drop out (of)","(~을) 중퇴하다","(서류를) 작성하다","옷을 차려입다","~해야 한다"],
+  ["little by little","조금씩","교대로 하다","~으로 밝혀지다","상을 차리다"],
+  ["take turns","교대로 하다","상을 차리다","~으로 밝혀지다","처음에는"],
+  ["be supposed to","~하기로 되어 있다","~을 신청하다","교대로 하다","~을 찾다"],
+  ["look at","~을 보다","A와 B 둘 다","교대로 하다","처음에는"],
+  ["shut down","문을 닫다, 정지하다","처음에는","하루 종일","~와 비슷하다"],
+  ["both A and B","A와 B 둘 다","차라리 ~하겠다","~해야 한다","조금씩"],
+  ["would rather","차라리 ~하겠다","A 또는 B 둘 중 하나","~하는 한","~을 찾다"],
+  ["be similar to","~와 비슷하다","(~에) 가까이 가지 않다","① 준비 운동을 하다 ② 데우다","A와 B 둘 다"],
+  ["throw away","~을 버리다","문을 닫다, 정지하다","조금씩","이치에 맞다, 말이 되다"],
+  ["turn out","~으로 밝혀지다","~와 비슷하다","A와 B 둘 다","교대로 하다"],
+  ["warm up","① 준비 운동을 하다 ② 데우다","처음에는","① 고장 나다 ② 무너지다","문을 닫다, 정지하다"],
+  ["make sense","이치에 맞다, 말이 되다","~하기로 되어 있다","~을 버리다","~하는 한"],
+  ["play a role (in)","(~에서) 역할을 하다","마침내","하루 종일","~하기로 되어 있다"],
+  ["all day (long)","하루 종일","~을 보다","그 결과","교대로 하다"],
+  ["either A or B","A 또는 B 둘 중 하나","~을 신청하다","처음에는","~해야 한다"],
+  ["fill out","(서류를) 작성하다","(~을) 중퇴하다","~을 보다","A와 B 둘 다"],
+  ["as long as","~하는 한","(~에서) 역할을 하다","마침내","교대로 하다"],
+  ["break down","① 고장 나다 ② 무너지다","~하는 한","~에도 불구하고","~해야 한다"],
+  ["have to","~해야 한다","그 결과","상을 차리다","① 고장 나다 ② 무너지다"],
+  ["sign up for","~을 신청하다","차라리 ~하겠다","처음에는","A 또는 B 둘 중 하나"],
+  ["at last","마침내","~에도 불구하고","~하는 한","상을 차리다"]
+]);
+VOCAB[51] = makeDay([
+  ["dispute","분쟁, 논쟁","순간, 잠깐","찬성하다, 승인하다","(명) 평균 (형) 평균의"],
+  ["robber","강도","두 배의","이혼","소수, 소수 집단"],
+  ["sometimes","때때로, 가끔","미루다, 연기하다","~ 이내에","폭력적인, 난폭한"],
+  ["approve","찬성하다, 승인하다","오해하게 하다, 잘못 이끌다","평소처럼","(명) 범죄자 (형) 범죄의"],
+  ["already","이미, 벌써","연합하다, 통합하다","평소처럼","양(분량)"],
+  ["aspect","(문제의) 측면","이미, 벌써","갑자기","~ 이내에"],
+  ["amount","양(분량)","(문제의) 측면","강도","찬성하다, 승인하다"],
+  ["for the first time","처음으로","곧","때때로, 가끔","연합하다, 통합하다"],
+  ["as usual","평소처럼","미루다, 연기하다","(명) 범죄자 (형) 범죄의","소수, 소수 집단"],
+  ["divorce","이혼","미루다, 연기하다","거의","허락하다"],
+  ["mislead","오해하게 하다, 잘못 이끌다","갑자기","두 배의","(형) 먼 (부) 멀리"],
+  ["minute","(시간의) 분","미루다, 연기하다","오해하게 하다, 잘못 이끌다","평소처럼"],
+  ["accident","사고","(형) 먼 (부) 멀리","두 배의","(시간의) 분"],
+  ["insist","주장하다, 고집하다","(시간의) 분","양(분량)","(형) 먼 (부) 멀리"],
+  ["late","(형) 늦은 (부) 늦게","오해하게 하다, 잘못 이끌다","갑자기","폭력적인, 난폭한"],
+  ["suddenly","갑자기","곧","평소처럼","미루다, 연기하다"],
+  ["restrict","제한하다","연합하다, 통합하다","~ 이내에","곧"],
+  ["far","(형) 먼 (부) 멀리","(시간의) 분","이미, 벌써","(형) 늦은 (부) 늦게"],
+  ["violent","폭력적인, 난폭한","(문제의) 측면","처음으로","(형) 먼 (부) 멀리"],
+  ["postpone","미루다, 연기하다","연합하다, 통합하다","두 배의","강도"],
+  ["minority","소수, 소수 집단","(형) 먼 (부) 멀리","연합하다, 통합하다","때때로, 가끔"],
+  ["moment","순간, 잠깐","처음으로","오해하게 하다, 잘못 이끌다","양(분량)"],
+  ["double","두 배의","곧","갑자기","소수, 소수 집단"],
+  ["average","(명) 평균 (형) 평균의","곧","때때로, 가끔","두 배의"],
+  ["soon","곧","미루다, 연기하다","폭력적인, 난폭한","갑자기"],
+  ["within","~ 이내에","이혼","순간, 잠깐","주장하다, 고집하다"],
+  ["unite","연합하다, 통합하다","처음으로","곧","허락하다"],
+  ["almost","거의","순간, 잠깐","오해하게 하다, 잘못 이끌다","두 배의"],
+  ["criminal","(명) 범죄자 (형) 범죄의","이미, 벌써","순간, 잠깐","찬성하다, 승인하다"],
+  ["permit","허락하다","소수, 소수 집단","제한하다","폭력적인, 난폭한"]
+]);
+VOCAB[52] = makeDay([
+  ["receive","받다","들어가다","소리치다","몸짓"],
+  ["invest","투자하다","찾다, 검색하다","끊임없는","(명) 소리"],
+  ["enter","들어가다","끊임없는","듣다, 들리다","전시하다, 진열하다"],
+  ["crowd","군중, 무리","정보","시민, 국민","(동) 요구하다 (명) 수요"],
+  ["citizen","시민, 국민","받다","찾다, 검색하다","일시적인, 임시의"],
+  ["search","찾다, 검색하다","미끄러지다","시민, 국민","덮다, 가리다"],
+  ["predict","예측하다","받다","주다","덮다, 가리다"],
+  ["race","① 경주 ② 인종","정보","자유","주다"],
+  ["slip","미끄러지다","건너뛰다","일시적인, 임시의","(명) 소리"],
+  ["temporary","일시적인, 임시의","군중, 무리","전시하다, 진열하다","보내다"],
+  ["liberty","자유","(명) 소리","변화를 가져오다","주다"],
+  ["hear","듣다, 들리다","소유하다","소리치다","시민, 국민"],
+  ["shine","빛나다","속삭이다","자유","일시적인, 임시의"],
+  ["capital","① 수도 ② 자본, 큰돈","끊임없는","닫다","덮다, 가리다"],
+  ["give","주다","투자하다","소리치다","받다"],
+  ["whisper","속삭이다","군중, 무리","정보","들어가다"],
+  ["make a difference","변화를 가져오다","소유하다","미끄러지다","일시적인, 임시의"],
+  ["shout","소리치다","시민, 국민","전시하다, 진열하다","(명) 소리"],
+  ["cover","덮다, 가리다","들어가다","끊임없는","속삭이다"],
+  ["drag","질질 끌다","일시적인, 임시의","소유하다","속삭이다"],
+  ["demand","(동) 요구하다 (명) 수요","건너뛰다","찾다, 검색하다","시민, 국민"],
+  ["sound","(명) 소리","일시적인, 임시의","① 경주 ② 인종","투자하다"],
+  ["information","정보","미끄러지다","들어가다","시민, 국민"],
+  ["possess","소유하다","변화를 가져오다","일시적인, 임시의","① 수도 ② 자본, 큰돈"],
+  ["send","보내다","자유","변화를 가져오다","시민, 국민"],
+  ["display","전시하다, 진열하다","보내다","덮다, 가리다","질질 끌다"],
+  ["gesture","몸짓","자유","건너뛰다","덮다, 가리다"],
+  ["skip","건너뛰다","(명) 소리","자유","찾다, 검색하다"],
+  ["shut","닫다","몸짓","빛나다","① 수도 ② 자본, 큰돈"],
+  ["constant","끊임없는","(명) 소리","찾다, 검색하다","주다"]
+]);
+VOCAB[53] = makeDay([
+  ["satisfy","만족시키다","값이 싼","물품, 항목","치과 의사"],
+  ["item","물품, 항목","① 할인점 ② 콘센트","치과 의사","요금, 수수료"],
+  ["police officer","경찰관","조직하다, 정리하다","① 신청, 지원서 ② 적용","만족시키다"],
+  ["quantity","양, 수량","요금, 수수료","유용한, 쓸모 있는","값이 싼"],
+  ["useful","유용한, 쓸모 있는","치과 의사","감독, 책임자","(동) 제안하다 (명) 제안"],
+  ["superior","더 뛰어난","상품, 물건","조직하다, 정리하다","만족시키다"],
+  ["deal","(명) 거래 (동) 다루다","경찰관","양, 수량","물품, 항목"],
+  ["ice","얼음","값이 싼","경찰관","부인하다, 부정하다"],
+  ["goods","상품, 물건","① 신청, 지원서 ② 적용","양, 수량","부인하다, 부정하다"],
+  ["outlet","① 할인점 ② 콘센트","치과 의사","경찰관","얼음"],
+  ["dentist","치과 의사","세금","만족시키다","유용한, 쓸모 있는"],
+  ["deny","부인하다, 부정하다","유용한, 쓸모 있는","빌려주다","① 판매 ② 할인 판매"],
+  ["cheap","값이 싼","치과 의사","세금","빌려주다"],
+  ["tax","세금","유용한, 쓸모 있는","부인하다, 부정하다","경찰관"],
+  ["offer","(동) 제안하다 (명) 제안","조직하다, 정리하다","요금, 수수료","(명) 거래 (동) 다루다"],
+  ["lend","빌려주다","세금","조직하다, 정리하다","양, 수량"],
+  ["valuable","귀중한","① 판매 ② 할인 판매","(명) 거래 (동) 다루다","조직하다, 정리하다"],
+  ["buy","사다","제품","얼음","고르다, 선택하다"],
+  ["fee","요금, 수수료","얼음","물품, 항목","(명) 거래 (동) 다루다"],
+  ["organize","조직하다, 정리하다","~을 맡고 있는","경찰관","① 신청, 지원서 ② 적용"],
+  ["pile","(명) 더미 (동) 쌓다","① 할인점 ② 콘센트","(명) 거래 (동) 다루다","치과 의사"],
+  ["application","① 신청, 지원서 ② 적용","경찰관","얼음","세금"],
+  ["choose","고르다, 선택하다","(명) 거래 (동) 다루다","치과 의사","① 신청, 지원서 ② 적용"],
+  ["business","사업, 일","조직하다, 정리하다","감독, 책임자","구매하다"],
+  ["purchase","구매하다","제품","① 신청, 지원서 ② 적용","(명) 거래 (동) 다루다"],
+  ["product","제품","조직하다, 정리하다","세금","경찰관"],
+  ["necessity","필요, 필수품","값이 싼","상품, 물건","요금, 수수료"],
+  ["sale","① 판매 ② 할인 판매","경찰관","조직하다, 정리하다","빌려주다"],
+  ["director","감독, 책임자","① 할인점 ② 콘센트","(동) 제안하다 (명) 제안","유용한, 쓸모 있는"],
+  ["in charge of","~을 맡고 있는","상품, 물건","만족시키다","① 할인점 ② 콘센트"]
+]);
+VOCAB[54] = makeDay([
+  ["publish","출판하다","우울한","무서워하는","발표하다, 알리다"],
+  ["scare","겁주다","방송하다","(형) 일류의, 고전적인 (명) 고전","(동) 후회하다 (명) 후회, 유감"],
+  ["afraid","무서워하는","망설이다","(동) 후회하다 (명) 후회, 유감","겁주다"],
+  ["translate","번역하다","우울한","놀란","(형) 일류의, 고전적인 (명) 고전"],
+  ["serious","심각한, 진지한","겁주다","놀란","(명) 욕구, 욕망 (동) 바라다"],
+  ["broadcast","방송하다","(동) 후회하다 (명) 후회, 유감","① (TV) 채널 ② 물길","영화"],
+  ["attention","주의, 관심","판, 버전","생각하다, 추측하다","기뻐하는"],
+  ["link","연결하다","방송하다","용기","주의, 관심"],
+  ["lonely","외로운","출판하다","주의, 관심","지루해하는"],
+  ["courage","용기","생각하다, 추측하다","영화","망설이다"],
+  ["embarrassed","당황한, 창피한","겁먹게 하다","심각한, 진지한","생각하다, 추측하다"],
+  ["frighten","겁먹게 하다","출판하다","연결하다","~에 신경 쓰다"],
+  ["surprised","놀란","지루해하는","당황한, 창피한","출판하다"],
+  ["announce","발표하다, 알리다","번역하다","(명) 욕구, 욕망 (동) 바라다","주의, 관심"],
+  ["care about","~에 신경 쓰다","지루해하는","당황한, 창피한","주의, 관심"],
+  ["depressed","우울한","겁먹게 하다","놀란","(명) 욕구, 욕망 (동) 바라다"],
+  ["suppose","생각하다, 추측하다","(형) 일류의, 고전적인 (명) 고전","발표하다, 알리다","요청하다"],
+  ["pause","(동) 잠시 멈추다 (명) 멈춤","판, 버전","~에 신경 쓰다","생각하다, 추측하다"],
+  ["pleased","기뻐하는","출판하다","심각한, 진지한","① (TV) 채널 ② 물길"],
+  ["regret","(동) 후회하다 (명) 후회, 유감","(동) 잠시 멈추다 (명) 멈춤","① (TV) 채널 ② 물길","심각한, 진지한"],
+  ["version","판, 버전","기뻐하는","생각하다, 추측하다","번역하다"],
+  ["interval","간격","놀란","(동) 후회하다 (명) 후회, 유감","기뻐하는"],
+  ["film","영화","발표하다, 알리다","방송하다","겁주다"],
+  ["request","요청하다","지루해하는","① (TV) 채널 ② 물길","조각상"],
+  ["hesitate","망설이다","(형) 일류의, 고전적인 (명) 고전","겁주다","요청하다"],
+  ["classic","(형) 일류의, 고전적인 (명) 고전","출판하다","번역하다","용기"],
+  ["desire","(명) 욕구, 욕망 (동) 바라다","(동) 잠시 멈추다 (명) 멈춤","용기","놀란"],
+  ["bored","지루해하는","판, 버전","기뻐하는","(형) 일류의, 고전적인 (명) 고전"],
+  ["channel","① (TV) 채널 ② 물길","요청하다","(명) 욕구, 욕망 (동) 바라다","심각한, 진지한"],
+  ["statue","조각상","지루해하는","요청하다","(동) 잠시 멈추다 (명) 멈춤"]
+]);
+VOCAB[55] = makeDay([
+  ["hostile","적대적인","승객","모욕하다","역, 정거장"],
+  ["thief","도둑 (여럿일 땐 thieves)","승객","① 법정 ② (테니스) 코트","① 방향 ② 지시"],
+  ["station","역, 정거장","① 방향 ② 지시","적대적인","위협하다"],
+  ["court","① 법정 ② (테니스) 코트","(명) 표지판, 신호 (동) 서명하다","속이다","늦지 않게"],
+  ["nearby","(형) 가까운 (부) 가까이에","(명) 기차 (동) 훈련하다","역, 정거장","벽돌"],
+  ["majority","대다수","위협하다","적대적인","범죄"],
+  ["insult","모욕하다","속도","(동) 방문하다 (명) 방문","반대하다"],
+  ["visit","(동) 방문하다 (명) 방문","알코올, 술","① 방향 ② 지시","항의하다"],
+  ["sidewalk","(걷는 길) 인도","승객","앞에, 앞서","평판, 명성"],
+  ["license","면허, 면허증","(명) 표지판, 신호 (동) 서명하다","모욕하다","속이다"],
+  ["deceive","속이다","승객","(형) 가까운 (부) 가까이에","적대적인"],
+  ["speed","속도","위협하다","범죄","역, 정거장"],
+  ["building","건물","(동) 방문하다 (명) 방문","면허, 면허증","도둑 (여럿일 땐 thieves)"],
+  ["forbid","금지하다","반대하다","대다수","위협하다"],
+  ["ahead","앞에, 앞서","(동) 방문하다 (명) 방문","대다수","도둑 (여럿일 땐 thieves)"],
+  ["threaten","위협하다","속도","승객","(명) 표지판, 신호 (동) 서명하다"],
+  ["oppose","반대하다","(형) 가까운 (부) 가까이에","(걷는 길) 인도","자리, 좌석"],
+  ["seat","자리, 좌석","도둑 (여럿일 땐 thieves)","(동) 방문하다 (명) 방문","반대하다"],
+  ["brick","벽돌","(명) 기차 (동) 훈련하다","속도","건물"],
+  ["immediate","즉각적인","위협하다","알코올, 술","(명) 기차 (동) 훈련하다"],
+  ["direction","① 방향 ② 지시","금지하다","반대하다","늦지 않게"],
+  ["passenger","승객","도둑 (여럿일 땐 thieves)","항의하다","① 법정 ② (테니스) 코트"],
+  ["sign","(명) 표지판, 신호 (동) 서명하다","범죄","모욕하다","① 방향 ② 지시"],
+  ["alcohol","알코올, 술","속이다","(형) 가까운 (부) 가까이에","속도"],
+  ["reputation","평판, 명성","반대하다","금지하다","① 법정 ② (테니스) 코트"],
+  ["crime","범죄","(형) 가까운 (부) 가까이에","모욕하다","속이다"],
+  ["abandon","버리다, 포기하다","앞에, 앞서","즉각적인","① 법정 ② (테니스) 코트"],
+  ["train","(명) 기차 (동) 훈련하다","모욕하다","① 방향 ② 지시","앞에, 앞서"],
+  ["in time","늦지 않게","대다수","(형) 가까운 (부) 가까이에","건물"],
+  ["protest","항의하다","모욕하다","금지하다","늦지 않게"]
+]);
+VOCAB[56] = makeDay([
+  ["positive","긍정적인","차분한, 침착한","지우개","① 학기, 기간 ② 용어"],
+  ["honest","정직한","(동) 칭찬하다 (명) 칭찬","① 대담한 ② (글씨가) 굵은","공통으로"],
+  ["calm","차분한, 침착한","일기","집중하다 (concentrate on)","(동) 칭찬하다 (명) 칭찬"],
+  ["concentrate","집중하다 (concentrate on)","예, 본보기","틀린, 잘못된","운 좋은"],
+  ["careless","부주의한","① 연장자 ② 졸업반 학생","낙관적인","야심 있는"],
+  ["term","① 학기, 기간 ② 용어","공통으로","성격, 개성","초등의, 기초의"],
+  ["optimistic","낙관적인","① 대담한 ② (글씨가) 굵은","공격적인","야심 있는"],
+  ["room","①방 ② 공간","차분한, 침착한","긍정적인","공통으로"],
+  ["in common","공통으로","성격, 개성","친절","예, 본보기"],
+  ["ambitious","야심 있는","집중하다 (concentrate on)","할 수 있는, 유능한","① 대담한 ② (글씨가) 굵은"],
+  ["praise","(동) 칭찬하다 (명) 칭찬","의존하다, 달려 있다 (depend on)","긍정적인","정직한"],
+  ["bold","① 대담한 ② (글씨가) 굵은","예, 본보기","출석, 참석","공격적인"],
+  ["kindness","친절","초등의, 기초의","성격, 개성","정직한"],
+  ["capable","할 수 있는, 유능한","① 학기, 기간 ② 용어","태도","예민한, 민감한"],
+  ["hallway","복도","①방 ② 공간","출석, 참석","집중하다 (concentrate on)"],
+  ["sensitive","예민한, 민감한","공통으로","출석, 참석","의존하다, 달려 있다 (depend on)"],
+  ["personality","성격, 개성","출석, 참석","(동) 칭찬하다 (명) 칭찬","초등의, 기초의"],
+  ["wrong","틀린, 잘못된","제목","(동) 칭찬하다 (명) 칭찬","낙관적인"],
+  ["diary","일기","예민한, 민감한","긍정적인","차분한, 침착한"],
+  ["attendance","출석, 참석","① 대담한 ② (글씨가) 굵은","복도","집중하다 (concentrate on)"],
+  ["calculate","계산하다","친절","야심 있는","① 연장자 ② 졸업반 학생"],
+  ["eraser","지우개","의존하다, 달려 있다 (depend on)","일기","부주의한"],
+  ["senior","① 연장자 ② 졸업반 학생","집중하다 (concentrate on)","계산하다","공통으로"],
+  ["aggressive","공격적인","야심 있는","계산하다","낙관적인"],
+  ["example","예, 본보기","공통으로","① 연장자 ② 졸업반 학생","초등의, 기초의"],
+  ["elementary","초등의, 기초의","부주의한","공통으로","지우개"],
+  ["depend","의존하다, 달려 있다 (depend on)","성격, 개성","(동) 칭찬하다 (명) 칭찬","① 학기, 기간 ② 용어"],
+  ["lucky","운 좋은","부주의한","① 대담한 ② (글씨가) 굵은","예, 본보기"],
+  ["title","제목","낙관적인","① 학기, 기간 ② 용어","틀린, 잘못된"],
+  ["attitude","태도","출석, 참석","공격적인","① 연장자 ② 졸업반 학생"]
+]);
+VOCAB[57] = makeDay([
+  ["exclude","제외하다","증가하다, 늘리다","구멍","넓은"],
+  ["hole","구멍","귀중한","증가하다, 늘리다","(형) 태어난 곳의 (명) 원주민"],
+  ["organization","조직, 단체","특성, 특징","앞, 앞쪽","(형) 태어난 곳의 (명) 원주민"],
+  ["wide","넓은","(늘어선) 줄","국경, 경계","증가하다, 늘리다"],
+  ["universe","우주","(형) 깨끗한 (동) 청소하다","조직, 단체","(외국에서) 이민 오다"],
+  ["culture","문화","(형) 태어난 곳의 (명) 원주민","믿음, 신념","꾸준한, 안정된"],
+  ["enormous","거대한","특성, 특징","분명한, 명백한","앞, 앞쪽"],
+  ["trait","특성, 특징","넓은","정확한","(외국에서) 이민 오다"],
+  ["row","(늘어선) 줄","안쪽의, 내면의","대신하다, 교체하다","앞, 앞쪽"],
+  ["native","(형) 태어난 곳의 (명) 원주민","묘사하다, 설명하다","자선, 자선 단체","온라인의"],
+  ["immigrate","(외국에서) 이민 오다","국경, 경계","(늘어선) 줄","저항하다"],
+  ["increase","증가하다, 늘리다","온라인의","노예","꾸준한, 안정된"],
+  ["front","앞, 앞쪽","저항하다","국경, 경계","분명한, 명백한"],
+  ["belief","믿음, 신념","구멍","온라인의","묘사하다, 설명하다"],
+  ["exact","정확한","자선, 자선 단체","증가하다, 늘리다","노예"],
+  ["obvious","분명한, 명백한","구멍","안쪽의, 내면의","가장자리, 끝"],
+  ["widespread","널리 퍼진","가장자리, 끝","우주","귀중한"],
+  ["online","온라인의","안쪽의, 내면의","앞, 앞쪽","넓은"],
+  ["steady","꾸준한, 안정된","분명한, 명백한","정확한","증가하다, 늘리다"],
+  ["precious","귀중한","(형) 태어난 곳의 (명) 원주민","정확한","저항하다"],
+  ["describe","묘사하다, 설명하다","넓은","(형) 깨끗한 (동) 청소하다","대신하다, 교체하다"],
+  ["border","국경, 경계","넓은","꾸준한, 안정된","제외하다"],
+  ["huge","거대한","대신하다, 교체하다","온라인의","넓은"],
+  ["slave","노예","증가하다, 늘리다","온라인의","조직, 단체"],
+  ["inner","안쪽의, 내면의","자선, 자선 단체","분명한, 명백한","문화"],
+  ["resist","저항하다","대신하다, 교체하다","(형) 깨끗한 (동) 청소하다","문화"],
+  ["charity","자선, 자선 단체","노예","저항하다","묘사하다, 설명하다"],
+  ["clean","(형) 깨끗한 (동) 청소하다","국경, 경계","꾸준한, 안정된","(외국에서) 이민 오다"],
+  ["replace","대신하다, 교체하다","믿음, 신념","증가하다, 늘리다","특성, 특징"],
+  ["edge","가장자리, 끝","증가하다, 늘리다","앞, 앞쪽","거대한"]
+]);
+VOCAB[58] = makeDay([
+  ["task","일, 과제","의뢰인, 고객","직원","비록 ~이지만"],
+  ["decision","결정","변호사","거절하다","대리점, 기관"],
+  ["refuse","거절하다","의뢰인, 고객","결정","의무"],
+  ["become","~이 되다","상사, 사장","거절하다","제공하다 (provide A with B)"],
+  ["ignore","무시하다","설명하다","원칙, 원리","동의하지 않다"],
+  ["explain","설명하다","직원","일, 과제","상사, 사장"],
+  ["hardly","거의 ~ 않다","비록 ~이지만","상업, 무역","사실은, 실제로"],
+  ["principle","원칙, 원리","유지하다","불가능한","결정"],
+  ["staff","직원","변호사","의뢰인, 고객","결정"],
+  ["commerce","상업, 무역","필요한 것, 요건","(명) 판사 (동) 판단하다","일, 과제"],
+  ["though","비록 ~이지만","(명) 문제 (동) 중요하다","의뢰인, 고객","사실은, 실제로"],
+  ["impossible","불가능한","대리점, 기관","(명) 문제 (동) 중요하다","일, 과제"],
+  ["tell","말하다, 알려 주다","(명) 문제 (동) 중요하다","제공하다 (provide A with B)","상사, 사장"],
+  ["client","의뢰인, 고객","상사, 사장","일, 과제","① 일하다 ② 작동하다"],
+  ["matter","(명) 문제 (동) 중요하다","의무","말하다, 알려 주다","상사, 사장"],
+  ["duty","의무","직원","동의하지 않다","비록 ~이지만"],
+  ["provide","제공하다 (provide A with B)","사실은, 실제로","상사, 사장","거의 ~ 않다"],
+  ["work","① 일하다 ② 작동하다","의무","거절하다","의뢰인, 고객"],
+  ["lawyer","변호사","제공하다 (provide A with B)","대리점, 기관","사실은, 실제로"],
+  ["recognize","알아보다, 인식하다","동의하지 않다","무시하다","의무"],
+  ["agency","대리점, 기관","~이 되다","결정","거의 ~ 않다"],
+  ["disagree","동의하지 않다","제공하다 (provide A with B)","상사, 사장","상업, 무역"],
+  ["need","(동) ~이 필요하다 (명) 필요","상업, 무역","유지하다","(명) 판사 (동) 판단하다"],
+  ["requirement","필요한 것, 요건","일, 과제","유지하다","의뢰인, 고객"],
+  ["boss","상사, 사장","비록 ~이지만","~이 되다","(명) 판사 (동) 판단하다"],
+  ["carry out","수행하다, 실행하다","① 일하다 ② 작동하다","원칙, 원리","거절하다"],
+  ["unless","~하지 않으면","필요한 것, 요건","유지하다","동의하지 않다"],
+  ["actually","사실은, 실제로","불가능한","의뢰인, 고객","제공하다 (provide A with B)"],
+  ["judge","(명) 판사 (동) 판단하다","상사, 사장","설명하다","~하지 않으면"],
+  ["maintain","유지하다","불가능한","원칙, 원리","결정"]
+]);
+VOCAB[59] = makeDay([
+  ["remain","남다, 계속 ~이다","떼어 내다","눈이 오는","① 세포 ② 감방"],
+  ["outer","바깥쪽의","예보, 예측","증명하다","① 세포 ② 감방"],
+  ["technology","기술","① 나타나다 ② ~처럼 보이다","① 심한 ② 엄격한","체계, 시스템"],
+  ["space","① 우주 ② 공간","(명) 부족 (동) ~이 부족하다","근원, 출처","구조, 구조물"],
+  ["condition","① 상태 ② 조건","체계, 시스템","회전하다","증명하다"],
+  ["connect","연결하다","① 나타나다 ② ~처럼 보이다","회전하다","남다, 계속 ~이다"],
+  ["humid","습한","연결하다","① 우주 ② 공간","산소"],
+  ["earthquake","지진","반응하다","눈이 오는","근원, 출처"],
+  ["appear","① 나타나다 ② ~처럼 보이다","온화한, 순한","그림자","떼어 내다"],
+  ["lack","(명) 부족 (동) ~이 부족하다","습한","기술","① 나타나다 ② ~처럼 보이다"],
+  ["severe","① 심한 ② 엄격한","(마음을) 끌다","습한","지진"],
+  ["mild","온화한, 순한","(나무의) 꽃","바깥쪽의","눈이 오는"],
+  ["attract","(마음을) 끌다","기술","예보, 예측","(형) 마른, 건조한 (동) 말리다"],
+  ["snowy","눈이 오는","① 심한 ② 엄격한","그림자","(나무의) 꽃"],
+  ["structure","구조, 구조물","근원, 출처","체계, 시스템","예보, 예측"],
+  ["shadow","그림자","(나무의) 꽃","① 우주 ② 공간","연결하다"],
+  ["blossom","(나무의) 꽃","그림자","① 나타나다 ② ~처럼 보이다","구조, 구조물"],
+  ["rotate","회전하다","(나무의) 꽃","온화한, 순한","① 나타나다 ② ~처럼 보이다"],
+  ["natural","자연의, 자연스러운","구조, 구조물","반응하다","그림자"],
+  ["oxygen","산소","① 상태 ② 조건","(명) 부족 (동) ~이 부족하다","습한"],
+  ["remote","① 먼, 외딴 ② 원격의","그림자","습한","(형) 마른, 건조한 (동) 말리다"],
+  ["cell","① 세포 ② 감방","(명) 부족 (동) ~이 부족하다","① 우주 ② 공간","지진"],
+  ["clear","(형) 맑은, 분명한 (동) 치우다","남다, 계속 ~이다","① 먼, 외딴 ② 원격의","바깥쪽의"],
+  ["react","반응하다","남다, 계속 ~이다","① 우주 ② 공간","구조, 구조물"],
+  ["system","체계, 시스템","떼어 내다","① 심한 ② 엄격한","그림자"],
+  ["source","근원, 출처","(명) 부족 (동) ~이 부족하다","증명하다","(마음을) 끌다"],
+  ["prove","증명하다","① 심한 ② 엄격한","연결하다","반응하다"],
+  ["dry","(형) 마른, 건조한 (동) 말리다","자연의, 자연스러운","떼어 내다","온화한, 순한"],
+  ["forecast","예보, 예측","① 나타나다 ② ~처럼 보이다","① 세포 ② 감방","그림자"],
+  ["detach","떼어 내다","기술","① 세포 ② 감방","① 심한 ② 엄격한"]
+]);
+VOCAB[60] = makeDay([
+  ["make up one’s mind","결심하다","~을 완전히 없애다","~의 한가운데에","~하기를 고대하다"],
+  ["ask ~ a favor","~에게 부탁을 하다","산책하러 가다","~으로 덮여 있다","~을 얕보다"],
+  ["so ~ that ...","너무 ~해서 …하다","산책하러 가다","최선을 다하다","~을 태워 주다"],
+  ["do one’s best","최선을 다하다","~하기를 고대하다","왔다 갔다, 앞뒤로","~에 주의를 기울이다"],
+  ["these days","요즘에는","~와 다르다","~하기를 고대하다","최선을 다하다"],
+  ["look forward to ~ing","~하기를 고대하다","전 세계에","~하고 싶다","결국 ~하게 되다"],
+  ["wipe out","~을 완전히 없애다","산책하러 가다","요즘에는","B보다 A를 더 좋아하다"],
+  ["insist on","~을 고집하다, 주장하다","요즘에는","~하기를 고대하다","계속해서 ~하다"],
+  ["be covered with","~으로 덮여 있다","~을 완전히 없애다","마치 ~인 것처럼","~을 따라잡다"],
+  ["contribute to","~에 기여하다","~하기를 고대하다","~와 다르다","산책하러 가다"],
+  ["spend ... (on) ~ing","~하는 데 …을 쓰다","~을 완전히 없애다","~을 요청하다","~으로 이루어지다"],
+  ["consist of","~으로 이루어지다","~에게 부탁을 하다","요즘에는","최선을 다하다"],
+  ["back and forth","왔다 갔다, 앞뒤로","~에게 부탁을 하다","~에 기여하다","B보다 A를 더 좋아하다"],
+  ["as if","마치 ~인 것처럼","~을 따라잡다","~을 얕보다","~에 주의를 기울이다"],
+  ["ask for","~을 요청하다","~와 다르다","~하는 데 …을 쓰다","B보다 A를 더 좋아하다"],
+  ["keep on ~ing","계속해서 ~하다","결국 ~하게 되다","~을 태워 주다","~으로 가득 차다"],
+  ["pay attention to","~에 주의를 기울이다","~와 연락하고 지내다","~을 완전히 없애다","결심하다"],
+  ["go (out) for a walk","산책하러 가다","~을 요청하다","결심하다","A도 B도 아닌"],
+  ["differ from","~와 다르다","~을 요청하다","A도 B도 아닌","계속해서 ~하다"],
+  ["keep in touch with","~와 연락하고 지내다","~을 요청하다","~하기를 고대하다","B보다 A를 더 좋아하다"],
+  ["give ~ a ride","~을 태워 주다","~을 따라잡다","~을 얕보다","~으로 덮여 있다"],
+  ["prefer A to B","B보다 A를 더 좋아하다","~에 주의를 기울이다","~하기를 고대하다","왔다 갔다, 앞뒤로"],
+  ["feel like ~ing","~하고 싶다","~을 얕보다","~으로 덮여 있다","요즘에는"],
+  ["look down on","~을 얕보다","~으로 이루어지다","~와 다르다","왔다 갔다, 앞뒤로"],
+  ["around the world","전 세계에","계속해서 ~하다","~에게 부탁을 하다","~으로 가득 차다"],
+  ["be filled with","~으로 가득 차다","~에게 부탁을 하다","~으로 이루어지다","~으로 덮여 있다"],
+  ["neither A nor B","A도 B도 아닌","~하고 싶다","~에게 부탁을 하다","~을 얕보다"],
+  ["catch up with","~을 따라잡다","~을 얕보다","~하기를 고대하다","B보다 A를 더 좋아하다"],
+  ["end up","결국 ~하게 되다","~을 태워 주다","~에 주의를 기울이다","~으로 덮여 있다"],
+  ["in the middle of","~의 한가운데에","결국 ~하게 되다","전 세계에","계속해서 ~하다"]
+]);
+VOCAB[61] = makeDay([
+  ["deserve","~을 받을 만하다","경쟁하다","의도적인","팀워크, 협동"],
+  ["rule","(명) 규칙 (동) 지배하다","책임","① 페인트를 칠하다 ② 그리다","~을 받을 만하다"],
+  ["expense","비용, 지출","면접, 인터뷰","의도적인","것, 물건"],
+  ["prepare","준비하다 (prepare for)","빚지고 있다","동의, 합의","운동의, (몸이) 탄탄한"],
+  ["humor","유머, 익살","(명) 자원봉사자 (동) 자원봉사하다","① 페인트를 칠하다 ② 그리다","범위"],
+  ["society","사회","범위","나타내다, 가리키다","수출하다"],
+  ["teamwork","팀워크, 협동","빚지고 있다","야외의","전통적인"],
+  ["export","수출하다","의도적인","비용, 지출","지역의, 현지의"],
+  ["agreement","동의, 합의","사회의, 사회적인","책임","빚지고 있다"],
+  ["owe","빚지고 있다","책임","유머, 익살","틈, 차이"],
+  ["athletic","운동의, (몸이) 탄탄한","팀워크, 협동","틈, 차이","지역의, 현지의"],
+  ["interview","면접, 인터뷰","수입하다","팀워크, 협동","수출하다"],
+  ["match","(명) 경기 (동) 어울리다","팀워크, 협동","범위","나타내다, 가리키다"],
+  ["responsibility","책임","사회","야외의","(명) 경기 (동) 어울리다"],
+  ["social","사회의, 사회적인","범위","사회","(명) 경기 (동) 어울리다"],
+  ["moral","도덕적인","빚지고 있다","유머, 익살","지역의, 현지의"],
+  ["compete","경쟁하다","지역의, 현지의","사회","야외의"],
+  ["paint","① 페인트를 칠하다 ② 그리다","준비하다 (prepare for)","수입하다","전통적인"],
+  ["gap","틈, 차이","사회의, 사회적인","의도적인","수입하다"],
+  ["traditional","전통적인","운동의, (몸이) 탄탄한","(명) 경기 (동) 어울리다","것, 물건"],
+  ["import","수입하다","빚지고 있다","운동의, (몸이) 탄탄한","야외의"],
+  ["position","① 위치 ② 자세","면접, 인터뷰","빚지고 있다","~을 받을 만하다"],
+  ["camping","캠핑, 야영","의도적인","전통적인","도덕적인"],
+  ["intentional","의도적인","틈, 차이","팀워크, 협동","책임"],
+  ["outdoor","야외의","준비하다 (prepare for)","틈, 차이","(명) 경기 (동) 어울리다"],
+  ["range","범위","의도적인","(명) 경기 (동) 어울리다","준비하다 (prepare for)"],
+  ["volunteer","(명) 자원봉사자 (동) 자원봉사하다","캠핑, 야영","(명) 규칙 (동) 지배하다","① 위치 ② 자세"],
+  ["local","지역의, 현지의","야외의","(명) 경기 (동) 어울리다","수입하다"],
+  ["stuff","것, 물건","(명) 자원봉사자 (동) 자원봉사하다","의도적인","(명) 규칙 (동) 지배하다"],
+  ["indicate","나타내다, 가리키다","팀워크, 협동","책임","운동의, (몸이) 탄탄한"]
+]);
+VOCAB[62] = makeDay([
+  ["immune","면역이 있는","굶주리다","서식지","① 심장 ② 마음"],
+  ["ruin","망치다","숨 쉬다","간호사","① 청구서 ② 지폐"],
+  ["destroy","파괴하다","효율, 능률","면역이 있는","① 청구서 ② 지폐"],
+  ["alive","살아 있는","서식지","분리하다, 나누다","피난처, 보호소"],
+  ["power","힘, 능력","간호사","①약 ② 의학","숨 쉬다"],
+  ["consume","소비하다, 먹다","병","숨 쉬다","살아 있는"],
+  ["dangerous","위험한","(몸의) 열","살아 있는","막다, 예방하다 (prevent A from ~ing)"],
+  ["efficiency","효율, 능률","간호사","파괴하다","창백한"],
+  ["be worried about","~에 대해 걱정하다","분리하다, 나누다","병원에 가다, 진찰받다","굶주리다"],
+  ["disease","병, 질병","모래","(명) 관절 (형) 공동의","(몸의) 열"],
+  ["pale","창백한","무게, 체중","① 청구서 ② 지폐","간호사"],
+  ["breathe","숨 쉬다","전기","간호사","면역이 있는"],
+  ["nurse","간호사","서식지","숨 쉬다","굶주리다"],
+  ["joint","(명) 관절 (형) 공동의","간호사","①약 ② 의학","전기"],
+  ["weight","무게, 체중","힘, 능력","소비하다, 먹다","전기"],
+  ["separate","분리하다, 나누다","피난처, 보호소","소비하다, 먹다","~에 대해 걱정하다"],
+  ["electricity","전기","① 심장 ② 마음","서식지","(명) 관절 (형) 공동의"],
+  ["see a doctor","병원에 가다, 진찰받다","위험한","①약 ② 의학","간호사"],
+  ["fever","(몸의) 열","(명) 관절 (형) 공동의","전기","효율, 능률"],
+  ["habitat","서식지","분리하다, 나누다","창백한","(명) 해, 피해 (동) 해치다"],
+  ["starve","굶주리다","서식지","①약 ② 의학","망치다"],
+  ["illness","병","위험한","피난처, 보호소","서식지"],
+  ["heart","① 심장 ② 마음","(몸의) 열","분리하다, 나누다","병원에 가다, 진찰받다"],
+  ["shelter","피난처, 보호소","위험한","① 청구서 ② 지폐","전기"],
+  ["medicine","①약 ② 의학","소비하다, 먹다","면역이 있는","① 청구서 ② 지폐"],
+  ["harm","(명) 해, 피해 (동) 해치다","굶주리다","무게, 체중","숨 쉬다"],
+  ["prevent","막다, 예방하다 (prevent A from ~ing)","효율, 능률","서식지","창백한"],
+  ["sand","모래","창백한","분리하다, 나누다","(명) 관절 (형) 공동의"],
+  ["bill","① 청구서 ② 지폐","숨 쉬다","분리하다, 나누다","(명) 관절 (형) 공동의"],
+  ["exhaust","(동) 지치게 하다 (명) 배기가스","병","①약 ② 의학","① 청구서 ② 지폐"]
+]);
+VOCAB[63] = makeDay([
+  ["creative","창의적인","아주 기뻐하는","걱정하다 (worry about)","긴장한, 불안해하는"],
+  ["awful","끔찍한, 지독한","영화","짜증이 난","실망한"],
+  ["be proud of","~을 자랑스러워하다","실망한","끔찍한, 지독한","아주 기뻐하는"],
+  ["symbol","상징","말로 하는, 입의","끔찍한, 지독한","만족한 (be satisfied with)"],
+  ["combine","결합하다","예술가, 화가","명성","속상한, 화난"],
+  ["depression","① 우울함 ② 불경기","상징","대중 매체","두려움, 공포"],
+  ["fame","명성","① 일기 ② 잡지, 학술지","익숙한","짜증이 난"],
+  ["worried","걱정하는","짜증이 난","실망한","극복하다, 이겨 내다"],
+  ["horrible","끔찍한","① 불안해하는 ② 간절히 바라는","두려움, 공포","겁먹은"],
+  ["familiar","익숙한","① 특징 ② 특집 기사","두려움, 공포","겁먹은"],
+  ["satisfied","만족한 (be satisfied with)","예술가, 화가","아주 기뻐하는","말로 하는, 입의"],
+  ["get over","극복하다, 이겨 내다","결합하다","익숙한","속상한, 화난"],
+  ["movie","영화","① 일기 ② 잡지, 학술지","아주 기뻐하는","상징"],
+  ["anxious","① 불안해하는 ② 간절히 바라는","두려움, 공포","영화","① 우울함 ② 불경기"],
+  ["nervous","긴장한, 불안해하는","상징","속상한, 화난","대중 매체"],
+  ["fault","잘못, 결점","아주 기뻐하는","긴장한, 불안해하는","창의적인"],
+  ["oral","말로 하는, 입의","걱정하다 (worry about)","짜증이 난","① 특징 ② 특집 기사"],
+  ["artist","예술가, 화가","① 일기 ② 잡지, 학술지","익숙한","끔찍한, 지독한"],
+  ["fear","두려움, 공포","창의적인","~을 자랑스러워하다","(동) 부러워하다 (명) 부러움"],
+  ["disappointed","실망한","결합하다","예술가, 화가","① 불안해하는 ② 간절히 바라는"],
+  ["visual","시각의","속상한, 화난","짜증이 난","명성"],
+  ["journal","① 일기 ② 잡지, 학술지","잘못, 결점","익숙한","아주 기뻐하는"],
+  ["upset","속상한, 화난","영화","결합하다","상징"],
+  ["frightened","겁먹은","실망한","대중 매체","짜증이 난"],
+  ["feature","① 특징 ② 특집 기사","말로 하는, 입의","예술가, 화가","끔찍한"],
+  ["media","대중 매체","영화","속상한, 화난","두려움, 공포"],
+  ["envy","(동) 부러워하다 (명) 부러움","실망한","끔찍한, 지독한","영화"],
+  ["worry","걱정하다 (worry about)","말로 하는, 입의","① 우울함 ② 불경기","짜증이 난"],
+  ["annoyed","짜증이 난","명성","끔찍한","예술가, 화가"],
+  ["delighted","아주 기뻐하는","상징","① 일기 ② 잡지, 학술지","명성"]
+]);
+VOCAB[64] = makeDay([
+  ["engage","① 참여하다 ② 약혼시키다","(동) 싸우다 (명) 싸움","사람 (여럿일 땐 people)","돕다"],
+  ["other","(그 밖의) 다른","정부","부탁, 호의","훔치다"],
+  ["youth","젊음, 청춘","기분을 상하게 하다","정부","돌아가시다"],
+  ["favor","부탁, 호의","돌아가시다","훔치다","① 참여하다 ② 약혼시키다"],
+  ["inquire","묻다, 문의하다","(신원을) 확인하다","이상한, 낯선","권한, 권위"],
+  ["abnormal","비정상적인","정부","구성원, 회원","조사하다, 수사하다"],
+  ["dear","소중한, 친애하는","① 대표하다 ② 나타내다","① 남용하다 ② 학대하다","(신원을) 확인하다"],
+  ["government","정부","(형) 남성의 (명) 남성","(신원을) 확인하다","훔치다"],
+  ["pass away","돌아가시다","조사하다, 수사하다","(동) 싸우다 (명) 싸움","(죄를) 저지르다"],
+  ["abuse","① 남용하다 ② 학대하다","① 참여하다 ② 약혼시키다","(형) 남성의 (명) 남성","훔치다"],
+  ["represent","① 대표하다 ② 나타내다","(동) 싸우다 (명) 싸움","① 참여하다 ② 약혼시키다","정책"],
+  ["join","가입하다, 함께하다","(그 밖의) 다른","둘 다 아닌","권한, 권위"],
+  ["policy","정책","① 남용하다 ② 학대하다","젊음, 청춘","권한, 권위"],
+  ["command","(동) 명령하다 (명) 명령","가입하다, 함께하다","돕다","~을 돌보다"],
+  ["identify","(신원을) 확인하다","권한, 권위","조사하다, 수사하다","훔치다"],
+  ["community","공동체, 지역 사회","정책","① 참여하다 ② 약혼시키다","권한, 권위"],
+  ["fight","(동) 싸우다 (명) 싸움","부탁, 호의","소중한, 친애하는","훔치다"],
+  ["assist","돕다","(동) 명령하다 (명) 명령","권한, 권위","(동) 싸우다 (명) 싸움"],
+  ["human","(명) 인간 (형) 인간의","(신원을) 확인하다","묻다, 문의하다","(죄를) 저지르다"],
+  ["investigate","조사하다, 수사하다","(형) 남성의 (명) 남성","(죄를) 저지르다","돌아가시다"],
+  ["offend","기분을 상하게 하다","(죄를) 저지르다","(동) 명령하다 (명) 명령","정책"],
+  ["steal","훔치다","비정상적인","조사하다, 수사하다","권한, 권위"],
+  ["member","구성원, 회원","가입하다, 함께하다","~을 돌보다","이상한, 낯선"],
+  ["authority","권한, 권위","정부","이상한, 낯선","기분을 상하게 하다"],
+  ["look after","~을 돌보다","공동체, 지역 사회","훔치다","돌아가시다"],
+  ["male","(형) 남성의 (명) 남성","정책","돌아가시다","소중한, 친애하는"],
+  ["neither","둘 다 아닌","(형) 남성의 (명) 남성","(신원을) 확인하다","(명) 인간 (형) 인간의"],
+  ["person","사람 (여럿일 땐 people)","돕다","묻다, 문의하다","구성원, 회원"],
+  ["strange","이상한, 낯선","부탁, 호의","권한, 권위","구성원, 회원"],
+  ["commit","(죄를) 저지르다","정부","(동) 명령하다 (명) 명령","① 대표하다 ② 나타내다"]
+]);
+VOCAB[65] = makeDay([
+  ["sequence","순서, 연속","전설","특히","기원, 유래"],
+  ["army","군대, 육군","누구에게나 통하는, 전 세계의","기억하다","학자"],
+  ["intend","의도하다, ~할 작정이다","누구에게나 통하는, 전 세계의","국가, 나라","종교의"],
+  ["dream","(명) 꿈 (동) 꿈꾸다","퍼지다, 펼치다","외국인","전설"],
+  ["devote","바치다, 헌신하다","특히","누구에게나 통하는, 전 세계의","군대, 육군"],
+  ["nation","국가, 나라","전 세계의","이해하다","군대, 육군"],
+  ["religious","종교의","의도하다, ~할 작정이다","영혼","★ 의식, 행사"],
+  ["population","인구","10년","전설","특히"],
+  ["especially","특히","10년","순서, 연속","서서히 일어나는"],
+  ["universal","누구에게나 통하는, 전 세계의","탓하다, 비난하다","학자","★ 의식, 행사"],
+  ["gradual","서서히 일어나는","퍼지다, 펼치다","의도하다, ~할 작정이다","전 세계의"],
+  ["global","전 세계의","퍼지다, 펼치다","기억하다","10년"],
+  ["descend","내려가다","퍼지다, 펼치다","10년","누구에게나 통하는, 전 세계의"],
+  ["country","① 나라 ② 시골","이전의, 앞의","탓하다, 비난하다","기원, 유래"],
+  ["ceremony","★ 의식, 행사","이해하다","국가, 나라","종교의"],
+  ["understand","이해하다","비교하다","퍼지다, 펼치다","문명"],
+  ["previous","이전의, 앞의","특히","내려가다","탓하다, 비난하다"],
+  ["refer","① 언급하다 ② 참고하다","순서, 연속","탓하다, 비난하다","누구에게나 통하는, 전 세계의"],
+  ["soul","영혼","① 언급하다 ② 참고하다","기억하다","국가, 나라"],
+  ["therefore","그러므로, 따라서","기억하다","국가, 나라","(명) 꿈 (동) 꿈꾸다"],
+  ["blame","탓하다, 비난하다","서서히 일어나는","특히","국가, 나라"],
+  ["compare","비교하다","누구에게나 통하는, 전 세계의","특히","기억하다"],
+  ["legend","전설","이해하다","비교하다","학자"],
+  ["foreigner","외국인","인구","기억하다","이전의, 앞의"],
+  ["remember","기억하다","① 언급하다 ② 참고하다","군대, 육군","영혼"],
+  ["origin","기원, 유래","특히","① 나라 ② 시골","인구"],
+  ["spread","퍼지다, 펼치다","탓하다, 비난하다","바치다, 헌신하다","전설"],
+  ["civilization","문명","영혼","기억하다","10년"],
+  ["decade","10년","특히","군대, 육군","기원, 유래"],
+  ["scholar","학자","10년","① 언급하다 ② 참고하다","전설"]
+]);
+VOCAB[66] = makeDay([
+  ["employee","직원","(동) 옮기다, 바꾸다 (명) 교대 근무","모양","① 홍보하다 ② 승진시키다"],
+  ["light","(명) 빛, 전등 (형) 가벼운","확인하다","지도자","임명하다"],
+  ["secretary","비서","지도자","(명) 빛, 전등 (형) 가벼운","다양함, 여러 가지"],
+  ["reward","보상","다양함, 여러 가지","확인하다","(형) 안전한 (명) 금고"],
+  ["accomplish","이루다, 해내다","유연한, 융통성 있는","일하는 사람, 노동자","다양함, 여러 가지"],
+  ["delicate","섬세한, 연약한","추가의","수입, 소득","(형) 안전한 (명) 금고"],
+  ["worker","일하는 사람, 노동자","수입, 소득","모양","(형) 안전한 (명) 금고"],
+  ["promote","① 홍보하다 ② 승진시키다","(명) 빛, 전등 (형) 가벼운","복잡한","일하는 사람, 노동자"],
+  ["soldier","군인","확인하다","(형) 안전한 (명) 금고","(명) 빛, 전등 (형) 가벼운"],
+  ["flexible","유연한, 융통성 있는","① 확신하는 ② 특정한, 어떤","지도자","소형의, 작고 알찬"],
+  ["complicated","복잡한","추가의","기본적인","기술자, 엔지니어"],
+  ["safe","(형) 안전한 (명) 금고","애매한, 분명하지 않은","지도자","섬세한, 연약한"],
+  ["external","외부의","지도자","유연한, 융통성 있는","확인하다"],
+  ["engineer","기술자, 엔지니어","섬세한, 연약한","기본적인","유연한, 융통성 있는"],
+  ["shift","(동) 옮기다, 바꾸다 (명) 교대 근무","소형의, 작고 알찬","(전문) 직업","모양"],
+  ["appoint","임명하다","기본적인","섬세한, 연약한","애매한, 분명하지 않은"],
+  ["heavy","무거운","① 홍보하다 ② 승진시키다","일하는 사람, 노동자","군인"],
+  ["confirm","확인하다","무거운","지도자","임명하다"],
+  ["popular","인기 있는","군인","기술자, 엔지니어","임명하다"],
+  ["compact","소형의, 작고 알찬","섬세한, 연약한","비서","유연한, 융통성 있는"],
+  ["certain","① 확신하는 ② 특정한, 어떤","비서","(명) 빛, 전등 (형) 가벼운","수입, 소득"],
+  ["basic","기본적인","추가의","(전문) 직업","군인"],
+  ["shape","모양","유연한, 융통성 있는","소형의, 작고 알찬","인기 있는"],
+  ["profession","(전문) 직업","(형) 안전한 (명) 금고","기술자, 엔지니어","복잡한"],
+  ["extra","추가의","군인","(동) 옮기다, 바꾸다 (명) 교대 근무","(명) 빛, 전등 (형) 가벼운"],
+  ["variety","다양함, 여러 가지","임명하다","애매한, 분명하지 않은","섬세한, 연약한"],
+  ["obscure","애매한, 분명하지 않은","(동) 옮기다, 바꾸다 (명) 교대 근무","수입, 소득","소형의, 작고 알찬"],
+  ["leader","지도자","① 물건 ② 목표","다양함, 여러 가지","(명) 빛, 전등 (형) 가벼운"],
+  ["object","① 물건 ② 목표","① 홍보하다 ② 승진시키다","다양함, 여러 가지","(전문) 직업"],
+  ["income","수입, 소득","애매한, 분명하지 않은","① 확신하는 ② 특정한, 어떤","직원"]
+]);
+VOCAB[67] = makeDay([
+  ["knowledge","지식","얻다","(말이) 유창한","존재하다"],
+  ["speech","연설","디지털의","① 조절하다 ② 적응하다","존재하다"],
+  ["adjust","① 조절하다 ② 적응하다","(동) 복습하다 (명) 후기, 평가","지식","무선의"],
+  ["vocabulary","어휘","행성","(말이) 유창한","따라가다, 따르다"],
+  ["digital","디지털의","연설","교복","가능하게 하다"],
+  ["divide","나누다","① 조절하다 ② 적응하다","점검하다, 검사하다","발음하다"],
+  ["exist","존재하다","나누다","(동) 복습하다 (명) 후기, 평가","발명하다"],
+  ["invent","발명하다","(동) 복습하다 (명) 후기, 평가","이루다, 성취하다","지능, 똑똑함"],
+  ["research","(명) 연구 (동) 연구하다","① 강좌, 과목 ② 과정","방법","나누다"],
+  ["inspect","점검하다, 검사하다","방법","이루다, 성취하다","(말이) 유창한"],
+  ["method","방법","지식","연설","이루다, 성취하다"],
+  ["course","① 강좌, 과목 ② 과정","교복","(말이) 유창한","얻다"],
+  ["gain","얻다","① 강좌, 과목 ② 과정","나누다","(명) 진공 (동) 청소기를 돌리다"],
+  ["follow","따라가다, 따르다","점검하다, 검사하다","① 조절하다 ② 적응하다","행성"],
+  ["intelligence","지능, 똑똑함","연설","교과서","방법"],
+  ["review","(동) 복습하다 (명) 후기, 평가","디지털의","존재하다","연설"],
+  ["vacuum","(명) 진공 (동) 청소기를 돌리다","가능하게 하다","지식","(명) 연구 (동) 연구하다"],
+  ["fluent","(말이) 유창한","가능하게 하다","(동) 복습하다 (명) 후기, 평가","① 강좌, 과목 ② 과정"],
+  ["textbook","교과서","① 조절하다 ② 적응하다","전자의","가능하게 하다"],
+  ["pronounce","발음하다","무선의","존재하다","(명) 연구 (동) 연구하다"],
+  ["function","(명) 기능 (동) 작동하다","① 강좌, 과목 ② 과정","단서, 실마리","발명하다"],
+  ["school uniform","교복","지식","(말이) 유창한","존재하다"],
+  ["enable","가능하게 하다","알리다","나누다","연설"],
+  ["planet","행성","교복","발음하다","(동) 복습하다 (명) 후기, 평가"],
+  ["clue","단서, 실마리","① 휴식 ② 나머지","따라가다, 따르다","전자의"],
+  ["inform","알리다","연설","① 강좌, 과목 ② 과정","지능, 똑똑함"],
+  ["rest","① 휴식 ② 나머지","교복","지식","① 강좌, 과목 ② 과정"],
+  ["electronic","전자의","단서, 실마리","존재하다","어휘"],
+  ["wireless","무선의","① 휴식 ② 나머지","이루다, 성취하다","① 조절하다 ② 적응하다"],
+  ["achieve","이루다, 성취하다","발명하다","가능하게 하다","(명) 진공 (동) 청소기를 돌리다"]
+]);
+VOCAB[68] = makeDay([
+  ["spirit","정신","~에 속하다 (belong to)","방해하다, 끼어들다","욕심, 탐욕"],
+  ["poet","시인","① 글, 기사 ② 물건","정신","수줍음을 타는"],
+  ["on purpose","일부러","~인 척하다","① 공연하다 ② 수행하다","성별"],
+  ["wise","지혜로운, 현명한","조심하는, 주의 깊은","조각, 조각품","대답, 반응"],
+  ["cautious","조심스러운, 신중한","조각, 조각품","~에 속하다 (belong to)","일부러"],
+  ["pose","자세를 취하다","지혜로운, 현명한","① 글, 기사 ② 물건","수줍음을 타는"],
+  ["passive","수동적인, 소극적인","자세를 취하다","① 공연하다 ② 수행하다","조심스러운, 신중한"],
+  ["interrupt","방해하다, 끼어들다","자세를 취하다","지혜로운, 현명한","① 글, 기사 ② 물건"],
+  ["selfish","이기적인","시인","조심하는, 주의 깊은","조각, 조각품"],
+  ["survey","설문 조사","~에 속하다 (belong to)","지혜로운, 현명한","인사하다, 맞이하다"],
+  ["instrument","① 악기 ② 기구, 도구","정신","활동적인","인사하다, 맞이하다"],
+  ["stage","① 무대 ② 단계","시인","수줍음을 타는","작동하게 하다"],
+  ["pretend","~인 척하다","작동하게 하다","어조, 말투","기록하다, 녹음하다"],
+  ["active","활동적인","어리석은","~에 속하다 (belong to)","어조, 말투"],
+  ["greed","욕심, 탐욕","지혜로운, 현명한","~에 속하다 (belong to)","작동하게 하다"],
+  ["perform","① 공연하다 ② 수행하다","모방하다, 흉내 내다","~인 척하다","성별"],
+  ["shy","수줍음을 타는","① 무대 ② 단계","자세를 취하다","활동적인"],
+  ["belong","~에 속하다 (belong to)","모방하다, 흉내 내다","① 무대 ② 단계","성별"],
+  ["record","기록하다, 녹음하다","시인","~인 척하다","① 공연하다 ② 수행하다"],
+  ["article","① 글, 기사 ② 물건","조심스러운, 신중한","수동적인, 소극적인","조각, 조각품"],
+  ["greet","인사하다, 맞이하다","정신","성별","욕심, 탐욕"],
+  ["actor","배우","수줍음을 타는","어조, 말투","설문 조사"],
+  ["activate","작동하게 하다","조심스러운, 신중한","시인","일부러"],
+  ["tone","어조, 말투","활동적인","이기적인","조각, 조각품"],
+  ["imitate","모방하다, 흉내 내다","수동적인, 소극적인","인사하다, 맞이하다","활동적인"],
+  ["response","대답, 반응","기록하다, 녹음하다","① 무대 ② 단계","설문 조사"],
+  ["careful","조심하는, 주의 깊은","조심스러운, 신중한","지혜로운, 현명한","이기적인"],
+  ["gender","성별","① 악기 ② 기구, 도구","작동하게 하다","설문 조사"],
+  ["foolish","어리석은","① 악기 ② 기구, 도구","모방하다, 흉내 내다","~에 속하다 (belong to)"],
+  ["sculpture","조각, 조각품","어조, 말투","대답, 반응","기록하다, 녹음하다"]
+]);
+VOCAB[69] = makeDay([
+  ["reserve","예약하다","얻다, 습득하다","취소하다","① 감소하다 ② 거절하다"],
+  ["through","~을 통해, 통과하여","목적지","이용할 수 있는","보물"],
+  ["acquire","얻다, 습득하다","(명) 판, 게시판 (동) 탑승하다","절, 사원","① 감소하다 ② 거절하다"],
+  ["available","이용할 수 있는","(셋 이상) ~ 사이에","재산, 부유함","화폐, (나라의) 돈"],
+  ["checkout","① (호텔의) 체크아웃 ② 계산대","과제, 계획","해변","(명) 끝 (동) 끝나다"],
+  ["expand","확대하다, 팽창하다","복잡한","~하는 경향이 있다 (tend to)","(셋 이상) ~ 사이에"],
+  ["tend","~하는 경향이 있다 (tend to)","전통","이익, 수익","확대하다, 팽창하다"],
+  ["visa","비자, 입국 허가","① 전달하다 ② 나르다","(명) 판, 게시판 (동) 탑승하다","① (호텔의) 체크아웃 ② 계산대"],
+  ["wander","돌아다니다","화폐, (나라의) 돈","① 전달하다 ② 나르다","해변"],
+  ["standard","(명) 기준, 표준 (형) 표준의","보안, 안전","① 전달하다 ② 나르다","해변"],
+  ["wealth","재산, 부유함","돌아다니다","얻다, 습득하다","취소하다"],
+  ["treasure","보물","보안, 안전","재산, 부유함","① 감소하다 ② 거절하다"],
+  ["supply","(동) 공급하다 (명) 공급","화폐, (나라의) 돈","비자, 입국 허가","현재의"],
+  ["beach","해변","(명) 판, 게시판 (동) 탑승하다","이익, 수익","화폐, (나라의) 돈"],
+  ["destination","목적지","이용할 수 있는","(동) 공급하다 (명) 공급","~을 통해, 통과하여"],
+  ["board","(명) 판, 게시판 (동) 탑승하다","취소하다","(명) 기준, 표준 (형) 표준의","돌아다니다"],
+  ["afford","~할 여유가 있다","(명) 끝 (동) 끝나다","해변","얻다, 습득하다"],
+  ["security","보안, 안전","재산, 부유함","해변","이익, 수익"],
+  ["project","과제, 계획","확대하다, 팽창하다","보안, 안전","이익, 수익"],
+  ["decline","① 감소하다 ② 거절하다","~할 여유가 있다","보안, 안전","① 전달하다 ② 나르다"],
+  ["convey","① 전달하다 ② 나르다","목적지","① (호텔의) 체크아웃 ② 계산대","(명) 기준, 표준 (형) 표준의"],
+  ["temple","절, 사원","(셋 이상) ~ 사이에","화폐, (나라의) 돈","재산, 부유함"],
+  ["tradition","전통","(명) 판, 게시판 (동) 탑승하다","(동) 공급하다 (명) 공급","보안, 안전"],
+  ["end","(명) 끝 (동) 끝나다","전통","목적지","(셋 이상) ~ 사이에"],
+  ["complex","복잡한","(명) 기준, 표준 (형) 표준의","(명) 판, 게시판 (동) 탑승하다","목적지"],
+  ["cancel","취소하다","재산, 부유함","~하는 경향이 있다 (tend to)","돌아다니다"],
+  ["currency","화폐, (나라의) 돈","돌아다니다","이익, 수익","예약하다"],
+  ["current","현재의","이익, 수익","비자, 입국 허가","절, 사원"],
+  ["among","(셋 이상) ~ 사이에","해변","보물","(명) 판, 게시판 (동) 탑승하다"],
+  ["profit","이익, 수익","보물","~할 여유가 있다","현재의"]
+]);
+VOCAB[70] = makeDay([
+  ["not A but B","A가 아니라 B","A뿐만 아니라 B도","~하는 게 낫다","B뿐만 아니라 A도 (A as well as B)"],
+  ["according to","~에 따르면","사실은","갑자기 ~⁠하기 시작하다","~와 헤어지다"],
+  ["be tired of","~에 싫증이 나다","더 이상 ~ 않다","~으로 이어지다","A가 아니라 B"],
+  ["as soon as","~하자마자","~으로 이어지다","~에 관심이 있다","A가 아니라 B"],
+  ["take after","~을 닮다","앞서가다, 성공하다","~와 헤어지다","넘겨받다"],
+  ["in addition","게다가","이루어지다, 실현되다","눈에 띄다, 뛰어나다","힘을 내다, 격려하다"],
+  ["had better","~하는 게 낫다","~을 없애다","(예전에) ~하곤 했다","무엇보다도, 우선"],
+  ["used to","(예전에) ~하곤 했다","~에 관심이 있다","~으로 이어지다","게다가"],
+  ["no longer","더 이상 ~ 않다","~을 참다, 견디다","(예전에) ~하곤 했다","~으로 이어지다"],
+  ["get ahead","앞서가다, 성공하다","~에 따르면","~을 닮다","눈에 띄다, 뛰어나다"],
+  ["come true","이루어지다, 실현되다","~하자마자","~을 놀리다","게다가"],
+  ["at least","적어도","A가 아니라 B","~을 없애다","갑자기 ~⁠하기 시작하다"],
+  ["as well as","B뿐만 아니라 A도 (A as well as B)","눈에 띄다, 뛰어나다","(아이를) 기르다","더 이상 ~ 않다"],
+  ["be different from","~와 다르다","눈에 띄다, 뛰어나다","무엇보다도, 우선","A뿐만 아니라 B도"],
+  ["be interested in","~에 관심이 있다","앞서가다, 성공하다","넘겨받다","~할 수 있다"],
+  ["cheer up","힘을 내다, 격려하다","앞서가다, 성공하다","적어도","~을 닮다"],
+  ["take over","넘겨받다","(아이를) 기르다","~하자마자","(예전에) ~하곤 했다"],
+  ["put up with","~을 참다, 견디다","~으로 이어지다","~하자마자","~을 닮다"],
+  ["stand out","눈에 띄다, 뛰어나다","A뿐만 아니라 B도","더 이상 ~ 않다","~와 다르다"],
+  ["calm down","진정하다","(아이를) 기르다","(예전에) ~하곤 했다","넘겨받다"],
+  ["make fun of","~을 놀리다","이루어지다, 실현되다","앞서가다, 성공하다","힘을 내다, 격려하다"],
+  ["not only A but also B","A뿐만 아니라 B도","~에 싫증이 나다","진정하다","(아이를) 기르다"],
+  ["lead to","~으로 이어지다","진정하다","게다가","넘겨받다"],
+  ["break up with","~와 헤어지다","갑자기 ~⁠하기 시작하다","~하는 게 낫다","진정하다"],
+  ["be able to","~할 수 있다","~을 참다, 견디다","~에 관심이 있다","진정하다"],
+  ["burst into","갑자기 ~⁠하기 시작하다","~하는 게 낫다","~을 없애다","힘을 내다, 격려하다"],
+  ["first of all","무엇보다도, 우선","눈에 띄다, 뛰어나다","이루어지다, 실현되다","~와 헤어지다"],
+  ["get rid of","~을 없애다","~으로 이어지다","~하자마자","A뿐만 아니라 B도"],
+  ["in fact","사실은","~으로 이어지다","~와 헤어지다","~을 닮다"],
+  ["bring up","(아이를) 기르다","~에 싫증이 나다","~와 다르다","~에 관심이 있다"]
+]);
+
+// ============================================================
+// APP STATE
+// ============================================================
+let questions = [];
+let currentIdx = 0;
+let answers = [];  // null = not answered, index 0-3 = chosen
+let selectedOption = null;
+
+function buildQuestions(startDay, endDay) {
+  const qs = [];
+  for (let d = startDay; d <= endDay; d++) {
+    if (!VOCAB[d]) continue;
+    VOCAB[d].forEach((word, wi) => {
+      // shuffle distractors + correct into 4 choices
+      const opts = shuffle([word.ko, ...word.distractors]);
+      const correctIdx = opts.indexOf(word.ko);
+      qs.push({ day: d, wordNum: wi + 1, en: word.en, ko: word.ko, options: opts, correct: correctIdx });
+    });
+  }
+  return qs;
+}
+
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+// ============================================================
+// INIT
+// ============================================================
+const SAVE_KEY = 'vocaclinic_save_basic';
+
+window.onload = function () {
+  const startSel = document.getElementById('startDay');
+  const endSel = document.getElementById('endDay');
+  for (let i = 1; i <= 70; i++) {
+    startSel.innerHTML += `<option value="${i}">Day ${i}</option>`;
+    endSel.innerHTML += `<option value="${i}" ${i === 5 ? 'selected' : ''}>Day ${i}</option>`;
+  }
+  startSel.addEventListener('change', updateInfo);
+  endSel.addEventListener('change', updateInfo);
+  updateInfo();
+
+  // 저장된 데이터 있으면 모달 표시
+  checkSavedProgress();
+};
+
+function checkSavedProgress() {
+  try {
+    const saved = localStorage.getItem(SAVE_KEY);
+    if (!saved) return;
+    const data = JSON.parse(saved);
+    if (!data.questions || data.questions.length === 0) return;
+    // 진행 중인 데이터가 있으면 모달 표시
+    const answered = data.answers.filter(a => a !== null).length;
+    const total = data.questions.length;
+    if (answered === 0 || answered >= total) {
+      // 아직 하나도 안 풀었거나 이미 완료면 무시
+      localStorage.removeItem(SAVE_KEY);
+      return;
+    }
+    document.getElementById('modalDesc').textContent =
+      `Day ${data.startDay}~${data.endDay} 범위를 풀다가 멈췄어요.\n이어서 계속할까요?`;
+    document.getElementById('modalProgress').textContent =
+      `${data.currentIdx} / ${total}`;
+    document.getElementById('resumeModal').classList.add('active');
+  } catch(e) {
+    localStorage.removeItem(SAVE_KEY);
+  }
+}
+
+function saveProgress() {
+  try {
+    localStorage.setItem(SAVE_KEY, JSON.stringify({
+      questions, currentIdx, answers,
+      startDay: window._startDay,
+      endDay: window._endDay,
+    }));
+  } catch(e) {}
+}
+
+function clearProgress() {
+  localStorage.removeItem(SAVE_KEY);
+}
+
+function resumeQuiz() {
+  try {
+    const data = JSON.parse(localStorage.getItem(SAVE_KEY));
+    questions = data.questions;
+    currentIdx = data.currentIdx;
+    answers = data.answers;
+    window._startDay = data.startDay;
+    window._endDay = data.endDay;
+    document.getElementById('resumeModal').classList.remove('active');
+    showScreen('quizScreen');
+    renderQuestion();
+  } catch(e) {
+    dismissResume();
+  }
+}
+
+function dismissResume() {
+  clearProgress();
+  document.getElementById('resumeModal').classList.remove('active');
+}
+
+function updateInfo() {
+  const s = parseInt(document.getElementById('startDay').value);
+  const e = parseInt(document.getElementById('endDay').value);
+  const days = Math.max(0, e - s + 1);
+  let words = 0;
+  for (let d = s; d <= e; d++) { if (VOCAB[d]) words += VOCAB[d].length; }
+  document.getElementById('infodays').textContent = days > 0 ? days : 0;
+  document.getElementById('infowords').textContent = words;
+}
+
+function startQuiz() {
+  const s = parseInt(document.getElementById('startDay').value);
+  const e = parseInt(document.getElementById('endDay').value);
+  if (s > e) { alert('시작 Day가 끝 Day보다 클 수 없습니다.'); return; }
+  questions = buildQuestions(s, e);
+  if (questions.length === 0) { alert('해당 범위에 단어가 없습니다.'); return; }
+  currentIdx = 0;
+  answers = new Array(questions.length).fill(null);
+  window._startDay = s;
+  window._endDay = e;
+  clearProgress();
+  showScreen('quizScreen');
+  renderQuestion();
+}
+
+// ============================================================
+// QUIZ
+// ============================================================
+function renderQuestion() {
+  const q = questions[currentIdx];
+  const total = questions.length;
+  document.getElementById('progressText').textContent = `${currentIdx + 1} / ${total}`;
+  document.getElementById('dayBadge').textContent = `Day ${q.day}`;
+  document.getElementById('wordNum').textContent = `No.${currentIdx + 1}`;
+  document.getElementById('wordEnglish').textContent = q.en;
+  document.getElementById('wordHint').textContent = `VIOLET BASIC · Day ${q.day} · #${q.wordNum}`;
+  const pct = (currentIdx / total) * 100;
+  document.getElementById('progressFill').style.width = pct + '%';
+  selectedOption = answers[currentIdx];
+
+
+  const container = document.getElementById('choicesContainer');
+  container.innerHTML = '';
+  q.options.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'choice-btn' + (selectedOption === i ? ' selected' : '');
+    btn.innerHTML = `<span class="choice-num">${i + 1}</span>${opt}`;
+    btn.onclick = () => selectAnswer(i);
+    container.appendChild(btn);
+  });
+}
+
+function selectAnswer(idx) {
+  selectedOption = idx;
+  answers[currentIdx] = idx;
+  // highlight
+  document.querySelectorAll('.choice-btn').forEach((btn, i) => {
+    btn.classList.toggle('selected', i === idx);
+  });
+  // auto-advance after short delay
+  setTimeout(() => {
+    if (currentIdx < questions.length - 1) {
+      currentIdx++;
+      saveProgress(); // 자동 저장
+      renderQuestion();
+    } else {
+      clearProgress(); // 완료 시 저장 삭제
+      showResult();
+    }
+  }, 350);
+}
+
+function skipWord() {
+  if (currentIdx < questions.length - 1) {
+    currentIdx++;
+    saveProgress(); // 자동 저장
+    renderQuestion();
+  } else {
+    clearProgress();
+    showResult();
+  }
+}
+
+
+// ============================================================
+// RESULT
+// ============================================================
+function showResult() {
+  showScreen('resultScreen');
+  const total = questions.length;
+  let correctCount = 0;
+  const wrongList = [];
+  const correctList = [];
+
+  questions.forEach((q, i) => {
+    const ans = answers[i];
+    if (ans === q.correct) {
+      correctCount++;
+      correctList.push({ en: q.en, ko: q.ko, day: q.day });
+    } else {
+      wrongList.push({
+        en: q.en, ko: q.ko, day: q.day,
+        myAnswer: ans !== null ? q.options[ans] : '(미답)',
+      });
+    }
+  });
+
+  const pct = Math.round((correctCount / total) * 100);
+  document.getElementById('scorePct').textContent = pct + '%';
+  document.getElementById('scoreRaw').textContent = `${correctCount}/${total}`;
+  document.getElementById('statTotal').textContent = total;
+  document.getElementById('statCorrect').textContent = correctCount;
+  document.getElementById('statWrong').textContent = total - correctCount;
+
+  // ring animation
+  const circumference = 289;
+  const offset = circumference - (pct / 100) * circumference;
+  setTimeout(() => {
+    document.getElementById('scoreCircle').style.strokeDashoffset = offset;
+    document.getElementById('scoreCircle').style.transition = 'stroke-dashoffset 1s ease';
+  }, 100);
+
+  // title
+  let title = '', sub = '';
+  if (pct >= 90) { title = '🎉 완벽에 가깝습니다!'; sub = '정말 뛰어난 실력이에요!'; }
+  else if (pct >= 70) { title = '👍 잘 했어요!'; sub = '조금만 더 다지면 완벽해요.'; }
+  else if (pct >= 50) { title = '📚 절반 통과!'; sub = '오답을 다시 복습해 보세요.'; }
+  else { title = '💪 더 연습해요!'; sub = '꾸준히 반복하면 반드시 늘어요.'; }
+  document.getElementById('resultTitle').textContent = title;
+  document.getElementById('resultSubtitle').textContent = sub;
+
+  // wrong section
+  const sec = document.getElementById('wrongSection');
+  sec.innerHTML = '';
+  if (wrongList.length > 0) {
+    sec.innerHTML += `<div class="wrong-list-title">✗ 틀린 단어 (${wrongList.length}개)</div>`;
+    wrongList.forEach(w => {
+      sec.innerHTML += `
+        <div class="wrong-item">
+          <div>
+            <div class="wrong-english">${w.en}</div>
+            <div class="wrong-answer-row">
+              <span class="wrong-correct">정답: ${w.ko}</span>
+              <span class="wrong-my"> &nbsp;/&nbsp; 내 답: ${w.myAnswer}</span>
+            </div>
+          </div>
+          <div class="wrong-day">Day ${w.day}</div>
+        </div>`;
+    });
+  }
+  if (correctList.length > 0 && wrongList.length > 0) {
+    sec.innerHTML += `<div class="divider"></div>`;
+    sec.innerHTML += `<div class="correct-list-title">✓ 맞은 단어 (${correctList.length}개)</div>`;
+    correctList.forEach(c => {
+      sec.innerHTML += `
+        <div class="correct-item">
+          <span class="correct-english">${c.en}</span>
+          <span class="correct-korean">${c.ko}</span>
+        </div>`;
+    });
+  }
+
+  // 저장 완전 삭제 (결과 화면 진입 시)
+  clearProgress();
+
+  // hide retry button - 버튼 없음
+  window._wrongList = wrongList;
+  window._wrongQuestions = questions.filter((q, i) => answers[i] !== q.correct);
+}
+
+function goHome() {
+  clearProgress();
+  showScreen('startScreen');
+  updateInfo();
+}
+
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0, 0);
+}
+</script>
+<script>
+if('serviceWorker' in navigator){
+  window.addEventListener('load',function(){
+    navigator.serviceWorker.register('sw.js').catch(function(e){});
+  });
+}
+</script>
+</body>
+</html>
