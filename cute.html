@@ -955,7 +955,6 @@ body { background: var(--cream); }
       <div class="rs-list-title" id="rs-title-row">📝 틀린 단어 · 모르는 단어 <span id="rs-count"></span></div>
       <div id="rs-list"></div>
     </div>
-    <button class="btn-retry" id="btn-retry" onclick="retrySurvivors()">🔥 이 단어들만 다시 도전</button>
     <div class="rs-btns">
       <button class="btn-ghost" onclick="copyResult()">📋 리스트 복사</button>
       <button class="btn-start" onclick="goHome()">처음으로</button>
@@ -1740,7 +1739,6 @@ function showResult() {
         ? '<div class="rs-perfect"><img src="' + STICKERS.love + '" style="width:110px;"><br><b>재도전 통과!</b><br>다시 도전한 ' + total + '단어를 전부 맞혔어요.<br>이제 깜지 들고 조교쌤께 검사 받으러 가자! ✏️</div>'
         : '<div class="rs-perfect"><img src="' + STICKERS.love + '" style="width:110px;"><br><b>완벽합니다!</b><br>' + total + '단어 전부 맞혔어요. 깜지 면제! 🎉<br>Day 범위를 늘려서 다시 도전해보세요.</div>');
       $('rs-listblock').style.display = 'none';
-      $('btn-retry').style.display = 'none';
       resultList = []; resultLabel = '생존 단어';
     } else {
       $('rs-summary').innerHTML = gradePanel() +
@@ -1750,7 +1748,6 @@ function showResult() {
       $('rs-title-row').firstChild.textContent = '😅 한 번이라도 틀렸던 단어 ';
       $('rs-count').textContent = review.length + '개 · 복습 추천';
       renderList(review);
-      $('btn-retry').style.display = 'block';
       resultList = review; resultLabel = '복습 단어';
     }
   } else {
@@ -1762,7 +1759,6 @@ function showResult() {
     $('rs-title-row').firstChild.textContent = '📝 틀린 단어 · 모르는 단어 ';
     $('rs-count').textContent = list.length + '개';
     renderList(list);
-    $('btn-retry').style.display = 'block';
     resultList = list; resultLabel = '생존 단어';
   }
   bgmStop();
